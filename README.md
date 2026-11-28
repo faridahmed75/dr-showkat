@@ -1,4 +1,4 @@
-# Dr. Md. Showkat Ali Khan — Website (Demo v6)
+# Dr. Md. Showkat Ali Khan — Website (Demo v1)
 
 Bilingual (English / Bangla), responsive, SEO-ready single-page website for
 Dr. Md. Showkat Ali Khan, Psychiatrist (Bogura · Joypurhat · Shibganj).
