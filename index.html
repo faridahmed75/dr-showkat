@@ -620,7 +620,7 @@ document.getElementById("stt").innerHTML='<div class="st '+(open?"on":"off")+'">
 document.getElementById("days").innerHTML=DN.map(function(x,j){var v=c.s.some(function(s){return s[0].indexOf(j)>-1});return'<div class="d'+(v?" v":"")+(j==n.d?" t":"")+'"><b>'+x[i]+'</b></div>'}).join("");
 var ml=document.getElementById("mapl");ml.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(c.n[0]+", "+c.a[0]);ml.innerHTML="📍 "+(bn?"গুগল ম্যাপে লোকেশন দেখুন":"View location on Google Maps")+" ↗";
 document.getElementById("cd").innerHTML="<div class='row'><span>"+(bn?"চেম্বার":"Chamber")+"</span><span>"+c.n[i]+"</span></div><div class='row'><span>"+(bn?"ঠিকানা":"Address")+"</span><span>"+c.a[i]+"</span></div><div class='row'><span>"+(bn?"সময়":"Time")+"</span><span>"+tm(c)+"</span></div><div class='row'><span>"+(bn?"সিরিয়ালের জন্য":"For serial")+"</span><span><a href='tel:"+c.p.replace(/-/g,'')+"'>"+bd(c.p)+"</a></span></div>"}
-var FBV=[["https://www.facebook.com/share/v/1MkDfzKfEQ/",""],["https://www.facebook.com/share/v/1ETy11kYFm/",""],["https://www.facebook.com/share/v/1CixceFbkW/",""],["https://www.facebook.com/share/v/1QtTW7xJVE/",""],["https://www.facebook.com/share/v/18pKiTJNGF/",""],["https://www.facebook.com/share/v/1WtT4BJhJ8/",""]];/* [link, topic key e.g. "dep","bip","pan","add","chd" — "" = general awareness] */
+var FBV=[["https://www.facebook.com/reel/1486508992033272",""],["https://www.facebook.com/reel/1104536988070634",""],["https://www.facebook.com/reel/8657260214354844",""],["https://www.facebook.com/reel/1935860613563742",""],["https://www.facebook.com/reel/550988034431703",""],["https://www.facebook.com/reel/888657846744952",""]];/* [link, topic key e.g. "dep","bip","pan","add","chd" — "" = general awareness] */
 function fbt(k){return k?tn(k)[bn?2:1]:(bn?"মানসিক স্বাস্থ্য সচেতনতা":"Mental health awareness")}
 function rt(){var ts=document.getElementById("tsel");ts.innerHTML=T.map(function(t){return'<option value="'+t[0]+'"'+(t[0]==topic?" selected":"")+'>'+t[bn?2:1]+"</option>"}).join("");
 var l=V.map(function(k,j){return[k,j]}).filter(function(x){return topic=="all"||x[0]==topic});l=FBV.map(function(u,j){return["fb",j,u[0],u[1]]}).filter(function(x){return topic=="all"||x[3]==topic}).concat(l);var tot=l.length;if(!vall)l=l.slice(0,6);
@@ -1197,6 +1197,10 @@ footer address a{color:#fff}
 .vfb .vt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vfl{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:13.5px;font-weight:600;color:#1877f2;text-decoration:none}
 .vfl:hover{text-decoration:underline}
+
+/* v1.14: vertical reel player */
+.vfb .vt.on{aspect-ratio:9/16;max-height:640px;width:100%}
+@media(max-width:600px){.vfb .vt.on{max-height:78vh}}
 /* v1.8: equal field heights + rating box */
 #rvf input:not([type=radio]):not([type=checkbox]):not([type=file]),#rvf select.f{height:50px;box-sizing:border-box;padding-top:0;padding-bottom:0}
 .rv-rbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:58px;border:1.5px dashed var(--line);border-radius:14px;padding:6px 14px;background:var(--bg);transition:border-color .2s}
@@ -1223,7 +1227,7 @@ document.getElementById("ag").addEventListener("click",function(e){var a=e.targe
 (function(){var vg=document.getElementById("vg");
 vg.addEventListener("click",function(e){var b=e.target.closest("button.vt[data-fb]");if(!b||b.classList.contains("on"))return;
  vg.querySelectorAll("button.vt.on").forEach(function(o){o.classList.remove("on");o.innerHTML="<em>"+o.dataset.tag+"</em>"});
- var src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(b.dataset.fb)+"&show_text=false&autoplay=true&width=560";
+ var src="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(b.dataset.fb)+"&show_text=false&autoplay=true&width=360";
  b.classList.add("on");b.innerHTML='<iframe src="'+src+'" title="Facebook video" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>'})})();
 /* rating label */
 (function(){var f=document.getElementById("rvf"),l=document.getElementById("rvrl");
