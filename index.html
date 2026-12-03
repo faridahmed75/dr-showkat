@@ -625,7 +625,7 @@ function fbt(k){return k?tn(k)[bn?2:1]:(bn?"মানসিক স্বাস�
 function rt(){var ts=document.getElementById("tsel");ts.innerHTML=T.map(function(t){return'<option value="'+t[0]+'"'+(t[0]==topic?" selected":"")+'>'+t[bn?2:1]+"</option>"}).join("");
 var l=V.map(function(k,j){return[k,j]}).filter(function(x){return topic=="all"||x[0]==topic});l=FBV.map(function(u,j){return["fb",j,u[0],u[1]]}).filter(function(x){return topic=="all"||x[3]==topic}).concat(l);var tot=l.length;if(!vall)l=l.slice(0,6);
 var vb=document.getElementById("vva");vb.style.display=tot>6?"":"none";vb.textContent=vall?(bn?"কম দেখুন":"Show Less"):(bn?"সব ভিডিও দেখুন ("+toBn(tot)+")":"View All Videos ("+tot+")");
-document.getElementById("vg").innerHTML=l.length?l.map(function(x){if(x[0]=="fb"){var tt=bn?"ডাঃ শওকতের সচেতনতামূলক ভিডিও "+toBn(x[1]+1):"Awareness video by Dr. Showkat — "+(x[1]+1);return'<div class="vc vfb"><button type="button" class="vt" data-fb="'+x[2]+'" data-tag="'+fbt(x[3])+'" aria-label="'+(bn?"ভিডিও চালান: ":"Play video: ")+tt+'"><em>'+fbt(x[3])+'</em></button><div class="vb"><h3>'+tt+'</h3><a class="vfl" href="'+x[2]+'" target="_blank" rel="noopener">'+(bn?"ফেসবুকে দেখুন ↗":"Watch on Facebook ↗")+'</a></div></div>'}return'<div class="vc"><div class="vt"><em>'+tn(x[0])[bn?2:1]+'</em></div><div class="vb"><h3>'+VT[x[1]][bn?1:0]+"</h3><p>"+(bn?"ভিডিও সেশন • ":"Video session • ")+(x[1]%2?"Facebook":"YouTube")+"</p></div></div>"}).join(""):'<div class="empty">'+(bn?"এই বিষয়ে শীঘ্রই ভিডিও আসছে।":"Videos for this topic are coming soon.")+"</div>";
+document.getElementById("vg").innerHTML=l.length?l.map(function(x){if(x[0]=="fb"){var tt=bn?"ডাঃ শওকতের সচেতনতামূলক ভিডিও "+toBn(x[1]+1):"Awareness video by Dr. Showkat — "+(x[1]+1);return'<div class="vc vfb"><div class="vt vfi"><iframe src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(x[2])+'&show_text=false&width=560" title="'+tt+'" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="vb"><span class="vtag">'+fbt(x[3])+'</span><h3>'+tt+'</h3><a class="vfl" href="'+x[2]+'" target="_blank" rel="noopener">'+(bn?"ফেসবুকে দেখুন ↗":"Watch on Facebook ↗")+'</a></div></div>'}return'<div class="vc"><div class="vt"><em>'+tn(x[0])[bn?2:1]+'</em></div><div class="vb"><h3>'+VT[x[1]][bn?1:0]+"</h3><p>"+(bn?"ভিডিও সেশন • ":"Video session • ")+(x[1]%2?"Facebook":"YouTube")+"</p></div></div>"}).join(""):'<div class="empty">'+(bn?"এই বিষয়ে শীঘ্রই ভিডিও আসছে।":"Videos for this topic are coming soon.")+"</div>";
 ts.onchange=function(){topic=ts.value;vall=false;rt()}}
 function ra(){var h=A.map(function(a,n){var t=tn(a[0]),ps=!!a[3];return'<a class="ac'+(ps?' acp':'')+'" href="'+(ps?a[3]:'#book')+'"'+(ps?' data-lb="'+a[3]+'"':'')+'><div class="am" style="background-image:'+(ps?"url('"+a[3]+"'),":"")+bg(a[0],n)+'"><span class="ab">'+(ps?(bn?"সচেতনতা পোস্টার":"Awareness poster"):t[bn?2:1])+'</span></div><div class="at"><h3>'+a[bn?2:1]+'</h3><div class="af"><span>'+(ps?(bn?"পোস্টার দেখুন":"View poster"):(bn?"পড়ুন":"Read article"))+'</span><span class="go">'+(ps?'⤢':'→')+'</span></div></div></a>'}).join("");
 document.getElementById("ag").innerHTML='<div class="mt">'+h+h+'</div>'}
@@ -1197,6 +1197,13 @@ footer address a{color:#fff}
 .vfb .vt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vfl{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:13.5px;font-weight:600;color:#1877f2;text-decoration:none}
 .vfl:hover{text-decoration:underline}
+
+/* v1.15: facebook player loaded in card */
+.vfb .vt.vfi{background:#0b1620!important;cursor:default}
+.vfb .vt.vfi:after{display:none!important}
+.vfb .vt.vfi iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vfb:hover{transform:none}
+.vtag{display:inline-block;margin-bottom:8px;font-size:12px;font-weight:700;color:var(--pri2);background:var(--soft);border-radius:999px;padding:3px 11px}
 /* v1.8: equal field heights + rating box */
 #rvf input:not([type=radio]):not([type=checkbox]):not([type=file]),#rvf select.f{height:50px;box-sizing:border-box;padding-top:0;padding-bottom:0}
 .rv-rbox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:58px;border:1.5px dashed var(--line);border-radius:14px;padding:6px 14px;background:var(--bg);transition:border-color .2s}
