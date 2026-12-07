@@ -515,6 +515,13 @@ footer .w.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-ite
 .wy-pts+.wy-grid{margin-top:24px}
 @media(min-width:861px){.wy-pts{padding:28px 36px}}
 @media(max-width:700px){.wy-pts{grid-template-columns:1fr;padding:18px;border-radius:20px}}
+
+/* v7.0 (round 7): header Book button centred on all sizes, pulse on mobile too */
+.nv .btn.sm{justify-content:center;align-items:center;text-align:center;line-height:1.2}
+@keyframes bkpm{0%{box-shadow:0 6px 16px color-mix(in srgb,var(--pri) 35%,transparent),0 0 0 0 color-mix(in srgb,var(--pri) 50%,transparent)}100%{box-shadow:0 6px 16px color-mix(in srgb,var(--pri) 35%,transparent),0 0 0 12px transparent}}
+@media(max-width:600px){.nv .btn.sm{animation:bkpm 2.2s infinite!important}}
+@media(max-width:480px){.nv .btn.sm{gap:0!important;line-height:1!important;min-height:40px}.nv .btn.sm:after{line-height:1}}
+@media(prefers-reduced-motion:reduce){.nv .btn.sm{animation:none!important}}
 </style>
 </head>
 <body>
