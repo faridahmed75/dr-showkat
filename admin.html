@@ -213,6 +213,30 @@ body.bn .ax{font-size:12px}
 .rvw{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
 .rvw p{margin:8px 0;color:var(--mut);font-style:italic}
 #printArea{display:none}
+.ins b{display:inline!important;font-weight:700}
+.fl{font-size:13px;font-weight:700;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chp{cursor:pointer;position:relative}.chp input{position:absolute;opacity:0;width:1px;height:1px}
+.chp span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;background:var(--card);transition:.15s}
+.chp input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff}
+.chp input:focus-visible+span{outline:2px solid var(--pri2);outline-offset:2px}
+.med{display:grid;grid-template-columns:22px 1.5fr 1.4fr 84px 88px 112px 32px;gap:6px;align-items:center;margin-bottom:8px}
+.med .inp{padding:8px 9px;font-size:13.5px;border-radius:10px;min-width:0}
+.med .mn{color:var(--mut);font-weight:700;font-size:13px}
+.dur{display:flex;align-items:center;gap:4px;min-width:0}.dur i{font-style:normal;font-size:12px;color:var(--mut)}
+.lnk{border:0;background:none;cursor:pointer;color:var(--mut);padding:0 0 0 4px;font-size:12px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tli{position:relative;padding:0 0 14px}.tli:before{content:"";position:absolute;left:-21px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--pri);border:2px solid #fff}
+.tli b{font-size:13px;display:block;margin-bottom:3px}.tli small{color:var(--mut);display:block;margin-top:3px;font-size:12.5px}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.evc{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit;color:inherit}
+.evc.on{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,139,160,.15)}
+.evc b{font-size:14.5px}.evc small{color:var(--mut);font-size:12.5px}
+.pubf{background:linear-gradient(135deg,var(--soft),var(--card));border:2px solid var(--pri);border-radius:20px;padding:18px}
+.pubf h2{margin:4px 0 8px;font-size:20px}
+.pubf .ey{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--pri)}
+@media (max-width:900px){.med{grid-template-columns:22px 1fr 1fr 32px}.med .inp[data-mn]{grid-column:2/5}.med .dur,.med select[data-md]{grid-column:auto}.med select[data-mc]{grid-column:2/4}}
+
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
  .app{grid-template-columns:1fr}
@@ -257,6 +281,17 @@ body.bn .ax{font-size:12px}
  #printArea table{width:100%;border-collapse:collapse;margin-top:10px}
  #printArea th,#printArea td{border:1px solid #888;padding:5px 6px;text-align:left}
  #printArea th{background:#eee}
+ #printArea .rxp-h{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #2f5a70;padding-bottom:8px}
+ #printArea .rxp-h h1{color:#2f5a70}
+ #printArea .rxp-p{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid #999;padding:6px 0;margin-bottom:8px}
+ #printArea .rxp-b{display:grid;grid-template-columns:34% 1fr;min-height:150mm}
+ #printArea .rxp-l{border-right:1px solid #999;padding-right:10px}
+ #printArea .rxp-r{padding-left:14px}
+ #printArea h4{margin:10px 0 3px;font-size:12.5px}
+ #printArea .rxs{font-size:30px;font-weight:700;color:#2f5a70;line-height:1}
+ #printArea .rxm{margin:7px 0}
+ #printArea .rxp-f{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #999;padding-top:6px;margin-top:10px}
+ #printArea .sig{border-top:1px solid #000;padding-top:2px;min-width:45mm;text-align:center;margin-top:24px}
  #printArea .wm{border:1.5px dashed #b07a00;color:#7a4b00;padding:4px 8px;display:inline-block;font-weight:700;margin:6px 0}
  @page{size:A4;margin:12mm}
 }
@@ -405,13 +440,286 @@ function seedUsers(){return[
  {id:2,nm:bi("Chamber assistant (sample)","চেম্বার সহকারী (নমুনা)"),role:"pa",ch:0,ph:"01XXX-XXX101",on:true},
  {id:3,nm:bi("Chamber assistant (sample)","চেম্বার সহকারী (নমুনা)"),role:"pa",ch:1,ph:"01XXX-XXX102",on:true}]}
 
+/* ================= DIGITAL PRESCRIPTION ================= */
+var DX=[
+ ["F32","Depressive episode","বিষণ্ণতা (ডিপ্রেসিভ এপিসোড)",22,["ssri","sleep"],[16,65]],
+ ["F41.1","Generalised anxiety disorder","জেনারালাইজড অ্যাংজাইটি ডিসঅর্ডার",13,["ssri","bzd"],[18,60]],
+ ["F41.0","Panic disorder","প্যানিক ডিসঅর্ডার",6,["ssri","bzd"],[18,50]],
+ ["F42","Obsessive-compulsive disorder","অবসেসিভ-কম্পালসিভ ডিসঅর্ডার (ওসিডি)",6,["ssri","tca"],[14,50]],
+ ["F31","Bipolar affective disorder","বাইপোলার মুড ডিসঅর্ডার",7,["ms","ap"],[18,55]],
+ ["F20","Schizophrenia","সিজোফ্রেনিয়া",8,["ap"],[18,55]],
+ ["F51.0","Insomnia (non-organic)","অনিদ্রা",6,["sleep","cbt"],[25,70]],
+ ["F19","Substance use disorder","মাদকাসক্তি",9,["detox","anticrave","cbt"],[16,45]],
+ ["F63.8","Internet / gaming addiction","ইন্টারনেট / গেম আসক্তি",4,["cbt"],[12,25]],
+ ["F90","ADHD","এডিএইচডি",3,["adhd","cbt"],[5,16]],
+ ["F84","Autism spectrum disorder","অটিজম",2,["beh","ap"],[3,14]],
+ ["F03","Dementia","ডিমেনশিয়া (স্মৃতিভ্রংশ)",3,["cog"],[60,85]],
+ ["F43.1","Post-traumatic stress disorder","পিটিএসডি",3,["ssri","cbt"],[18,55]],
+ ["F53","Postpartum depression","প্রসব-পরবর্তী বিষণ্ণতা",2,["ssri"],[19,35]],
+ ["G43","Migraine","মাইগ্রেন",3,["mig"],[18,50]],
+ ["G40","Epilepsy","মৃগীরোগ",3,["aed"],[8,50]]];
+function dxI(code){for(var i=0;i<DX.length;i++)if(DX[i][0]===code)return i;return 0}
+function dxN(i,code){var d=DX[i];return(code?d[0]+" · ":"")+(bn?d[2]:d[1])}
+var MC={ssri:["Antidepressant (SSRI)","অ্যান্টিডিপ্রেসেন্ট (SSRI)"],sleep:["Sleep medicine","ঘুমের ওষুধ"],bzd:["Anti-anxiety (short course)","উদ্বেগনাশক (স্বল্পমেয়াদি)"],tca:["Antidepressant (TCA)","অ্যান্টিডিপ্রেসেন্ট (TCA)"],ms:["Mood stabiliser","মুড স্টেবিলাইজার"],ap:["Antipsychotic","অ্যান্টিসাইকোটিক"],detox:["Detox support","ডিটক্স সহায়ক"],anticrave:["Anti-craving medicine","আসক্তি কমানোর ওষুধ"],cbt:["Counselling / CBT","কাউন্সেলিং / সিবিটি"],adhd:["ADHD medicine","এডিএইচডির ওষুধ"],beh:["Behaviour therapy","আচরণ থেরাপি"],cog:["Memory medicine","স্মৃতিশক্তির ওষুধ"],mig:["Migraine preventive","মাইগ্রেন প্রতিরোধী"],aed:["Anti-epileptic","মৃগীরোগের ওষুধ"]};
+function mcN(k){return MC[k]?MC[k][bn?1:0]:k}
+var CCX=[["Low mood","মন খারাপ"],["Sleep problem","ঘুমের সমস্যা"],["Worry / fear","দুশ্চিন্তা / ভয়"],["Palpitation","বুক ধড়ফড়"],["Hearing voices","গায়েবি আওয়াজ শোনা"],["Suspiciousness","সন্দেহপ্রবণতা"],["Over-talkative, little sleep","বেশি কথা, কম ঘুম"],["Repeated thoughts / acts","বারবার একই চিন্তা / কাজ"],["Drug use","মাদক সেবন"],["Mobile / game overuse","মোবাইল / গেম আসক্তি"],["Forgetfulness","ভুলে যাওয়া"],["Headache","মাথাব্যথা"],["Fits / seizure","খিঁচুনি"],["Poor attention","মনোযোগের অভাব"]];
+var INV=[["CBC","সিবিসি"],["TSH","টিএসএইচ"],["Blood sugar","রক্তে শর্করা"],["Lipid profile","লিপিড প্রোফাইল"],["Serum electrolytes","সিরাম ইলেক্ট্রোলাইট"],["ECG","ইসিজি"],["EEG","ইইজি"],["CT scan of brain","মস্তিষ্কের সিটি স্ক্যান"],["Urine drug screen","প্রস্রাবে মাদক পরীক্ষা"]];
+var ADV=[["Take medicines regularly. Do not stop on your own.","নিয়মিত ওষুধ খাবেন। নিজে থেকে বন্ধ করবেন না।"],["Sleep and wake at a fixed time.","নির্দিষ্ট সময়ে ঘুমাবেন ও উঠবেন।"],["No alcohol, smoking or drugs.","মদ, ধূমপান ও মাদক থেকে দূরে থাকবেন।"],["Limit mobile and screen time, especially at night.","মোবাইল ও স্ক্রিন টাইম কমাবেন, বিশেষ করে রাতে।"],["Walk or exercise 30 minutes daily.","প্রতিদিন ৩০ মিনিট হাঁটবেন বা ব্যায়াম করবেন।"],["A family member should keep and give the medicines.","পরিবারের একজন সদস্য ওষুধ রাখবেন ও খাওয়াবেন।"],["Come at once or call 999 if there are thoughts of self-harm.","নিজের ক্ষতির চিন্তা এলে সাথে সাথে আসবেন বা ৯৯৯-এ ফোন করবেন।"]];
+var DOSE=["1+0+0","0+0+1","1+0+1","1+1+1","½+0+½","0+½+0"];
+function pickW(r,arr,wi){var t=0,i;for(i=0;i<arr.length;i++)t+=arr[i][wi];var x=r()*t;for(i=0;i<arr.length;i++){x-=arr[i][wi];if(x<=0)return i}return arr.length-1}
+/* patient history for a booking (fictional, generated) */
+function histFor(b){
+ var out=[];
+ if(b.rp){var r=rng(b.id*7+3),di=pickW(r,DX,3),n=2+Math.floor(r()*4),d=kDate(b.d);
+  for(var i=n;i>=1;i--){var dd=new Date(d);dd.setUTCDate(dd.getUTCDate()-i*(28+Math.floor(r()*30)));var meds=DX[di][4].filter(function(x,j){return j===0||r()<.5});
+   out.push({d:dKey(dd),dx:[DX[di][0]],mc:meds,sc:(di===0||di===13)?Math.max(3,Math.round(20-(n-i)*2.5+(r()-.5)*4)):null,gen:true})}}
+ S.rx.forEach(function(x){if(x.nm===b.nm&&x.bid!==b.id&&x.saved)out.push({d:x.d,dx:x.dx,mc:x.meds.map(function(m){return m.c}),sc:x.sc})});
+ return out.sort(function(a,c){return a.d<c.d?-1:1});
+}
+function rxFor(bid){for(var i=0;i<S.rx.length;i++)if(S.rx[i].bid===bid)return S.rx[i];return null}
+function newRx(b){var h=histFor(b),last=h[h.length-1];
+ var x={id:Date.now(),bid:b.id,nm:b.nm,age:b.age,sx:b.sx,c:b.c,d:b.d,cc:[],cct:"",dx:last?last.dx.slice():[],meds:last?last.mc.map(function(c){return{c:c,n:"",dose:"0+0+1",dur:"30",meal:"a"}}):[{c:"ssri",n:"",dose:"0+0+1",dur:"30",meal:"a"}],inv:[],adv:[0],fu:4,bp:"",wt:"",sc:"",cs:true,note:"",saved:false};
+ S.rx.push(x);return x}
+function pgRx(){
+ if(UI.rxB!=null){var b=findB(UI.rxB);if(b)return rxEditor(b);UI.rxB=null}
+ var today=bkOn(TODAY).filter(function(b){return b.st!=="cancelled"&&b.st!=="noshow"}).sort(function(a,c){return a.c-c.c||a.ser-c.ser}),
+  q=(UI.rq||"").trim().toLowerCase(),done=today.filter(function(b){var x=rxFor(b.id);return x&&x.saved}).length;
+ var list=today.filter(function(b){return!q||NM[b.nm][0].toLowerCase().indexOf(q)>=0||NM[b.nm][1].indexOf(q)>=0||String(b.ser)===q});
+ var saved=S.rx.filter(function(x){return x.saved}).sort(function(a,c){return c.id-a.id}).slice(0,8);
+ return'<p class="lead">'+L("Write the prescription on screen, print it or save it as PDF. Every prescription is saved to the patient’s history and, with consent, feeds the research insights.","স্ক্রিনে প্রেসক্রিপশন লিখুন, প্রিন্ট বা পিডিএফ করুন। প্রতিটি প্রেসক্রিপশন রোগীর ইতিহাসে জমা থাকে এবং সম্মতি থাকলে গবেষণার বিশ্লেষণে যোগ হয়।")+' '+sampleTag()+'</p>'+
+ '<div class="grid g3 mb"><div class="kpi hl"><span>'+L("Patients today","আজকের রোগী")+'</span><b>'+N(today.length)+'</b><small>'+(today.length?[0,1,2].filter(function(c){return today.some(function(b){return b.c===c})}).map(function(c){return chName(c,1)}).join(", "):"—")+'</small></div>'+
+ '<div class="kpi"><span>'+L("Prescriptions written","লেখা প্রেসক্রিপশন")+'</span><b>'+N(done)+'</b><small>'+L("today","আজ")+'</small></div>'+
+ '<div class="kpi"><span>'+L("Still to see","বাকি আছে")+'</span><b>'+N(today.length-done)+'</b><small>'+L("patients","জন রোগী")+'</small></div></div>'+
+ '<div class="card"><div class="row mb"><h3 style="margin:0">'+L("Today’s patients","আজকের রোগী")+'</h3><span class="sp"></span><input class="inp s" id="rxQ" placeholder="'+L("Search name or serial","নাম বা সিরিয়াল খুঁজুন")+'" value="'+esc(UI.rq||"")+'" style="min-width:200px"></div>'+
+ '<div class="tw"><table class="t cards"><thead><tr><th>'+L("Serial","সিরিয়াল")+'</th><th>'+L("Patient (fictional)","রোগী (কাল্পনিক)")+'</th><th class="c-hide">'+L("Age · Sex","বয়স · লিঙ্গ")+'</th><th>'+L("Visit","ভিজিট")+'</th><th>'+L("Prescription","প্রেসক্রিপশন")+'</th><th></th></tr></thead><tbody>'+
+ (list.map(function(b){var x=rxFor(b.id),ok=x&&x.saved;return'<tr><td class="c-ser"><span class="num">#'+N(b.ser)+'</span></td><td class="c-name">'+NM[b.nm][bn?1:0]+'<br><small>'+f12(b.t)+' · '+chName(b.c,1)+'</small></td><td class="c-hide">'+N(b.age)+' · '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</td><td class="c-st">'+(ok?'<span class="chip st-visited">'+L("Written","লেখা হয়েছে")+'</span>':x?'<span class="chip st-draft">'+L("Draft","খসড়া")+'</span>':'<span class="chip st-pending">'+L("Not yet","এখনো না")+'</span>')+'</td><td class="c-x"><button class="btn xs'+(ok?" o":"")+'" data-rx="'+b.id+'">'+(ok?L("Open","খুলুন"):L("Write","লিখুন"))+'</button>'+(b.rp?' <button class="btn xs g" data-hx="'+b.id+'">'+L("History","ইতিহাস")+'</button>':'')+'</td></tr>'}).join("")||'<tr><td colspan="6" class="empty">'+L("No patients today.","আজ কোনো রোগী নেই।")+'</td></tr>')+
+ '</tbody></table></div></div>'+
+ (saved.length?'<div class="card mt"><h3>'+L("Recently written","সাম্প্রতিক প্রেসক্রিপশন")+'</h3>'+saved.map(function(x){return'<div class="li"><div class="tx"><b>'+NM[x.nm][bn?1:0]+'</b><small>'+fD(x.d)+' · '+(x.dx.length?x.dx.map(function(c){return dxN(dxI(c))}).join(", "):"—")+'</small></div><button class="btn xs o" data-rx="'+x.bid+'">'+L("Open","খুলুন")+'</button><button class="btn xs g" data-rxp="'+x.bid+'">'+L("Print","প্রিন্ট")+'</button></div>'}).join("")+'</div>':'');
+}
+function histHTML(b){var h=histFor(b);if(!h.length)return'<div class="empty" style="padding:14px">'+L("First visit — no history yet.","প্রথম ভিজিট — আগের কোনো ইতিহাস নেই।")+'</div>';
+ return'<div class="tl">'+h.slice().reverse().map(function(v){return'<div class="tli"><b>'+fD(v.d,true)+'</b><div>'+v.dx.map(function(c){return'<span class="tag">'+dxN(dxI(c),1)+'</span>'}).join(" ")+'</div><small>'+v.mc.map(mcN).join(" · ")+(v.sc!=null&&v.sc!==""?' · PHQ-9 '+N(v.sc):'')+'</small></div>'}).join("")+'</div>'}
+function chips(name,arr,sel){return'<div class="chips">'+arr.map(function(a,i){return'<label class="chp"><input type="checkbox" data-'+name+'="'+i+'"'+(sel.indexOf(i)>=0?" checked":"")+'><span>'+a[bn?1:0]+'</span></label>'}).join("")+'</div>'}
+function rxEditor(b){
+ var x=rxFor(b.id)||newRx(b);
+ var meds=x.meds.map(function(m,i){return'<div class="med"><span class="mn">'+N(i+1)+'.</span><select class="inp" data-mc="'+i+'" aria-label="'+L("Medicine group","ওষুধের ধরন")+'">'+Object.keys(MC).map(function(k){return'<option value="'+k+'"'+(k===m.c?" selected":"")+'>'+mcN(k)+'</option>'}).join("")+'</select>'+
+  '<input class="inp" data-mn="'+i+'" value="'+esc(m.n)+'" placeholder="'+L("Medicine name & strength (doctor types)","ওষুধের নাম ও মাত্রা (ডাক্তার লিখবেন)")+'">'+
+  '<select class="inp" data-md="'+i+'" aria-label="'+L("Dose","মাত্রা")+'">'+DOSE.map(function(d){return'<option'+(d===m.dose?" selected":"")+'>'+N(d)+'</option>'}).join("")+'</select>'+
+  '<span class="dur"><input class="inp" data-mu="'+i+'" value="'+esc(N(m.dur))+'" inputmode="numeric" aria-label="'+L("Days","দিন")+'"><i>'+L("days","দিন")+'</i></span>'+
+  '<select class="inp" data-mm="'+i+'" aria-label="'+L("When","কখন")+'"><option value="a"'+(m.meal==="a"?" selected":"")+'>'+L("After meal","খাবারের পরে")+'</option><option value="b"'+(m.meal==="b"?" selected":"")+'>'+L("Before meal","খাবারের আগে")+'</option></select>'+
+  '<button class="ib" data-mx="'+i+'" aria-label="'+L("Remove","বাদ দিন")+'">✕</button></div>'}).join("");
+ return'<div class="row mb"><button class="btn sm g" id="rxBack">‹ '+L("Today’s patients","আজকের রোগী")+'</button><span class="sp"></span>'+(x.saved?'<span class="saved">'+L("Saved","সেভ হয়েছে")+'</span>':'<span class="dirty">'+L("Draft","খসড়া")+'</span>')+'</div>'+
+ '<div class="grid g21"><div class="card">'+
+  '<div class="rxh"><div><b style="font-size:17px">'+NM[b.nm][bn?1:0]+'</b> '+sampleTag()+'<div class="hint">'+N(b.age)+' '+L("yrs","বছর")+' · '+(b.sx==="M"?L("Male","পুরুষ"):L("Female","মহিলা"))+' · '+L("Serial","সিরিয়াল")+' #'+N(b.ser)+' · '+chName(b.c,1)+' · '+fD(b.d)+'</div></div></div>'+
+  '<div class="pair mt"><label class="f"><span>'+L("Blood pressure","রক্তচাপ")+'</span><input class="inp" id="rxBp" value="'+esc(x.bp)+'" placeholder="120/80"></label><label class="f"><span>'+L("Weight (kg)","ওজন (কেজি)")+'</span><input class="inp" id="rxWt" value="'+esc(x.wt)+'" inputmode="decimal"></label></div>'+
+  '<div class="fl">'+L("Chief complaints","প্রধান সমস্যা")+'</div>'+chips("cc",CCX,x.cc)+'<input class="inp mt" id="rxCt" value="'+esc(x.cct)+'" placeholder="'+L("Other complaints, duration…","অন্যান্য সমস্যা, কতদিন ধরে…")+'">'+
+  '<div class="fl">'+L("Diagnosis","রোগ নির্ণয়")+'</div><div class="row" style="gap:6px">'+x.dx.map(function(c,i){return'<span class="tag" style="padding:4px 10px">'+dxN(dxI(c),1)+' <button class="lnk" data-dxx="'+i+'" aria-label="'+L("Remove","বাদ দিন")+'">✕</button></span>'}).join("")+
+  '<select class="inp s" id="rxDx"><option value="">＋ '+L("Add diagnosis","রোগ যোগ করুন")+'</option>'+DX.map(function(d,i){return'<option value="'+d[0]+'">'+dxN(i,1)+'</option>'}).join("")+'</select></div>'+
+  (x.dx.some(function(c){return c==="F32"||c==="F53"})?'<label class="f mt" style="max-width:240px"><span>'+L("PHQ-9 score (0–27)","পিএইচকিউ-৯ স্কোর (০–২৭)")+'</span><input class="inp" id="rxSc" inputmode="numeric" value="'+esc(x.sc)+'"></label>':'')+
+  '<div class="fl">℞ '+L("Medicines","ওষুধ")+'</div><div class="note y" style="margin-bottom:10px;font-size:12.5px">'+L("Demo shows medicine groups only. The real system will have the doctor’s own medicine list.","ডেমোতে শুধু ওষুধের ধরন দেখানো হয়েছে। আসল সিস্টেমে ডাক্তারের নিজের ওষুধের তালিকা থাকবে।")+'</div>'+meds+'<button class="btn sm o" id="rxAddM">＋ '+L("Add medicine","ওষুধ যোগ করুন")+'</button>'+
+  '<div class="fl">'+L("Investigations","পরীক্ষা")+'</div>'+chips("iv",INV,x.inv)+
+  '<div class="fl">'+L("Advice","পরামর্শ")+'</div>'+chips("ad",ADV,x.adv)+
+  '<label class="f mt"><span>'+L("Note to patient","রোগীর জন্য নোট")+'</span><textarea class="inp" id="rxNt">'+esc(x.note)+'</textarea></label>'+
+  '<div class="pair"><label class="f"><span>'+L("Follow-up after","পরবর্তী সাক্ষাৎ")+'</span><select class="inp" id="rxFu">'+[1,2,4,6,8,12].map(function(w){return'<option value="'+w+'"'+(w===x.fu?" selected":"")+'>'+N(w)+' '+L("weeks","সপ্তাহ পর")+'</option>'}).join("")+'</select></label><div></div></div>'+
+  '<label class="chk"><input type="checkbox" id="rxCs"'+(x.cs?" checked":"")+'><span><b>'+L("Patient agrees to anonymous research use","রোগী নাম-পরিচয় ছাড়া গবেষণায় ব্যবহারে সম্মত")+'</b><br><small class="hint">'+L("Name and phone are never used in research. Wording to be approved by the doctor.","গবেষণায় নাম ও ফোন নম্বর কখনো ব্যবহার হয় না। লেখাটি ডাক্তার অনুমোদন করবেন।")+'</small></span></label>'+
+  '<div class="row mt"><button class="btn g" id="rxPrint">🖨 '+L("Print / PDF","প্রিন্ট / পিডিএফ")+'</button><span class="sp"></span><button class="btn" id="rxSave">'+L("Save prescription","প্রেসক্রিপশন সেভ")+'</button></div>'+
+ '</div><div><div class="card"><div class="row"><h3 style="margin:0">'+L("Patient history","রোগীর ইতিহাস")+'</h3><span class="sp"></span>'+(histFor(b).length?'<button class="btn xs o" id="rxRep">'+L("Repeat last","আগেরটি আবার")+'</button>':'')+'</div><p class="sub">'+L("Earlier visits (sample)","আগের ভিজিট (নমুনা)")+'</p>'+histHTML(b)+'</div></div></div>';
+}
+function bindRx(){
+ $$("[data-rxp]").forEach(function(btn){btn.onclick=function(){var b=findB(+btn.dataset.rxp);if(b)printRx(b,rxFor(b.id))}});
+ if(UI.rxB==null){
+  var q=$("#rxQ");if(q)q.oninput=function(){UI.rq=this.value;var p=this.selectionStart;render();var n=$("#rxQ");n.focus();n.setSelectionRange(p,p)};
+  $$("[data-rx]").forEach(function(btn){btn.onclick=function(){UI.rxB=+btn.dataset.rx;render();window.scrollTo(0,0)}});
+  $$("[data-hx]").forEach(function(btn){btn.onclick=function(){var b=findB(+btn.dataset.hx);modal('<h3>'+L("History","ইতিহাস")+' — '+NM[b.nm][bn?1:0]+xBtn()+'</h3>'+histHTML(b))}});
+  return}
+ var b=findB(UI.rxB),x=rxFor(b.id);
+ function grab(){x.bp=$("#rxBp").value;x.wt=$("#rxWt").value;x.cct=$("#rxCt").value;x.note=$("#rxNt").value;x.fu=+$("#rxFu").value;x.cs=$("#rxCs").checked;var sc=$("#rxSc");if(sc)x.sc=sc.value.replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)});
+  x.cc=$$("[data-cc]").filter(function(e){return e.checked}).map(function(e){return+e.dataset.cc});x.inv=$$("[data-iv]").filter(function(e){return e.checked}).map(function(e){return+e.dataset.iv});x.adv=$$("[data-ad]").filter(function(e){return e.checked}).map(function(e){return+e.dataset.ad});
+  x.meds.forEach(function(m,i){m.c=$('[data-mc="'+i+'"]').value;m.n=$('[data-mn="'+i+'"]').value;m.dose=DOSE[$('[data-md="'+i+'"]').selectedIndex];m.dur=$('[data-mu="'+i+'"]').value.replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)});m.meal=$('[data-mm="'+i+'"]').value})}
+ UI.rxGrab=grab;
+ $("#rxBack").onclick=function(){grab();save();UI.rxB=null;render()};
+ $("#rxDx").onchange=function(){grab();if(this.value&&x.dx.indexOf(this.value)<0)x.dx.push(this.value);render()};
+ $$("[data-dxx]").forEach(function(e){e.onclick=function(){grab();x.dx.splice(+e.dataset.dxx,1);render()}});
+ $("#rxAddM").onclick=function(){grab();x.meds.push({c:"ssri",n:"",dose:"0+0+1",dur:"30",meal:"a"});render()};
+ $$("[data-mx]").forEach(function(e){e.onclick=function(){grab();x.meds.splice(+e.dataset.mx,1);render()}});
+ var rp=$("#rxRep");if(rp)rp.onclick=function(){grab();var h=histFor(b),l=h[h.length-1];x.dx=l.dx.slice();x.meds=l.mc.map(function(c){return{c:c,n:"",dose:"0+0+1",dur:"30",meal:"a"}});render();toast(L("Last prescription copied","আগের প্রেসক্রিপশন কপি হয়েছে"))};
+ $("#rxSave").onclick=function(){grab();if(!x.dx.length){toast(L("Add a diagnosis first","আগে রোগ নির্ণয় যোগ করুন"));return}x.saved=true;if(b.st!=="visited")b.st="visited";save();logA("Prescription saved for "+NM[b.nm][0],"প্রেসক্রিপশন সেভ: "+NM[b.nm][1]);render();toast(L("Prescription saved to patient history","প্রেসক্রিপশন রোগীর ইতিহাসে সেভ হয়েছে"))};
+ $("#rxPrint").onclick=function(){grab();save();printRx(b,x)};
+}
+function printRx(b,x){
+ var c=CH[b.c],i=bn?1:0;
+ var h='<div class="rxp"><div class="rxp-h"><div><h1>'+L("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন")+'</h1><div>'+L("MBBS, MPH (NIPSOM), MCPS (Psychiatry)","এমবিবিএস, এমপিএইচ (নিপসম), এমসিপিএস (সাইকিয়াট্রি)")+'</div><div>'+L("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ")+'</div><div>'+L("BMDC Reg. No. A46127","বিএমডিসি রেজি. নং A46127")+'</div></div><div style="text-align:right"><b>'+c.n[i]+'</b><div>'+c.a[i]+'</div><div>'+L("Serial","সিরিয়াল")+': '+N(c.p)+'</div></div></div>'+
+ '<div class="wm">'+L("DEMO — sample prescription, fictional patient. Not for medical use.","ডেমো — নমুনা প্রেসক্রিপশন, কাল্পনিক রোগী। চিকিৎসায় ব্যবহারযোগ্য নয়।")+'</div>'+
+ '<div class="rxp-p"><span>'+L("Name","নাম")+': <b>'+NM[b.nm][i]+'</b></span><span>'+L("Age","বয়স")+': '+N(b.age)+'</span><span>'+L("Sex","লিঙ্গ")+': '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</span><span>'+L("Date","তারিখ")+': '+fD(x.d,true)+'</span></div>'+
+ '<div class="rxp-b"><div class="rxp-l">'+(x.bp||x.wt?'<h4>'+L("O/E","পরীক্ষা")+'</h4><div>'+(x.bp?'BP: '+esc(x.bp)+'<br>':'')+(x.wt?L("Wt","ওজন")+': '+esc(x.wt)+' kg':'')+'</div>':'')+
+ '<h4>'+L("C/C","প্রধান সমস্যা")+'</h4><div>'+x.cc.map(function(k){return"• "+CCX[k][i]}).join("<br>")+(x.cct?"<br>• "+esc(x.cct):"")+'</div>'+
+ '<h4>'+L("Diagnosis","রোগ নির্ণয়")+'</h4><div>'+x.dx.map(function(c){return dxN(dxI(c),1)}).join("<br>")+'</div>'+
+ (x.inv.length?'<h4>'+L("Investigations","পরীক্ষা")+'</h4><div>'+x.inv.map(function(k){return"• "+INV[k][i]}).join("<br>")+'</div>':'')+'</div>'+
+ '<div class="rxp-r"><div class="rxs">℞</div>'+x.meds.map(function(m,j){return'<div class="rxm"><b>'+N(j+1)+'. '+(esc(m.n)||"["+mcN(m.c)+"]")+'</b><div>'+N(m.dose)+' · '+(m.meal==="b"?L("before meal","খাবারের আগে"):L("after meal","খাবারের পরে"))+' · '+N(m.dur)+' '+L("days","দিন")+'</div></div>'}).join("")+
+ (x.adv.length?'<h4>'+L("Advice","পরামর্শ")+'</h4><div>'+x.adv.map(function(k){return"• "+ADV[k][i]}).join("<br>")+'</div>':'')+(x.note?'<div style="margin-top:6px">'+esc(x.note)+'</div>':'')+
+ '<h4>'+L("Follow-up","পরবর্তী সাক্ষাৎ")+'</h4><div>'+N(x.fu)+' '+L("weeks later, with this prescription","সপ্তাহ পর, এই প্রেসক্রিপশনসহ")+'</div></div></div>'+
+ '<div class="rxp-f"><span>'+L("Emergency: call 999","জরুরি প্রয়োজনে: ৯৯৯")+'</span><span class="sig">'+L("Signature","স্বাক্ষর")+'</span></div></div>';
+ $("#printArea").innerHTML=h;var old=document.title;document.title=(bn?"প্রেসক্রিপশন-":"prescription-")+x.d;
+ setTimeout(function(){window.print();document.title=old},60);toast(L("Choose “Save as PDF” in the print window","প্রিন্ট উইন্ডোতে “Save as PDF” বেছে নিন"));
+}
+
+/* ================= MEDICAL CAMPS ================= */
+var AREA=[["Shibganj","শিবগঞ্জ"],["Bogura Sadar","বগুড়া সদর"],["Sonatala","সোনাতলা"],["Gabtali","গাবতলী"],["Kahaloo","কাহালু"],["Dhunat","ধুনট"],["Joypurhat Sadar","জয়পুরহাট সদর"],["Panchbibi","পাঁচবিবি"],["Other","অন্যান্য"]];
+var CONC=["dep","gad","slp","add","chd","sch","dem","mig","epi"];
+function seedCamps(){
+ var ev=[{id:1,t:bi("Free mental health camp — Shibganj","বিনামূল্যে মানসিক স্বাস্থ্য ক্যাম্প — শিবগঞ্জ"),d:dKey(dShift(12)),tm:bi("9 AM – 2 PM","সকাল ৯টা – দুপুর ২টা"),v:bi("Sample venue, Kichok Bazar, Shibganj","নমুনা ভেন্যু, কিচক বাজার, শিবগঞ্জ"),cap:150,open:true,web:true,sms:true,ds:bi("Free consultation for mental health, sleep and addiction problems. Bring old prescriptions.","মানসিক স্বাস্থ্য, ঘুম ও আসক্তির সমস্যায় বিনামূল্যে পরামর্শ। পুরোনো প্রেসক্রিপশন সঙ্গে আনুন।")},
+  {id:2,t:bi("Mental health awareness camp — Joypurhat","মানসিক স্বাস্থ্য সচেতনতা ক্যাম্প — জয়পুরহাট"),d:dKey(dShift(-45)),tm:bi("10 AM – 3 PM","সকাল ১০টা – বিকাল ৩টা"),v:bi("Sample venue, Joypurhat Sadar","নমুনা ভেন্যু, জয়পুরহাট সদর"),cap:120,open:false,web:false,sms:true,ds:bi("","")}];
+ var r=rng(3131),rg=[];
+ [[1,87,12],[2,104,45]].forEach(function(e){for(var i=0;i<e[1];i++){var past=e[0]===2,x=r();rg.push({id:e[0]*1000+i,ev:e[0],tk:i+1,nm:Math.floor(r()*NM.length),age:8+Math.floor(r()*62),sx:r()<.5?"M":"F",ar:Math.floor(r()*AREA.length),cn:CONC[Math.floor(r()*CONC.length)],ph:"01"+(3+Math.floor(r()*7))+"XX-XXX"+(100+Math.floor(r()*900)),st:past?(x<.87?"attended":"noshow"):"registered",src:r()<.6?"web":r()<.85?"phone":"onsite",d:dKey(dShift(-(e[2]+Math.floor(r()*20))))})}});
+ return{ev:ev,rg:rg};
+}
+function evById(id){for(var i=0;i<S.ev.length;i++)if(S.ev[i].id===id)return S.ev[i];return S.ev[0]}
+function rgOf(id){return S.rg.filter(function(g){return g.ev===id})}
+function rgName(g){return g.cn2||NM[g.nm][bn?1:0]}
+function pgCamps(){
+ var e=evById(UI.ev||S.ev[0].id),all=rgOf(e.id),q=(UI.cq||"").trim().toLowerCase(),past=e.d<TODAY;
+ var list=all.filter(function(g){return!q||rgName(g).toLowerCase().indexOf(q)>=0||String(g.tk)===q||g.ph.indexOf(q)>=0});
+ var att=all.filter(function(g){return g.st==="attended"}).length,cnt={};all.forEach(function(g){cnt[g.cn]=(cnt[g.cn]||0)+1});
+ var cards=S.ev.slice().sort(function(a,c){return a.d<c.d?1:-1}).map(function(v){var n=rgOf(v.id).length,ps=v.d<TODAY;return'<button class="evc'+(v.id===e.id?" on":"")+'" data-ev="'+v.id+'"><span class="row" style="gap:6px"><span class="chip '+(ps?"st-noshow":v.open?"st-published":"st-draft")+'">'+(ps?L("Finished","শেষ"):v.open?L("Registration open","নিবন্ধন চলছে"):L("Closed","বন্ধ"))+'</span></span><b>'+esc(T2(v.t))+'</b><small>'+fD(v.d,true)+'</small><div class="prog"><div style="width:'+Math.min(100,n/v.cap*100)+'%"></div></div><small>'+N(n)+' / '+N(v.cap)+' '+L("registered","নিবন্ধিত")+'</small></button>'}).join("");
+ return'<p class="lead">'+L("Announce a free camp on the website, take registrations online or by phone, and check people in on the day.","ওয়েবসাইটে বিনামূল্যে ক্যাম্পের ঘোষণা দিন, অনলাইনে বা ফোনে নিবন্ধন নিন এবং ক্যাম্পের দিন উপস্থিতি নিশ্চিত করুন।")+' '+sampleTag()+'</p>'+
+ '<div class="row mb"><h3 style="margin:0">'+L("Camps","ক্যাম্প")+'</h3><span class="sp"></span>'+(ROLE==="doc"?'<button class="btn sm" id="evNew">＋ '+L("New camp","নতুন ক্যাম্প")+'</button>':'')+'</div>'+
+ '<div class="evs mb">'+cards+'</div>'+
+ '<div class="card"><div class="row"><h3 style="margin:0">'+esc(T2(e.t))+'</h3><span class="sp"></span><button class="btn sm g" id="evForm">'+L("Preview public form","পাবলিক ফর্ম দেখুন")+'</button>'+(ROLE==="doc"?'<button class="btn sm o" id="evEdit">'+L("Edit camp","ক্যাম্প এডিট")+'</button>':'')+'</div>'+
+ '<p class="sub" style="margin-top:4px">'+fD(e.d,true)+' · '+esc(T2(e.tm))+' · '+esc(T2(e.v))+'</p>'+
+ '<div class="grid g4"><div class="kpi"><span>'+L("Registered","নিবন্ধিত")+'</span><b>'+N(all.length)+'</b><small>'+L("of","মোট")+' '+N(e.cap)+' '+L("places","আসনের মধ্যে")+'</small></div><div class="kpi"><span>'+L("Places left","বাকি আসন")+'</span><b>'+N(Math.max(0,e.cap-all.length))+'</b></div><div class="kpi"><span>'+L("Attended","উপস্থিত")+'</span><b>'+N(att)+'</b><small>'+(past?L("camp finished","ক্যাম্প শেষ"):L("check in on the day","ক্যাম্পের দিন চেক-ইন"))+'</small></div><div class="kpi"><span>'+L("Registered online","অনলাইনে নিবন্ধন")+'</span><b>'+N(all.filter(function(g){return g.src==="web"}).length)+'</b></div></div>'+
+ '<div class="grid g21 mt"><div><div class="row mb"><input class="inp s" id="cQ" placeholder="'+L("Search name, token, phone","নাম, টোকেন, ফোন খুঁজুন")+'" value="'+esc(UI.cq||"")+'" style="flex:1;min-width:160px"><button class="btn sm g" id="cCsv">⬇ CSV</button><button class="btn sm g" id="cPdf">⬇ PDF</button></div>'+
+  '<div class="tw" style="max-height:520px;overflow:auto"><table class="t cards"><thead><tr><th>'+L("Token","টোকেন")+'</th><th>'+L("Name (fictional)","নাম (কাল্পনিক)")+'</th><th class="c-hide">'+L("Age · Sex","বয়স · লিঙ্গ")+'</th><th class="c-hide">'+L("Area","এলাকা")+'</th><th>'+L("Main concern","প্রধান সমস্যা")+'</th><th>'+L("Status","স্ট্যাটাস")+'</th><th></th></tr></thead><tbody>'+
+  (list.map(function(g){return'<tr><td class="c-ser"><span class="num">#'+N(g.tk)+'</span></td><td class="c-name">'+esc(rgName(g))+'<br><small>'+N(g.ph)+'</small></td><td class="c-hide">'+N(g.age)+' · '+(g.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td class="c-hide">'+AREA[g.ar][bn?1:0]+'</td><td><span class="tag">'+topic(g.cn)+'</span></td><td class="c-st">'+(g.st==="attended"?'<span class="chip st-visited">'+L("Attended","উপস্থিত")+'</span>':g.st==="noshow"?'<span class="chip st-noshow">'+L("Did not come","আসেননি")+'</span>':'<span class="chip st-confirmed">'+L("Registered","নিবন্ধিত")+'</span>')+'</td><td class="c-x">'+(g.st==="registered"?'<button class="btn xs" data-ci="'+g.id+'">✓ '+L("Check in","চেক-ইন")+'</button>':'')+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">'+L("No registrations found.","কোনো নিবন্ধন পাওয়া যায়নি।")+'</td></tr>')+'</tbody></table></div></div>'+
+  '<div class="card" style="padding:16px"><h3>'+L("Main concerns","প্রধান সমস্যা")+'</h3><p class="sub">'+L("Helps plan which specialists and medicines to bring","কোন বিশেষজ্ঞ ও ওষুধ লাগবে তা ঠিক করতে সাহায্য করে")+'</p>'+hbars(CONC.filter(function(k){return cnt[k]}).sort(function(a,c){return cnt[c]-cnt[a]}).map(function(k){return{l:topic(k),v:cnt[k],tl:L("Registrations","নিবন্ধন")}}))+
+  '<div class="mt">'+tog("evOpen",e.open,L("Registration open","নিবন্ধন চালু"),ROLE==="doc"?"":" disabled")+'</div><div class="mt">'+tog("evWeb",e.web,L("Show banner on website","ওয়েবসাইটে ব্যানার দেখান"),ROLE==="doc"?"":" disabled")+'</div><div class="mt">'+tog("evSms",e.sms,L("SMS confirmation with token","টোকেনসহ এসএমএস নিশ্চিতকরণ"),ROLE==="doc"?"":" disabled")+'</div></div></div></div>';
+}
+function evForm(e){
+ e=e||{t:bi("",""),d:dKey(dShift(14)),tm:bi("9 AM – 2 PM","সকাল ৯টা – দুপুর ২টা"),v:bi("",""),cap:100,ds:bi("","")};
+ return'<div class="pair"><label class="f"><span>'+L("Camp name","ক্যাম্পের নাম")+'<i>English</i></span><input class="inp" id="eTe" value="'+esc(e.t.en)+'"></label><label class="f"><span>'+L("Camp name","ক্যাম্পের নাম")+'<i>বাংলা</i></span><input class="inp" id="eTb" value="'+esc(e.t.bn)+'"></label></div>'+
+ '<div class="pair"><label class="f"><span>'+L("Date","তারিখ")+'</span><input class="inp" type="date" id="eD" value="'+e.d+'"></label><label class="f"><span>'+L("Places","আসন সংখ্যা")+'</span><input class="inp" id="eC" inputmode="numeric" value="'+e.cap+'"></label></div>'+
+ '<div class="pair"><label class="f"><span>'+L("Time","সময়")+'<i>English</i></span><input class="inp" id="eMe" value="'+esc(e.tm.en)+'"></label><label class="f"><span>'+L("Time","সময়")+'<i>বাংলা</i></span><input class="inp" id="eMb" value="'+esc(e.tm.bn)+'"></label></div>'+
+ '<div class="pair"><label class="f"><span>'+L("Venue","স্থান")+'<i>English</i></span><input class="inp" id="eVe" value="'+esc(e.v.en)+'"></label><label class="f"><span>'+L("Venue","স্থান")+'<i>বাংলা</i></span><input class="inp" id="eVb" value="'+esc(e.v.bn)+'"></label></div>'+
+ '<div class="pair"><label class="f"><span>'+L("About the camp","ক্যাম্পের বিবরণ")+'<i>English</i></span><textarea class="inp" id="eSe">'+esc(e.ds.en)+'</textarea></label><label class="f"><span>'+L("About the camp","ক্যাম্পের বিবরণ")+'<i>বাংলা</i></span><textarea class="inp" id="eSb">'+esc(e.ds.bn)+'</textarea></label></div>';
+}
+function readEv(e){e.t=bi($("#eTe").value.trim()||$("#eTb").value.trim(),$("#eTb").value.trim()||$("#eTe").value.trim());e.d=$("#eD").value||e.d;e.cap=parseInt($("#eC").value,10)||100;e.tm=bi($("#eMe").value,$("#eMb").value);e.v=bi($("#eVe").value,$("#eVb").value);e.ds=bi($("#eSe").value,$("#eSb").value);return e}
+function bindCamps(){
+ var e=evById(UI.ev||S.ev[0].id);
+ $$("[data-ev]").forEach(function(b){b.onclick=function(){UI.ev=+b.dataset.ev;UI.cq="";render()}});
+ var q=$("#cQ");q.oninput=function(){UI.cq=this.value;var p=this.selectionStart;render();var n=$("#cQ");n.focus();n.setSelectionRange(p,p)};
+ $$("[data-ci]").forEach(function(b){b.onclick=function(){S.rg.forEach(function(g){if(g.id===+b.dataset.ci)g.st="attended"});save();render();toast(L("Checked in","চেক-ইন হয়েছে"))}});
+ [["#evOpen","open"],["#evWeb","web"],["#evSms","sms"]].forEach(function(x){var el=$(x[0]);if(el)el.onchange=function(){e[x[1]]=this.checked;save();render()}});
+ var nw=$("#evNew");if(nw)nw.onclick=function(){modal('<h3>'+L("New camp","নতুন ক্যাম্প")+xBtn()+'</h3>'+evForm()+'<div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="eOk">'+L("Create camp","ক্যাম্প তৈরি")+'</button></div>',true);
+  $("#eOk").onclick=function(){var v=readEv({id:Date.now(),open:true,web:true,sms:true});if(!v.t.en){toast(L("Add a camp name","ক্যাম্পের নাম লিখুন"));return}S.ev.push(v);UI.ev=v.id;save();closeModal();logA("Created camp: "+v.t.en,"ক্যাম্প তৈরি: "+v.t.bn);render();toast(L("Camp created — registration is open","ক্যাম্প তৈরি — নিবন্ধন চালু"))}};
+ var ed=$("#evEdit");if(ed)ed.onclick=function(){modal('<h3>'+L("Edit camp","ক্যাম্প এডিট")+xBtn()+'</h3>'+evForm(e)+'<div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="eOk">'+L("Save","সেভ")+'</button></div>',true);$("#eOk").onclick=function(){readEv(e);save();closeModal();render();toast(L("Saved","সেভ হয়েছে"))}};
+ $("#evForm").onclick=function(){
+  var n=rgOf(e.id).length,full=n>=e.cap||!e.open||e.d<TODAY;
+  modal('<h3>'+L("Website preview","ওয়েবসাইট প্রিভিউ")+xBtn()+'</h3><div class="pubf"><span class="ey">'+L("Free medical camp","বিনামূল্যে মেডিকেল ক্যাম্প")+'</span><h2>'+esc(T2(e.t))+'</h2><p>📅 '+fD(e.d,true)+' · '+esc(T2(e.tm))+'<br>📍 '+esc(T2(e.v))+'</p>'+(T2(e.ds)?'<p class="hint">'+esc(T2(e.ds))+'</p>':'')+
+   (full?'<div class="note">'+L("Registration is closed for this camp.","এই ক্যাম্পের নিবন্ধন বন্ধ।")+'</div>':
+   '<label class="f"><span>'+L("Full name","পুরো নাম")+'</span><input class="inp" id="pN"></label><div class="pair"><label class="f"><span>'+L("Mobile number","মোবাইল নম্বর")+'</span><input class="inp" id="pP" inputmode="tel" placeholder="01XXXXXXXXX"></label><label class="f"><span>'+L("Age","বয়স")+'</span><input class="inp" id="pA" inputmode="numeric"></label></div>'+
+   '<div class="pair"><label class="f"><span>'+L("Sex","লিঙ্গ")+'</span><select class="inp" id="pS"><option value="M">'+L("Male","পুরুষ")+'</option><option value="F">'+L("Female","মহিলা")+'</option></select></label><label class="f"><span>'+L("Area","এলাকা")+'</span><select class="inp" id="pR">'+AREA.map(function(a,i){return'<option value="'+i+'">'+a[bn?1:0]+'</option>'}).join("")+'</select></label></div>'+
+   '<label class="f"><span>'+L("Main concern","প্রধান সমস্যা")+'</span><select class="inp" id="pC">'+CONC.map(function(k){return'<option value="'+k+'">'+topic(k)+'</option>'}).join("")+'</select></label>'+
+   '<label class="chk"><input type="checkbox" id="pOk"><span>'+L("I agree that my details are used to organise this camp.","ক্যাম্প আয়োজনের জন্য আমার তথ্য ব্যবহারে আমি সম্মত।")+'</span></label><button class="btn" id="pGo" style="width:100%">'+L("Register for free","বিনামূল্যে নিবন্ধন করুন")+'</button><p class="hint" style="text-align:center">'+N(Math.max(0,e.cap-n))+' '+L("places left","টি আসন বাকি")+'</p>')+'</div>');
+  var go=$("#pGo");if(go)go.onclick=function(){if(!$("#pN").value.trim()||!$("#pP").value.trim()){toast(L("Name and mobile number are required","নাম ও মোবাইল নম্বর দিতে হবে"));return}if(!$("#pOk").checked){toast(L("Please tick the consent box","সম্মতির ঘরে টিক দিন"));return}
+   var tk=rgOf(e.id).reduce(function(m,g){return Math.max(m,g.tk)},0)+1,nm=$("#pN").value.trim();
+   S.rg.push({id:Date.now(),ev:e.id,tk:tk,nm:0,cn2:nm,age:+$("#pA").value||30,sx:$("#pS").value,ar:+$("#pR").value,cn:$("#pC").value,ph:$("#pP").value.replace(/^(\d{3})\d+(\d{3})$/,"$1XX-XXX$2"),st:"registered",src:"web",d:TODAY});save();
+   $(".pubf").innerHTML='<div style="text-align:center;padding:20px 0"><div style="font-size:40px">✅</div><h2>'+L("You are registered","আপনার নিবন্ধন সম্পন্ন")+'</h2><p>'+L("Your token number is","আপনার টোকেন নম্বর")+' <b style="font-size:22px">#'+N(tk)+'</b></p><p class="hint">'+(e.sms?L("An SMS with the token is sent to your phone (demo: not really sent).","টোকেনসহ একটি এসএমএস আপনার ফোনে যাবে (ডেমো: আসলে পাঠানো হয়নি)।"):"")+'</p><button class="btn" data-close>'+L("Close","বন্ধ করুন")+'</button></div>';
+   logA("New camp registration #"+tk,"নতুন ক্যাম্প নিবন্ধন #"+toBn(tk));render()}};
+ $("#cCsv").onclick=function(){var rows=[["Token","Name","Phone","Age","Sex","Area","Main concern","Status","Registered via","Date"]].concat(rgOf(e.id).map(function(g){return[g.tk,g.cn2||NM[g.nm][0],g.ph,g.age,g.sx,AREA[g.ar][0],topic2en(g.cn),g.st,g.src,g.d]}));dlCsv(rows,"camp-registrations-sample.csv")};
+ $("#cPdf").onclick=function(){var l=rgOf(e.id);$("#printArea").innerHTML='<h1>'+esc(T2(e.t))+'</h1><div>'+fD(e.d,true)+' · '+esc(T2(e.tm))+' · '+esc(T2(e.v))+'</div><div class="wm">'+L("DEMO — sample data, fictional people","ডেমো — নমুনা ডেটা, কাল্পনিক ব্যক্তি")+'</div><table><thead><tr><th>'+L("Token","টোকেন")+'</th><th>'+L("Name","নাম")+'</th><th>'+L("Phone","ফোন")+'</th><th>'+L("Age/Sex","বয়স/লিঙ্গ")+'</th><th>'+L("Area","এলাকা")+'</th><th>'+L("Main concern","প্রধান সমস্যা")+'</th><th style="width:16%">'+L("Present","উপস্থিত")+'</th></tr></thead><tbody>'+l.map(function(g){return'<tr><td>'+N(g.tk)+'</td><td>'+esc(rgName(g))+'</td><td>'+N(g.ph)+'</td><td>'+N(g.age)+' / '+(g.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+AREA[g.ar][bn?1:0]+'</td><td>'+topic(g.cn)+'</td><td>'+(g.st==="attended"?"✓":"")+'</td></tr>'}).join("")+'</tbody></table>';setTimeout(function(){window.print()},60);toast(L("Choose “Save as PDF” in the print window","প্রিন্ট উইন্ডোতে “Save as PDF” বেছে নিন"))};
+}
+function topic2en(k){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i][0]===k)return TOPICS[i][1];return k}
+function dlCsv(rows,name){var csv="﻿"+rows.map(function(r){return r.map(function(c){c=String(c==null?"":c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(",")}).join("\r\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast(L("CSV downloaded","সিএসভি ডাউনলোড হয়েছে"))}
+
+/* ================= RESEARCH INSIGHTS ================= */
+var DIST=[["Bogura","বগুড়া",55],["Joypurhat","জয়পুরহাট",18],["Gaibandha","গাইবান্ধা",8],["Naogaon","নওগাঁ",7],["Sirajganj","সিরাজগঞ্জ",5],["Other","অন্যান্য",7]];
+var HIST=null;
+function genHist(){
+ if(HIST)return HIST;var r=rng(5150),out=[],now=dShift(0);
+ for(var m=17;m>=0;m--){
+  var base=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-m,1)),mk=dKey(base).slice(0,7),dim=m===0?now.getUTCDate():28;
+  var n=Math.round((360+(17-m)*9)*(1+.08*Math.sin((base.getUTCMonth()+2)/12*6.283))*(m===0?now.getUTCDate()/30:1));
+  for(var i=0;i<n;i++){
+   var di=pickW(r,DX,3),d=DX[di];
+   if(di===8&&r()<(17-m)/40)di=8;/* keep */
+   var age=d[5][0]+Math.floor(r()*(d[5][1]-d[5][0]+1)),sx=di===13?"F":di===7?(r()<.88?"M":"F"):di===1||di===0?(r()<.42?"M":"F"):(r()<.52?"M":"F");
+   var ch=di===7?(r()<.5?2:r()<.7?0:1):(r()<.66?0:1),v=r()<.38?1:2+Math.floor(r()*5);
+   var meds=d[4].filter(function(x,j){return j===0||r()<.45});
+   var sc=(di===0||di===13)?Math.max(2,Math.min(27,Math.round(19-(v-1)*2.4+(r()-.5)*6))):null;
+   out.push({mo:mk,day:1+Math.floor(r()*dim),c:ch,dx:di,age:age,sx:sx,v:v,mc:meds,sc:sc,cs:r()<.79,ds:pickW(r,DIST,2)});
+  }
+  /* extra internet-addiction growth in recent months (sample trend) */
+  var extra=Math.round((17-m)*1.6*(m===0?now.getUTCDate()/30:1));
+  for(var k=0;k<extra;k++)out.push({mo:mk,day:1+Math.floor(r()*dim),c:r()<.7?0:1,dx:8,age:12+Math.floor(r()*12),sx:r()<.6?"M":"F",v:r()<.5?1:2,mc:["cbt"],sc:null,cs:r()<.79,ds:pickW(r,DIST,2)});
+ }
+ S.rx.forEach(function(x){if(!x.saved)return;x.dx.forEach(function(c){out.push({mo:x.d.slice(0,7),day:+x.d.slice(8),c:x.c,dx:dxI(c),age:x.age,sx:x.sx,v:2,mc:x.meds.map(function(m){return m.c}),sc:x.sc===""?null:+x.sc,cs:x.cs,ds:0,live:true})})});
+ HIST=out;return out;
+}
+function monthsBack(n){var o=[],now=dShift(0);for(var m=n-1;m>=0;m--)o.push(dKey(new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-m,1))).slice(0,7));return o}
+function moLbl(mk,full){var y=+mk.slice(0,4),m=+mk.slice(5)-1;return(full?MONF:MON)[m][bn?1:0]+(full?" "+N(y):" "+N(String(y).slice(2)))}
+var AGEB=[[0,12,"0–12"],[13,19,"13–19"],[20,29,"20–29"],[30,39,"30–39"],[40,49,"40–49"],[50,59,"50–59"],[60,120,"60+"]];
+function pgResearch(){
+ HIST=null;var H=genHist(),R=UI.rs||{p:12,c:-1,dx:-1,sx:"all",cs:true};UI.rs=R;
+ var mos=monthsBack(R.p),set={};mos.forEach(function(m){set[m]=1});
+ var D=H.filter(function(x){return set[x.mo]&&(R.c<0||x.c===R.c)&&(R.dx<0||x.dx===R.dx)&&(R.sx==="all"||x.sx===R.sx)&&(!R.cs||x.cs)});
+ var tot=D.length,byM={},byDx={},byMc={},byA=AGEB.map(function(){return{M:0,F:0}}),byD={},fu=0,ages=[];
+ D.forEach(function(x){byM[x.mo]=(byM[x.mo]||0)+1;byDx[x.dx]=(byDx[x.dx]||0)+1;x.mc.forEach(function(k){byMc[k]=(byMc[k]||0)+1});for(var i=0;i<AGEB.length;i++)if(x.age>=AGEB[i][0]&&x.age<=AGEB[i][1]){byA[i][x.sx]++;break}byD[x.ds]=(byD[x.ds]||0)+1;if(x.v>1)fu++;ages.push(x.age)});
+ ages.sort(function(a,c){return a-c});var med=ages.length?ages[Math.floor(ages.length/2)]:0,consP=Math.round(H.filter(function(x){return set[x.mo]&&x.cs}).length/Math.max(1,H.filter(function(x){return set[x.mo]}).length)*100);
+ var pts=mos.slice(0,-1).map(function(m){return{k:m,v:byM[m]||0}});
+ /* depression outcome by visit */
+ var sv=[0,0,0,0,0,0],sn=[0,0,0,0,0,0];D.forEach(function(x){if(x.sc!=null&&x.v<=6){sv[x.v-1]+=x.sc;sn[x.v-1]++}});
+ var opts=sv.map(function(s,i){return{k:"v"+(i+1),v:sn[i]?Math.round(s/sn[i]*10)/10:0}}).filter(function(p,i){return sn[i]});
+ /* insights */
+ var ins=[],h=Math.floor(R.p/2);
+ if(R.p>=6&&R.dx<0){var a={},b={};D.forEach(function(x){var i=mos.indexOf(x.mo);if(i<0)return;(i>=R.p-h?a:b)[x.dx]=((i>=R.p-h?a:b)[x.dx]||0)+1});
+  var best=-1,bv=-1e9;Object.keys(a).forEach(function(k){if((b[k]||0)<15)return;var g=(a[k]-b[k])/b[k];if(g>bv){bv=g;best=+k}});
+  if(best>=0)ins.push(L("<b>"+DX[best][1]+"</b> grew the most: "+Math.round(bv*100)+"% more prescriptions in the last "+h+" months than in the "+h+" months before.","<b>"+DX[best][2]+"</b> সবচেয়ে বেশি বেড়েছে: আগের "+toBn(h)+" মাসের তুলনায় গত "+toBn(h)+" মাসে "+toBn(Math.round(bv*100))+"% বেশি প্রেসক্রিপশন।"))}
+ var teen=D.filter(function(x){return x.age>=13&&x.age<=19}),tc={};teen.forEach(function(x){tc[x.dx]=(tc[x.dx]||0)+1});var tk=Object.keys(tc).sort(function(a,c){return tc[c]-tc[a]})[0];
+ if(R.dx<0&&tk!=null&&teen.length>20)ins.push(L("Among patients aged 13–19, the most common diagnosis is <b>"+DX[tk][1]+"</b> ("+Math.round(tc[tk]/teen.length*100)+"% of their prescriptions).","১৩–১৯ বছর বয়সীদের মধ্যে সবচেয়ে বেশি রোগ <b>"+DX[tk][2]+"</b> (তাদের প্রেসক্রিপশনের "+toBn(Math.round(tc[tk]/teen.length*100))+"%)।"));
+ if(opts.length>=3)ins.push(L("Depression: average PHQ-9 falls from <b>"+opts[0].v+"</b> at the first visit to <b>"+opts[opts.length-1].v+"</b> by visit "+opts.length+".","বিষণ্ণতা: প্রথম ভিজিটে গড় পিএইচকিউ-৯ <b>"+toBn(opts[0].v)+"</b>, "+toBn(opts.length)+" নম্বর ভিজিটে কমে <b>"+toBn(opts[opts.length-1].v)+"</b>।"));
+ var sud=D.filter(function(x){return x.dx===7});if(sud.length>20)ins.push(L("Substance use: <b>"+Math.round(sud.filter(function(x){return x.sx==="M"}).length/sud.length*100)+"%</b> of patients are male, and "+Math.round(sud.filter(function(x){return x.c===2}).length/sud.length*100)+"% are seen at Kichok.","মাদকাসক্তি: রোগীদের <b>"+toBn(Math.round(sud.filter(function(x){return x.sx==="M"}).length/sud.length*100))+"%</b> পুরুষ, এবং "+toBn(Math.round(sud.filter(function(x){return x.c===2}).length/sud.length*100))+"% কিচকে চিকিৎসা নেন।"));
+ var dxRows=Object.keys(byDx).sort(function(a,c){return byDx[c]-byDx[a]}).slice(0,10).map(function(k){return{l:DX[k][0]+" "+(bn?DX[k][2]:DX[k][1]),v:byDx[k],vs:Math.round(byDx[k]/tot*100)+"%",tl:N(byDx[k])+" "+L("prescriptions","প্রেসক্রিপশন")}});
+ var mcRows=Object.keys(byMc).sort(function(a,c){return byMc[c]-byMc[a]}).slice(0,8).map(function(k){return{l:mcN(k),v:byMc[k],vs:Math.round(byMc[k]/tot*100)+"%",tl:L("Share of prescriptions","প্রেসক্রিপশনের অংশ")}});
+ var amax=Math.max.apply(null,byA.map(function(a){return a.M+a.F}))||1;
+ var ageH=byA.map(function(a,i){var t=a.M+a.F;return'<div class="hbar" data-tip="'+esc('<b>'+AGEB[i][2]+'</b><div class="r"><span><i style="background:'+CHX[0]+'"></i>'+L("Male","পুরুষ")+'</span><b>'+N(a.M)+'</b></div><div class="r"><span><i style="background:'+CHX[1]+'"></i>'+L("Female","মহিলা")+'</span><b>'+N(a.F)+'</b></div>')+'"><span>'+N(AGEB[i][2])+'</span><div class="tr" style="background:none"><div style="width:'+(t/amax*100)+'%;display:flex;gap:2px;border-radius:0"><div style="flex:'+a.M+';background:'+CHX[0]+';border-radius:0"></div><div style="flex:'+a.F+';background:'+CHX[1]+';border-radius:0 4px 4px 0"></div></div></div><b>'+N(t)+'</b></div>'}).join("");
+ return'<p class="lead">'+L("Insights from the doctor’s own prescriptions. Names and phone numbers are removed before analysis, and only patients who gave research consent are counted.","ডাক্তারের নিজের প্রেসক্রিপশন থেকে বিশ্লেষণ। বিশ্লেষণের আগে নাম ও ফোন নম্বর সরিয়ে ফেলা হয়, এবং শুধু গবেষণায় সম্মতি দেওয়া রোগীদের তথ্য গোনা হয়।")+'</p>'+
+ '<div class="note y mb">'+L("All numbers here are computed from 18 months of fictional sample records. Real insights start once real prescriptions are written in the system.","এখানের সব সংখ্যা ১৮ মাসের কাল্পনিক নমুনা রেকর্ড থেকে হিসাব করা। সিস্টেমে আসল প্রেসক্রিপশন লেখা শুরু হলে আসল বিশ্লেষণ পাওয়া যাবে।")+'</div>'+
+ '<div class="card mb"><div class="row"><div class="seg" style="width:300px">'+[6,12,18].map(function(x){return'<button data-rp="'+x+'" class="'+(R.p===x?"on":"")+'">'+N(x)+' '+L("months","মাস")+'</button>'}).join("")+'</div>'+
+ '<select class="inp s" id="rC"><option value="-1">'+L("All chambers","সব চেম্বার")+'</option>'+CH.map(function(c,i){return'<option value="'+i+'"'+(R.c===i?" selected":"")+'>'+chName(i,1)+'</option>'}).join("")+'</select>'+
+ '<select class="inp s" id="rD"><option value="-1">'+L("All diagnoses","সব রোগ")+'</option>'+DX.map(function(d,i){return'<option value="'+i+'"'+(R.dx===i?" selected":"")+'>'+dxN(i,1)+'</option>'}).join("")+'</select>'+
+ '<select class="inp s" id="rS"><option value="all">'+L("All sexes","সব লিঙ্গ")+'</option><option value="M"'+(R.sx==="M"?" selected":"")+'>'+L("Male","পুরুষ")+'</option><option value="F"'+(R.sx==="F"?" selected":"")+'>'+L("Female","মহিলা")+'</option></select>'+
+ '<span class="sp"></span><button class="btn sm" id="rCsv">⬇ '+L("Export anonymised CSV","বেনামি সিএসভি এক্সপোর্ট")+'</button></div>'+
+ '<div class="mt">'+tog("rCs",R.cs,L("Only patients who gave research consent","শুধু গবেষণায় সম্মতি দেওয়া রোগী"))+'</div></div>'+
+ '<div class="grid g4"><div class="kpi hl"><span>'+L("Prescriptions","প্রেসক্রিপশন")+'</span><b>'+fmtN(tot)+'</b><small>'+L("in","গত")+' '+N(R.p)+' '+L("months","মাসে")+'</small></div><div class="kpi"><span>'+L("Follow-up visits","ফলো-আপ ভিজিট")+'</span><b>'+N(tot?Math.round(fu/tot*100):0)+'%</b><small>'+L("came back at least once","অন্তত একবার ফিরে এসেছেন")+'</small></div><div class="kpi"><span>'+L("Median age","মধ্যমা বয়স")+'</span><b>'+N(med)+'</b><small>'+L("years","বছর")+'</small></div><div class="kpi"><span>'+L("Research consent","গবেষণায় সম্মতি")+'</span><b>'+N(consP)+'%</b><small>'+L("of all patients","সব রোগীর")+'</small></div></div>'+
+ (ins.length?'<div class="card mt"><h3>'+L("Insights","মূল তথ্য")+'</h3><p class="sub">'+L("Found automatically in the filtered data. Patterns, not proof: check before publishing.","ফিল্টার করা ডেটা থেকে স্বয়ংক্রিয়ভাবে পাওয়া। এগুলো প্রবণতা, প্রমাণ নয়: প্রকাশের আগে যাচাই করুন।")+'</p>'+ins.map(function(t){return'<div class="li ins"><span>💡</span><div class="tx" style="font-size:14px">'+t+'</div></div>'}).join("")+'</div>':'')+
+ '<div class="card mt"><h3>'+L("Prescriptions per month","প্রতি মাসের প্রেসক্রিপশন")+'</h3><p class="sub">'+L("Complete months only. Hover or tap a month for the number.","শুধু পূর্ণ মাস। সংখ্যা দেখতে মাসের ওপর রাখুন বা ট্যাপ করুন।")+'</p>'+lineChart(pts,L("Prescriptions","প্রেসক্রিপশন"),{xl:function(p,i,n){return n<=7||(n-1-i)%2===0?moLbl(p.k):null},tt:function(p){return moLbl(p.k,1)}})+'</div>'+
+ '<div class="grid g2 mt"><div class="card"><h3>'+L("Diagnoses","রোগ নির্ণয়")+'</h3><p class="sub">'+L("Top 10, share of prescriptions","শীর্ষ ১০, প্রেসক্রিপশনের অংশ")+'</p>'+hbars(dxRows)+'</div>'+
+ '<div class="card"><h3>'+L("Medicine groups","ওষুধের ধরন")+'</h3><p class="sub">'+L("Share of prescriptions that include each group","যে প্রেসক্রিপশনে এই ধরনের ওষুধ আছে")+'</p>'+hbars(mcRows)+'</div></div>'+
+ '<div class="grid g2 mt"><div class="card"><h3>'+L("Age and sex","বয়স ও লিঙ্গ")+'</h3><div class="lg"><span><i style="background:'+CHX[0]+'"></i>'+L("Male","পুরুষ")+'</span><span><i style="background:'+CHX[1]+'"></i>'+L("Female","মহিলা")+'</span></div>'+ageH+'</div>'+
+ '<div class="card"><h3>'+L("Depression outcome","বিষণ্ণতার ফলাফল")+'</h3><p class="sub">'+L("Average PHQ-9 score by visit number (lower is better)","ভিজিট অনুযায়ী গড় পিএইচকিউ-৯ স্কোর (কম মানে ভালো)")+'</p>'+(opts.length>1?lineChart(opts,L("Average PHQ-9","গড় পিএইচকিউ-৯"),{xl:function(p){return N(p.k.slice(1))},tt:function(p){return L("Visit ","ভিজিট ")+N(p.k.slice(1))},dec:true,W:400}):'<div class="empty">'+L("No depression records in this filter.","এই ফিল্টারে বিষণ্ণতার রেকর্ড নেই।")+'</div>')+'</div></div>'+
+ '<div class="grid g2 mt"><div class="card"><h3>'+L("Where patients live","রোগীরা কোথায় থাকেন")+'</h3><p class="sub">'+L("District, share of prescriptions","জেলা, প্রেসক্রিপশনের অংশ")+'</p>'+hbars(Object.keys(byD).sort(function(a,c){return byD[c]-byD[a]}).map(function(k){return{l:DIST[k][bn?1:0],v:byD[k],vs:Math.round(byD[k]/tot*100)+"%",tl:N(byD[k])}}))+'</div>'+
+ '<div class="card"><h3>'+L("Privacy and research rules","গোপনীয়তা ও গবেষণার নিয়ম")+'</h3>'+
+  [[L("Names, phone numbers and addresses are never exported.","নাম, ফোন নম্বর ও ঠিকানা কখনো এক্সপোর্ট হয় না।")],[L("Age is shown in bands and location only as district.","বয়স দেখানো হয় গ্রুপে, আর এলাকা শুধু জেলা হিসেবে।")],[L("Only patients who ticked research consent are included.","শুধু গবেষণায় সম্মতি দেওয়া রোগীদের তথ্য নেওয়া হয়।")],[L("Only the doctor’s login can open this page.","শুধু ডাক্তারের লগইন থেকে এই পাতা খোলা যায়।")],[L("Publishing a paper may need ethics committee approval.","গবেষণাপত্র প্রকাশে নৈতিকতা কমিটির অনুমোদন লাগতে পারে।")]].map(function(t){return'<div class="li"><span class="ok-i">✓</span><div class="tx" style="font-size:13.5px">'+t[0]+'</div></div>'}).join("")+'</div></div>';
+}
+function bindResearch(){
+ var R=UI.rs;
+ $$("[data-rp]").forEach(function(b){b.onclick=function(){R.p=+b.dataset.rp;render()}});
+ $("#rC").onchange=function(){R.c=+this.value;render()};$("#rD").onchange=function(){R.dx=+this.value;render()};$("#rS").onchange=function(){R.sx=this.value;render()};
+ $("#rCs").onchange=function(){R.cs=this.checked;render()};
+ $("#rCsv").onclick=function(){var mos=monthsBack(R.p),set={};mos.forEach(function(m){set[m]=1});
+  var rows=[["record","month","chamber","district","age_band","sex","icd10","diagnosis","visit_no","medicine_groups","phq9","research_consent"]];
+  genHist().filter(function(x){return set[x.mo]&&x.cs&&(R.c<0||x.c===R.c)&&(R.dx<0||x.dx===R.dx)&&(R.sx==="all"||x.sx===R.sx)}).forEach(function(x,i){var ab="";for(var j=0;j<AGEB.length;j++)if(x.age>=AGEB[j][0]&&x.age<=AGEB[j][1])ab=AGEB[j][2];
+   rows.push([i+1,x.mo,CH[x.c].sh[0],DIST[x.ds][0],ab,x.sx,DX[x.dx][0],DX[x.dx][1],x.v,x.mc.map(function(k){return MC[k][0]}).join("; "),x.sc==null?"":x.sc,"yes"])});
+  dlCsv(rows,"research-export-sample-anonymised.csv")};
+}
+
 /* ---------- state ---------- */
 var KEY="drs_cms_demo_v1",S;
-function seed(){return{v:1,day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[]}}
+function seed(){var cp=seedCamps();return{v:1,day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
-if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial()}
+if(!S.rx)S.rx=[];if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
+if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
 (S.xn||[]).forEach(function(x){NM.push(x)});
 save();
 function logA(en,b){S.log.unshift({t:Date.now(),m:bi(en,b)});S.log=S.log.slice(0,12);save()}
@@ -433,19 +741,26 @@ var IC={
  post:ic('<rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/>'),
  social:ic('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>'),
  analytics:ic('<path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M21 16V5"/>'),
+ rx:ic('<path d="M6 3h7a4 4 0 010 8H6zM6 11v10M10 11l9 10M19 13l-7 8"/>'),
+ camps:ic('<path d="M3 20h18M5 20l7-15 7 15M12 5v15"/><path d="M9 20l3-5 3 5"/>'),
+ research:ic('<path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 006 21h12a1.6 1.6 0 001.5-2.5L14 9V3"/><path d="M7 15h10"/>'),
  menu:ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),out:ic('<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'),ext:ic('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>')
 };
 var NAV=[
- {id:"dashboard",l:bi("Dashboard","ড্যাশবোর্ড"),pk:1,pa:true},
- {id:"bookings",l:bi("Bookings","বুকিং"),pk:1,pa:true},
- {id:"content",l:bi("Website content","ওয়েবসাইটের কনটেন্ট"),pk:1},
- {id:"blog",l:bi("Blog","ব্লগ"),pk:1},
- {id:"reviews",l:bi("Reviews","রিভিউ"),pk:1,pa:true},
- {id:"seo",l:bi("SEO","এসইও"),pk:1},
- {id:"users",l:bi("Users & roles","ইউজার ও অনুমতি"),pk:1},
- {id:"post",l:bi("Post once, share everywhere","একবার পোস্ট, সব জায়গায়"),pk:2},
- {id:"social",l:bi("Social media panel","সোশ্যাল মিডিয়া প্যানেল"),pk:2},
- {id:"analytics",l:bi("Visitor analytics","ভিজিটর অ্যানালিটিক্স"),pk:2}];
+ {id:"dashboard",l:bi("Dashboard","ড্যাশবোর্ড"),g:"cl",pa:true},
+ {id:"bookings",l:bi("Bookings","বুকিং"),g:"cl",pa:true},
+ {id:"rx",l:bi("Prescriptions","প্রেসক্রিপশন"),g:"cl"},
+ {id:"camps",l:bi("Medical camps","মেডিকেল ক্যাম্প"),g:"cl",pa:true},
+ {id:"research",l:bi("Research insights","গবেষণা বিশ্লেষণ"),g:"cl"},
+ {id:"content",l:bi("Website content","ওয়েবসাইটের কনটেন্ট"),g:"web"},
+ {id:"blog",l:bi("Blog","ব্লগ"),g:"web"},
+ {id:"reviews",l:bi("Reviews","রিভিউ"),g:"web",pa:true},
+ {id:"seo",l:bi("SEO","এসইও"),g:"web"},
+ {id:"post",l:bi("Post once, share everywhere","একবার পোস্ট, সব জায়গায়"),g:"so"},
+ {id:"social",l:bi("Social media panel","সোশ্যাল মিডিয়া প্যানেল"),g:"so"},
+ {id:"analytics",l:bi("Visitor analytics","ভিজিটর অ্যানালিটিক্স"),g:"so"},
+ {id:"users",l:bi("Users & roles","ইউজার ও অনুমতি"),g:"set"}];
+var NG=[["cl",bi("Chamber & patients","চেম্বার ও রোগী")],["web",bi("Website","ওয়েবসাইট")],["so",bi("Social media & visitors","সোশ্যাল মিডিয়া ও ভিজিটর")],["set",bi("Settings","সেটিং")]];
 function navById(id){for(var i=0;i<NAV.length;i++)if(NAV[i].id===id)return NAV[i];return NAV[0]}
 function allowed(id){return ROLE==="doc"||navById(id).pa}
 
@@ -493,17 +808,17 @@ function stackChart(days){
  });
  return'<div class="cw"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+L("Bookings per day by chamber","প্রতিদিনের বুকিং, চেম্বার অনুযায়ী")+'">'+g+'</svg></div>';
 }
-function lineChart(pts,lbl){
- var W=680,H=240,pl=40,pr=10,pt=12,pb=28,iw=W-pl-pr,ih=H-pt-pb,n=pts.length,max=niceMax(Math.max.apply(null,pts.map(function(p){return p.v}))*1.05);
- var g="",step=iw/(n-1);
+function lineChart(pts,lbl,opt){opt=opt||{};
+ var W=opt.W||680,H=240,pl=40,pr=10,pt=12,pb=28,iw=W-pl-pr,ih=H-pt-pb,n=pts.length,max=niceMax(Math.max.apply(null,pts.map(function(p){return p.v}))*1.05);
+ var g="",step=iw/Math.max(1,n-1);
  for(var i=0;i<=4;i++){var y=pt+ih-ih*i/4;g+='<line class="gl" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+y+'" y2="'+y+'"/><text class="ax" x="'+(pl-6)+'" y="'+(y+4)+'" text-anchor="end">'+N(max*i/4)+'</text>'}
  var path="",area="";
  pts.forEach(function(p,i){var x=pl+step*i,y=pt+ih-ih*p.v/max;path+=(i?"L":"M")+x.toFixed(1)+","+y.toFixed(1)});
  area=path+"L"+(pl+iw)+","+(pt+ih)+"L"+pl+","+(pt+ih)+"Z";
  g+='<path d="'+area+'" fill="rgba(21,134,179,.10)"/><path d="'+path+'" fill="none" stroke="'+CHX[0]+'" stroke-width="2" stroke-linejoin="round"/>';
  pts.forEach(function(p,i){var x=pl+step*i,y=pt+ih-ih*p.v/max;
-  g+='<g class="col" tabindex="0" data-tip="'+esc('<b>'+fD(p.k,true)+'</b><div class="r"><span>'+lbl+'</span><b>'+fmtN(p.v)+'</b></div>')+'"><rect class="hit" x="'+(x-step/2)+'" y="'+pt+'" width="'+step+'" height="'+ih+'"/><line class="xh" x1="'+x+'" x2="'+x+'" y1="'+pt+'" y2="'+(pt+ih)+'"/><circle class="pt" cx="'+x+'" cy="'+y+'" r="4.5" fill="'+CHX[0]+'" stroke="#fff" stroke-width="2"/></g>';
-  if(i%5===0||i===n-1)g+='<text class="ax" x="'+x+'" y="'+(H-9)+'" text-anchor="middle">'+N(kDate(p.k).getUTCDate())+" "+MON[kDate(p.k).getUTCMonth()][bn?1:0]+'</text>'});
+  g+='<g class="col" tabindex="0" data-tip="'+esc('<b>'+(opt.tt?opt.tt(p):fD(p.k,true))+'</b><div class="r"><span>'+lbl+'</span><b>'+(opt.dec?N(p.v):fmtN(p.v))+'</b></div>')+'"><rect class="hit" x="'+(x-step/2)+'" y="'+pt+'" width="'+step+'" height="'+ih+'"/><line class="xh" x1="'+x+'" x2="'+x+'" y1="'+pt+'" y2="'+(pt+ih)+'"/><circle class="pt" cx="'+x+'" cy="'+y+'" r="4.5" fill="'+CHX[0]+'" stroke="#fff" stroke-width="2"/></g>';
+  var xl=opt.xl?opt.xl(p,i,n):(i%5===0||i===n-1?N(kDate(p.k).getUTCDate())+" "+MON[kDate(p.k).getUTCMonth()][bn?1:0]:null);if(xl)g+='<text class="ax" x="'+x+'" y="'+(H-9)+'" text-anchor="'+(i===0?"start":i===n-1?"end":"middle")+'">'+xl+'</text>'});
  return'<div class="cw"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(lbl)+'">'+g+'</svg></div>';
 }
 function hbars(rows,color){var max=Math.max.apply(null,rows.map(function(r){return r.v}))||1;
@@ -540,7 +855,7 @@ function pgDashboard(){
   '<div class="card"><div class="row"><h3>'+L("Next patients today","আজকের পরবর্তী রোগী")+'</h3><span class="sp"></span><a class="btn sm o" href="#/bookings">'+L("Open list","তালিকা খুলুন")+'</a></div>'+
    (next.length?next.map(function(b){return'<div class="li"><span class="num" style="width:34px;font-weight:800;color:var(--pri2)">#'+N(b.ser)+'</span><div class="tx"><b>'+NM[b.nm][bn?1:0]+'</b><small>'+f12(b.t)+' · '+chName(b.c,1)+'</small></div>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</div>'}).join(""):'<div class="empty">'+L("No more patients waiting today.","আজ আর কোনো রোগী অপেক্ষায় নেই।")+'</div>')+'</div>'+
   '<div class="card"><h3>'+L("Needs your attention","আপনার মনোযোগ দরকার")+'</h3>'+
-   '<div class="li"><span>⭐</span><div class="tx"><b>'+N(pend)+' '+L("reviews waiting for approval","টি রিভিউ অনুমোদনের অপেক্ষায়")+'</b></div><a class="btn xs o" href="#/reviews">'+L("Review","দেখুন")+'</a></div>'+
+   (function(){var up=S.ev.filter(function(e){return e.d>=TODAY}).sort(function(a,c){return a.d<c.d?-1:1})[0],rxd=S.rx.filter(function(x){return x.saved&&x.d===TODAY}).length;return(up?'<div class="li"><span>⛺</span><div class="tx"><b>'+esc(T2(up.t))+'</b><small>'+fD(up.d)+' · '+N(rgOf(up.id).length)+' / '+N(up.cap)+' '+L("registered","নিবন্ধিত")+'</small></div><a class="btn xs o" href="#/camps">'+L("Open","খুলুন")+'</a></div>':'')+(ROLE==="doc"?'<div class="li"><span>℞</span><div class="tx"><b>'+N(rxd)+' '+L("prescriptions written today","টি প্রেসক্রিপশন আজ লেখা হয়েছে")+'</b></div><a class="btn xs o" href="#/rx">'+L("Open","খুলুন")+'</a></div>':'')})()+'<div class="li"><span>⭐</span><div class="tx"><b>'+N(pend)+' '+L("reviews waiting for approval","টি রিভিউ অনুমোদনের অপেক্ষায়")+'</b></div><a class="btn xs o" href="#/reviews">'+L("Review","দেখুন")+'</a></div>'+
    '<div class="li"><span>📝</span><div class="tx"><b>'+N(S.po.filter(function(p){return p.st==="draft"}).length)+' '+L("blog drafts","টি ব্লগ খসড়া")+'</b></div><a class="btn xs o" href="#/blog">'+L("Open","খুলুন")+'</a></div>'+
    '<div class="li"><span>🔎</span><div class="tx"><b>'+L("Google Business Profile not set up yet","গুগল বিজনেস প্রোফাইল এখনো চালু হয়নি")+'</b><small>'+L("Helps patients find the chambers on Google Maps","গুগল ম্যাপে চেম্বার খুঁজে পেতে সাহায্য করে")+'</small></div><a class="btn xs o" href="#/seo">'+L("SEO","এসইও")+'</a></div>'+
    (S.log.length?'<h3 class="mt">'+L("Recent changes","সাম্প্রতিক পরিবর্তন")+'</h3>'+S.log.slice(0,4).map(function(l){return'<div class="li"><div class="tx"><b>'+esc(T2(l.m))+'</b><small>'+N(new Date(l.t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}))+'</small></div></div>'}).join(""):"")+
@@ -766,8 +1081,8 @@ function bindSeo(){
 
 /* ----- users ----- */
 function pgUsers(){
- var P=[[bi("View dashboard","ড্যাশবোর্ড দেখা"),1,1],[bi("Bookings: view, add, change status, PDF","বুকিং: দেখা, যোগ, স্ট্যাটাস, পিডিএফ"),1,1],[bi("Approve reviews","রিভিউ অনুমোদন"),1,1],[bi("Edit website content","ওয়েবসাইট কনটেন্ট এডিট"),1,0],[bi("Write and publish blog posts","ব্লগ লেখা ও প্রকাশ"),1,0],[bi("SEO settings","এসইও সেটিং"),1,0],[bi("Add or remove users","ইউজার যোগ বা বাদ"),1,0]];
- return'<p class="lead">'+L("The doctor has full access. Chamber assistants only see bookings, the dashboard and reviews.","ডাক্তারের পূর্ণ অ্যাক্সেস। চেম্বার সহকারীরা শুধু বুকিং, ড্যাশবোর্ড ও রিভিউ দেখেন।")+'</p>'+
+ var P=[[bi("View dashboard","ড্যাশবোর্ড দেখা"),1,1],[bi("Bookings: view, add, change status, PDF","বুকিং: দেখা, যোগ, স্ট্যাটাস, পিডিএফ"),1,1],[bi("Write prescriptions, see patient history","প্রেসক্রিপশন লেখা, রোগীর ইতিহাস দেখা"),1,0],[bi("Camp registrations and check-in","ক্যাম্প নিবন্ধন ও চেক-ইন"),1,1],[bi("Create or edit camps","ক্যাম্প তৈরি বা এডিট"),1,0],[bi("Research insights and data export","গবেষণা বিশ্লেষণ ও ডেটা এক্সপোর্ট"),1,0],[bi("Approve reviews","রিভিউ অনুমোদন"),1,1],[bi("Edit website content","ওয়েবসাইট কনটেন্ট এডিট"),1,0],[bi("Write and publish blog posts","ব্লগ লেখা ও প্রকাশ"),1,0],[bi("SEO settings","এসইও সেটিং"),1,0],[bi("Add or remove users","ইউজার যোগ বা বাদ"),1,0]];
+ return'<p class="lead">'+L("The doctor has full access. Chamber assistants only see the dashboard, bookings, medical camps and reviews. Prescriptions and research are doctor-only.","ডাক্তারের পূর্ণ অ্যাক্সেস। চেম্বার সহকারীরা শুধু ড্যাশবোর্ড, বুকিং, মেডিকেল ক্যাম্প ও রিভিউ দেখেন। প্রেসক্রিপশন ও গবেষণা শুধু ডাক্তারের জন্য।")+'</p>'+
  '<div class="grid g2"><div class="card"><div class="row mb"><h3 style="margin:0">'+L("Users","ইউজার")+'</h3><span class="sp"></span><button class="btn sm" id="uAdd">＋ '+L("Add assistant","সহকারী যোগ")+'</button></div>'+
  S.us.map(function(u,i){return'<div class="li"><span class="av" style="background:'+(u.role==="doc"?"var(--pri2)":"var(--pri)")+'">'+(u.role==="doc"?"Dr":"PA")+'</span><div class="tx"><b>'+esc(T2(u.nm))+'</b><small>'+(u.role==="doc"?L("Doctor · full access","ডাক্তার · পূর্ণ অ্যাক্সেস"):L("Assistant","সহকারী")+' · '+chName(u.ch,1))+' · '+N(u.ph)+'</small></div>'+(u.role==="doc"?"":tog("u"+i,u.on,"",' data-uon="'+i+'" aria-label="'+L("Active","সক্রিয়")+'"'))+'</div>'}).join("")+'</div>'+
  '<div class="card"><h3>'+L("What each role can do","কোন ভূমিকায় কী করা যায়")+'</h3><div class="tw mt"><table class="t perm"><thead><tr><th></th><th>'+L("Doctor","ডাক্তার")+'</th><th>'+L("Assistant","সহকারী")+'</th></tr></thead><tbody>'+P.map(function(p){return'<tr><td>'+T2(p[0])+'</td><td>'+(p[1]?'<span class="ok-i">✓</span>':'—')+'</td><td>'+(p[2]?'<span class="ok-i">✓</span>':'<span class="hint">—</span>')+'</td></tr>'}).join("")+'</tbody></table></div></div></div>';
@@ -780,7 +1095,7 @@ function bindUsers(){
 
 /* ----- Package 2: post once ----- */
 function pgPost(){
- return'<div class="note y mb"><span class="p2">'+L("Package 2","প্যাকেজ ২")+'</span> '+L("Upload a video once and send it to the website, YouTube and Facebook together. Shown here as a preview of Package 2.","একবার ভিডিও আপলোড করে একসাথে ওয়েবসাইট, ইউটিউব ও ফেসবুকে পাঠান। এটি প্যাকেজ ২-এর প্রিভিউ।")+'</div>'+
+ return'<p class="lead">'+L("Upload a video once and send it to the website, YouTube and Facebook together.","একবার ভিডিও আপলোড করে একসাথে ওয়েবসাইট, ইউটিউব ও ফেসবুকে পাঠান।")+'</p>'+
  '<div class="grid g21"><div class="card">'+
   '<label class="f"><span>'+L("Video file","ভিডিও ফাইল")+'</span><div class="cover" id="vdF" tabindex="0" role="button" style="min-height:110px">'+L("Tap to choose a video (MP4)","ভিডিও বেছে নিতে ট্যাপ করুন (MP4)")+'</div><input type="file" accept="video/*" id="vdI" hidden></label>'+
   '<div class="pair"><label class="f"><span>'+L("Title","শিরোনাম")+'<i>বাংলা</i></span><input class="inp" id="vTb"></label><label class="f"><span>'+L("Title","শিরোনাম")+'<i>English</i></span><input class="inp" id="vTe"></label></div>'+
@@ -812,7 +1127,7 @@ function bindPost(){
 /* ----- Package 2: social ----- */
 function pgSocial(){
  var r=rng(77);
- return'<div class="note y mb"><span class="p2">'+L("Package 2","প্যাকেজ ২")+'</span> '+L("Manage the Facebook page and YouTube channel from one place. All numbers are sample data.","ফেসবুক পেজ ও ইউটিউব চ্যানেল এক জায়গা থেকে চালান। সব সংখ্যা নমুনা ডেটা।")+'</div>'+
+ return'<p class="lead">'+L("Manage the Facebook page and YouTube channel from one place.","ফেসবুক পেজ ও ইউটিউব চ্যানেল এক জায়গা থেকে চালান।")+' '+sampleTag()+'</p>'+
  '<div class="grid g3">'+
   '<div class="card"><div class="chan" style="padding-top:0"><span class="ci fb">f</span><div style="flex:1"><b>'+L("Facebook page","ফেসবুক পেজ")+'</b><br><small class="hint">'+(S.so.fb?L("Connected (demo)","যুক্ত (ডেমো)"):L("Not connected","যুক্ত নয়"))+'</small></div>'+tog("soFb",S.so.fb,"",' aria-label="Facebook"')+'</div></div>'+
   '<div class="card"><div class="chan" style="padding-top:0"><span class="ci yt">▶</span><div style="flex:1"><b>'+L("YouTube channel","ইউটিউব চ্যানেল")+'</b><br><small class="hint">'+(S.so.yt?L("Connected (demo)","যুক্ত (ডেমো)"):L("Not connected — channel link still needed","যুক্ত নয় — চ্যানেলের লিংক এখনো দরকার"))+'</small></div>'+tog("soYt",S.so.yt,"",' aria-label="YouTube"')+'</div></div>'+
@@ -838,7 +1153,7 @@ function pgAnalytics(){
  var src=[{l:"Google",v:46},{l:"Facebook",v:31},{l:L("Direct / typed","সরাসরি"),v:15},{l:"YouTube",v:5},{l:L("Other","অন্যান্য"),v:3}];
  var cities=[{l:L("Bogura","বগুড়া"),v:52},{l:L("Joypurhat","জয়পুরহাট"),v:17},{l:L("Dhaka","ঢাকা"),v:12},{l:L("Rajshahi","রাজশাহী"),v:7},{l:L("Other","অন্যান্য"),v:12}];
  var pages=[[L("Home","হোম"),48],[L("Chamber schedule & booking","চেম্বার ও বুকিং"),22],[L("Videos","ভিডিও"),11],[L("Blog: depression","ব্লগ: বিষণ্ণতা"),8],[L("Signs to see a psychiatrist","মানসিক রোগের লক্ষণ"),6],[L("Other pages","অন্যান্য পাতা"),5]];
- return'<div class="note y mb"><span class="p2">'+L("Package 2","প্যাকেজ ২")+'</span> '+L("Who visits the website, where they come from and how many book. All figures below are sample data for the demo.","কারা ওয়েবসাইটে আসছে, কোথা থেকে আসছে ও কতজন বুক করছে। নিচের সব সংখ্যা ডেমোর নমুনা ডেটা।")+'</div>'+
+ return'<p class="lead">'+L("Who visits the website, where they come from and how many book. All figures below are sample data.","কারা ওয়েবসাইটে আসছে, কোথা থেকে আসছে ও কতজন বুক করছে। নিচের সব সংখ্যা নমুনা ডেটা।")+'</p>'+
  '<div class="row mb"><div class="seg" style="width:280px">'+[7,30,90].map(function(x){return'<button data-an="'+x+'" class="'+(n===x?"on":"")+'">'+N(x)+' '+L("days","দিন")+'</button>'}).join("")+'</div>'+sampleTag()+'</div>'+
  '<div class="grid g4">'+
   '<div class="kpi hl"><span>'+L("Visitors","ভিজিটর")+'</span><b>'+fmtN(tot)+'</b><small>'+L("in","গত")+' '+N(n)+' '+L("days","দিনে")+'</small></div>'+
@@ -856,7 +1171,7 @@ function pgAnalytics(){
 function bindAnalytics(){$$("[data-an]").forEach(function(b){b.onclick=function(){UI.an=+b.dataset.an;render()}})}
 
 /* ================= SHELL ================= */
-var PAGES={dashboard:[pgDashboard],bookings:[pgBookings,bindBookings],content:[pgContent,bindContent],blog:[pgBlog,bindBlog],reviews:[pgReviews,bindReviews],seo:[pgSeo,bindSeo],users:[pgUsers,bindUsers],post:[pgPost,bindPost],social:[pgSocial,bindSocial],analytics:[pgAnalytics,bindAnalytics]};
+var PAGES={dashboard:[pgDashboard],rx:[pgRx,bindRx],camps:[pgCamps,bindCamps],research:[pgResearch,bindResearch],bookings:[pgBookings,bindBookings],content:[pgContent,bindContent],blog:[pgBlog,bindBlog],reviews:[pgReviews,bindReviews],seo:[pgSeo,bindSeo],users:[pgUsers,bindUsers],post:[pgPost,bindPost],social:[pgSocial,bindSocial],analytics:[pgAnalytics,bindAnalytics]};
 function demoBar(){$("#demoBar").innerHTML='<b>'+L("Demo CMS","ডেমো সিএমএস")+'</b> · '+L("Sample data only. Patients are fictional and nothing is sent to a server.","শুধু নমুনা ডেটা। রোগীরা কাল্পনিক, কোনো তথ্য সার্ভারে যায় না।")}
 function login(){
  var role=UI.lr||"doc";
@@ -869,17 +1184,17 @@ function login(){
  '<p class="hint" style="margin:12px 0 0;text-align:center">'+L("Demo: any password works.","ডেমো: যেকোনো পাসওয়ার্ড চলবে।")+' · <a href="index.html">'+L("Back to website","ওয়েবসাইটে ফিরুন")+'</a></p></form></div>';
 }
 function shell(inner,cur){
- var nv=function(pk){return NAV.filter(function(n){return n.pk===pk}).map(function(n){var ok=allowed(n.id),ct=n.id==="reviews"?S.rv.filter(function(r){return r.st==="pending"}).length:n.id==="bookings"?bkOn(TODAY).filter(function(b){return b.st==="pending"||b.st==="confirmed"}).length:0;
+ var nv=function(gk){return NAV.filter(function(n){return n.g===gk}).map(function(n){var ok=allowed(n.id),ct=n.id==="reviews"?S.rv.filter(function(r){return r.st==="pending"}).length:n.id==="bookings"?bkOn(TODAY).filter(function(b){return b.st==="pending"||b.st==="confirmed"}).length:0;
   return'<a class="nav'+(n.id===cur?" on":"")+(ok?"":" lk")+'" href="#/'+n.id+'"'+(n.id===cur?' aria-current="page"':'')+'>'+IC[n.id]+'<span>'+T2(n.l)+'</span>'+(ok?(ct?'<span class="ct">'+N(ct)+'</span>':''):'<span class="lki" title="'+L("Doctor only","শুধু ডাক্তার")+'">🔒</span>')+'</a>'}).join("")};
  var nm=ROLE==="doc"?L("Dr. Showkat","ডাঃ শওকত"):L("Chamber assistant","চেম্বার সহকারী"),cn=navById(cur);
  return'<div class="app"><aside class="side" id="side" aria-label="'+L("Menu","মেনু")+'"><div class="brand"><img src="'+LOGO+'" alt="" width="32" height="40"><span><b>'+L("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন")+'</b><small>'+L("Website management","ওয়েবসাইট ব্যবস্থাপনা")+'</small></span></div>'+
- '<div class="ng">'+L("Package 1","প্যাকেজ ১")+'</div>'+nv(1)+'<div class="ng">'+L("Package 2","প্যাকেজ ২")+' <span class="p2">'+L("add-on","অতিরিক্ত")+'</span></div>'+nv(2)+
+ NG.map(function(g){return'<div class="ng">'+T2(g[1])+'</div>'+nv(g[0])}).join("")+
  '<div class="foot"><a class="nav" href="index.html" target="_blank" rel="noopener">'+IC.ext+'<span>'+L("Open website","ওয়েবসাইট খুলুন")+'</span></a><button class="nav" id="reset">↺ <span>'+L("Reset demo data","ডেমো ডেটা রিসেট")+'</span></button><button class="nav" id="logout">'+IC.out+'<span>'+L("Sign out","লগআউট")+'</span></button></div></aside>'+
- '<main class="main"><div class="top"><button class="ib burger" id="burger" aria-label="'+L("Open menu","মেনু খুলুন")+'" aria-controls="side">'+IC.menu.replace("<svg",'<svg width="20" height="20"')+'</button><h2>'+T2(cn.l)+(cn.pk===2?' <span class="p2">'+L("Package 2","প্যাকেজ ২")+'</span>':'')+'</h2>'+
+ '<main class="main"><div class="top"><button class="ib burger" id="burger" aria-label="'+L("Open menu","মেনু খুলুন")+'" aria-controls="side">'+IC.menu.replace("<svg",'<svg width="20" height="20"')+'</button><h2>'+T2(cn.l)+'</h2>'+
  '<button class="lang" id="lb">'+(bn?"English":"বাংলা")+'</button><div class="who"><span class="av">'+(ROLE==="doc"?"Dr":"PA")+'</span><span>'+nm+'<small>'+(ROLE==="doc"?L("Doctor","ডাক্তার"):L("Assistant","সহকারী"))+'</small></span></div></div>'+
  '<div class="pg">'+inner+'</div></main></div>';
 }
-function locked(){return'<div class="card empty" style="padding:50px 20px"><div style="font-size:34px">🔒</div><h3>'+L("Doctor only","শুধু ডাক্তারের জন্য")+'</h3><p>'+L("Chamber assistants can use Dashboard, Bookings and Reviews.","চেম্বার সহকারীরা ড্যাশবোর্ড, বুকিং ও রিভিউ ব্যবহার করতে পারেন।")+'</p><a class="btn" href="#/bookings">'+L("Go to bookings","বুকিং-এ যান")+'</a></div>'}
+function locked(){return'<div class="card empty" style="padding:50px 20px"><div style="font-size:34px">🔒</div><h3>'+L("Doctor only","শুধু ডাক্তারের জন্য")+'</h3><p>'+L("Chamber assistants can use Dashboard, Bookings, Medical camps and Reviews.","চেম্বার সহকারীরা ড্যাশবোর্ড, বুকিং, মেডিকেল ক্যাম্প ও রিভিউ ব্যবহার করতে পারেন।")+'</p><a class="btn" href="#/bookings">'+L("Go to bookings","বুকিং-এ যান")+'</a></div>'}
 function render(){
  document.body.classList.toggle("bn",bn);document.documentElement.lang=bn?"bn":"en";demoBar();
  document.title=L("Demo CMS | Dr. Md. Showkat Ali Khan","ডেমো সিএমএস | ডাঃ মোঃ শওকত আলী খাঁন");
@@ -893,10 +1208,10 @@ function render(){
 function bindLogin(){
  $("#lb").onclick=function(){bn=!bn;render()};
  $$("[data-lr]").forEach(function(b){b.onclick=function(){UI.lr=b.dataset.lr;render()}});
- $("#lf").onsubmit=function(e){e.preventDefault();ROLE=UI.lr||"doc";try{sessionStorage.setItem("drs_role",ROLE)}catch(x){}route=ROLE==="doc"?"dashboard":"bookings";location.hash="#/"+route;render();toast(ROLE==="doc"?L("Welcome, Dr. Showkat","স্বাগতম, ডাঃ শওকত"):L("Signed in as chamber assistant","চেম্বার সহকারী হিসেবে লগইন"))};
+ $("#lf").onsubmit=function(e){e.preventDefault();ROLE=UI.lr||"doc";try{sessionStorage.setItem("drs_role",ROLE)}catch(x){}route=ROLE==="doc"?"dashboard":"bookings";UI.rxB=null;location.hash="#/"+route;render();toast(ROLE==="doc"?L("Welcome, Dr. Showkat","স্বাগতম, ডাঃ শওকত"):L("Signed in as chamber assistant","চেম্বার সহকারী হিসেবে লগইন"))};
 }
 function bindShell(){
- $("#lb").onclick=function(){if(route==="blog"&&UI.post!=null){var b=$("#poB");if(b){var p=S.po[UI.post],l2=UI.blang||(bn?"bn":"en");p.body[l2]=b.innerHTML;p.ti[l2]=$("#poT").value}}bn=!bn;render()};
+ $("#lb").onclick=function(){if(route==="rx"&&UI.rxB!=null&&UI.rxGrab&&$("#rxBp")){UI.rxGrab();save()}if(route==="blog"&&UI.post!=null){var b=$("#poB");if(b){var p=S.po[UI.post],l2=UI.blang||(bn?"bn":"en");p.body[l2]=b.innerHTML;p.ti[l2]=$("#poT").value}}bn=!bn;render()};
  $("#burger").onclick=function(){document.body.classList.add("nav-open")};
  $("#scrim").onclick=function(){document.body.classList.remove("nav-open")};
  $("#logout").onclick=function(){ROLE=null;try{sessionStorage.removeItem("drs_role")}catch(x){}location.hash="";render()};
@@ -906,6 +1221,7 @@ window.addEventListener("hashchange",function(){
  var nr=(location.hash.replace(/^#\/?/,"")||"dashboard").split("?")[0];
  if(route==="content"&&UI.dirty&&nr!=="content"){if(!confirmLeave()){history.replaceState(null,"","#/content");return}}
  if(route==="blog"&&nr!=="blog")UI.post=null;
+ if(route==="rx"&&nr!=="rx"){if(UI.rxB!=null&&UI.rxGrab&&$("#rxBp")){UI.rxGrab();save()}UI.rxB=null}
  route=nr;document.body.classList.remove("nav-open");render();window.scrollTo(0,0);
 });
 window.addEventListener("beforeunload",function(e){if(UI.dirty){e.preventDefault();e.returnValue=""}});
