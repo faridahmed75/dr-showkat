@@ -375,9 +375,9 @@ function seedContent(){
  return [
  {id:"hero",an:"top",t:bi("Top of page (hero)","পাতার শুরু (হিরো)"),vis:true,
   fields:[{k:"h",l:bi("Headline","শিরোনাম")},{k:"nm",l:bi("Doctor’s name","ডাক্তারের নাম")},{k:"sp",l:bi("Specialty line","বিশেষত্ব")},{k:"dg",l:bi("Degrees","ডিগ্রি")},{k:"ds",l:bi("Current post","বর্তমান পদ"),ty:"long"}],
-  val:{h:bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে"),nm:bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন"),sp:bi("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ"),dg:bi("MBBS, MPH (NIPSOM), MCPS (Psychiatry)","এমবিবিএস, এমপিএইচ (নিপসম), এমসিপিএস (সাইকিয়াট্রি)"),ds:bi("Assistant Professor (Department of Psychiatry), TMSS Medical College & Rafatullah Community Hospital","সহকারী অধ্যাপক (মনোরোগ বিভাগ), টিএমএসএস মেডিকেল কলেজ ও রফাতুল্লাহ্ কমিউনিটি হাসপাতাল")},
+  val:{h:bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন"),nm:bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন"),sp:bi("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ"),dg:bi("MBBS, MPH (NIPSOM), MCPS (Psychiatry)","এমবিবিএস, এমপিএইচ (নিপসম), এমসিপিএস (সাইকিয়াট্রি)"),ds:bi("Assistant Professor (Department of Psychiatry), TMSS Medical College & Rafatullah Community Hospital","সহকারী অধ্যাপক (মনোরোগ বিভাগ), টিএমএসএস মেডিকেল কলেজ ও রফাতুল্লাহ্ কমিউনিটি হাসপাতাল")},
   il:bi("Stat cards","স্ট্যাট কার্ড"),ifl:[{k:"v",l:bi("Number","সংখ্যা"),ty:"one"},{k:"l",l:bi("Label","লেবেল")}],
-  items:[it({v:"20+",l:bi("Years of experience","বছরের অভিজ্ঞতা")}),it({v:"7+",l:bi("Years in research","বছরের গবেষণা")}),it({v:"A46127",l:bi("BMDC Reg. No.","বিএমডিসি রেজি. নং")})]},
+  items:[it({v:"20+",l:bi("Years of experience","বছরের অভিজ্ঞতা")}),it({v:"15+",l:bi("Years in research","বছরের গবেষণা")}),it({v:"A46127",l:bi("BMDC Reg. No.","বিএমডিসি রেজি. নং")})]},
  {id:"chambers",an:"book",t:bi("Chambers & schedule","চেম্বার ও সময়সূচি"),vis:true,fields:[],
   il:bi("Chambers","চেম্বার"),ifl:[{k:"n",l:bi("Chamber name","চেম্বারের নাম")},{k:"a",l:bi("Address","ঠিকানা")},{k:"sc",l:bi("Days & time","দিন ও সময়")},{k:"p",l:bi("Serial phone","সিরিয়াল নম্বর"),ty:"one"},{k:"nt",l:bi("Notice (holiday, doctor away…)","নোটিশ (ছুটি, ডাক্তার অনুপস্থিত…)")}],
   items:[it({n:bi("Allied Health Care","এলাইড হেলথ কেয়ার"),a:bi(CH[0].a[0],CH[0].a[1]),sc:bi("Sat, Mon, Wed, Thu · 4–7 PM","শনি, সোম, বুধ, বৃহস্পতি · বিকাল ৪টা–৭টা"),p:"01345-903963",nt:bi("","")}),
@@ -566,8 +566,8 @@ function printRx(b,x){
 var AREA=[["Shibganj","শিবগঞ্জ"],["Bogura Sadar","বগুড়া সদর"],["Sonatala","সোনাতলা"],["Gabtali","গাবতলী"],["Kahaloo","কাহালু"],["Dhunat","ধুনট"],["Joypurhat Sadar","জয়পুরহাট সদর"],["Panchbibi","পাঁচবিবি"],["Other","অন্যান্য"]];
 var CONC=["dep","gad","slp","add","chd","sch","dem","mig","epi"];
 function seedCamps(){
- var ev=[{id:1,t:bi("Free mental health camp — Shibganj","বিনামূল্যে মানসিক স্বাস্থ্য ক্যাম্প — শিবগঞ্জ"),d:dKey(dShift(12)),tm:bi("9 AM – 2 PM","সকাল ৯টা – দুপুর ২টা"),v:bi("Sample venue, Kichok Bazar, Shibganj","নমুনা ভেন্যু, কিচক বাজার, শিবগঞ্জ"),cap:150,open:true,web:true,sms:true,ds:bi("Free consultation for mental health, sleep and addiction problems. Bring old prescriptions.","মানসিক স্বাস্থ্য, ঘুম ও আসক্তির সমস্যায় বিনামূল্যে পরামর্শ। পুরোনো প্রেসক্রিপশন সঙ্গে আনুন।")},
-  {id:2,t:bi("Mental health awareness camp — Joypurhat","মানসিক স্বাস্থ্য সচেতনতা ক্যাম্প — জয়পুরহাট"),d:dKey(dShift(-45)),tm:bi("10 AM – 3 PM","সকাল ১০টা – বিকাল ৩টা"),v:bi("Sample venue, Joypurhat Sadar","নমুনা ভেন্যু, জয়পুরহাট সদর"),cap:120,open:false,web:false,sms:true,ds:bi("","")}];
+ var ev=[{id:1,t:bi("Free mental health session — Shibganj","বিনামূল্যে মানসিক স্বাস্থ্য সেশন — শিবগঞ্জ"),d:dKey(dShift(12)),tm:bi("9 AM – 2 PM","সকাল ৯টা – দুপুর ২টা"),v:bi("Sample venue, Kichok Bazar, Shibganj","নমুনা ভেন্যু, কিচক বাজার, শিবগঞ্জ"),cap:150,open:true,web:true,sms:true,ds:bi("Free consultation for mental health, sleep and addiction problems. Bring old prescriptions.","মানসিক স্বাস্থ্য, ঘুম ও আসক্তির সমস্যায় বিনামূল্যে পরামর্শ। পুরোনো প্রেসক্রিপশন সঙ্গে আনুন।")},
+  {id:2,t:bi("Mental health awareness session — Joypurhat","মানসিক স্বাস্থ্য সচেতনতা সেশন — জয়পুরহাট"),d:dKey(dShift(-45)),tm:bi("10 AM – 3 PM","সকাল ১০টা – বিকাল ৩টা"),v:bi("Sample venue, Joypurhat Sadar","নমুনা ভেন্যু, জয়পুরহাট সদর"),cap:120,open:false,web:false,sms:true,ds:bi("","")}];
  var r=rng(3131),rg=[];
  [[1,87,12],[2,104,45]].forEach(function(e){for(var i=0;i<e[1];i++){var past=e[0]===2,x=r();rg.push({id:e[0]*1000+i,ev:e[0],tk:i+1,nm:Math.floor(r()*NM.length),age:8+Math.floor(r()*62),sx:r()<.5?"M":"F",ar:Math.floor(r()*AREA.length),cn:CONC[Math.floor(r()*CONC.length)],ph:"01"+(3+Math.floor(r()*7))+"XX-XXX"+(100+Math.floor(r()*900)),st:past?(x<.87?"attended":"noshow"):"registered",src:r()<.6?"web":r()<.85?"phone":"onsite",d:dKey(dShift(-(e[2]+Math.floor(r()*20))))})}});
  return{ev:ev,rg:rg};
@@ -580,25 +580,25 @@ function pgCamps(){
  var list=all.filter(function(g){return!q||rgName(g).toLowerCase().indexOf(q)>=0||String(g.tk)===q||g.ph.indexOf(q)>=0});
  var att=all.filter(function(g){return g.st==="attended"}).length,cnt={};all.forEach(function(g){cnt[g.cn]=(cnt[g.cn]||0)+1});
  var cards=S.ev.slice().sort(function(a,c){return a.d<c.d?1:-1}).map(function(v){var n=rgOf(v.id).length,ps=v.d<TODAY;return'<button class="evc'+(v.id===e.id?" on":"")+'" data-ev="'+v.id+'"><span class="row" style="gap:6px"><span class="chip '+(ps?"st-noshow":v.open?"st-published":"st-draft")+'">'+(ps?L("Finished","শেষ"):v.open?L("Registration open","নিবন্ধন চলছে"):L("Closed","বন্ধ"))+'</span></span><b>'+esc(T2(v.t))+'</b><small>'+fD(v.d,true)+'</small><div class="prog"><div style="width:'+Math.min(100,n/v.cap*100)+'%"></div></div><small>'+N(n)+' / '+N(v.cap)+' '+L("registered","নিবন্ধিত")+'</small></button>'}).join("");
- return'<p class="lead">'+L("Announce a free camp on the website, take registrations online or by phone, and check people in on the day.","ওয়েবসাইটে বিনামূল্যে ক্যাম্পের ঘোষণা দিন, অনলাইনে বা ফোনে নিবন্ধন নিন এবং ক্যাম্পের দিন উপস্থিতি নিশ্চিত করুন।")+' '+sampleTag()+'</p>'+
- '<div class="row mb"><h3 style="margin:0">'+L("Camps","ক্যাম্প")+'</h3><span class="sp"></span>'+(ROLE==="doc"?'<button class="btn sm" id="evNew">＋ '+L("New camp","নতুন ক্যাম্প")+'</button>':'')+'</div>'+
+ return'<p class="lead">'+L("Announce a free session on the website, take registrations online or by phone, and check people in on the day.","ওয়েবসাইটে বিনামূল্যে সেশনের ঘোষণা দিন, অনলাইনে বা ফোনে নিবন্ধন নিন এবং সেশনের দিন উপস্থিতি নিশ্চিত করুন।")+' '+sampleTag()+'</p>'+
+ '<div class="row mb"><h3 style="margin:0">'+L("Sessions","সেশন")+'</h3><span class="sp"></span>'+(ROLE==="doc"?'<button class="btn sm" id="evNew">＋ '+L("New session","নতুন সেশন")+'</button>':'')+'</div>'+
  '<div class="evs mb">'+cards+'</div>'+
- '<div class="card"><div class="row"><h3 style="margin:0">'+esc(T2(e.t))+'</h3><span class="sp"></span><button class="btn sm g" id="evForm">'+L("Preview public form","পাবলিক ফর্ম দেখুন")+'</button>'+(ROLE==="doc"?'<button class="btn sm o" id="evEdit">'+L("Edit camp","ক্যাম্প এডিট")+'</button>':'')+'</div>'+
+ '<div class="card"><div class="row"><h3 style="margin:0">'+esc(T2(e.t))+'</h3><span class="sp"></span><button class="btn sm g" id="evForm">'+L("Preview public form","পাবলিক ফর্ম দেখুন")+'</button>'+(ROLE==="doc"?'<button class="btn sm o" id="evEdit">'+L("Edit session","সেশন এডিট")+'</button>':'')+'</div>'+
  '<p class="sub" style="margin-top:4px">'+fD(e.d,true)+' · '+esc(T2(e.tm))+' · '+esc(T2(e.v))+'</p>'+
- '<div class="grid g4"><div class="kpi"><span>'+L("Registered","নিবন্ধিত")+'</span><b>'+N(all.length)+'</b><small>'+L("of","মোট")+' '+N(e.cap)+' '+L("places","আসনের মধ্যে")+'</small></div><div class="kpi"><span>'+L("Places left","বাকি আসন")+'</span><b>'+N(Math.max(0,e.cap-all.length))+'</b></div><div class="kpi"><span>'+L("Attended","উপস্থিত")+'</span><b>'+N(att)+'</b><small>'+(past?L("camp finished","ক্যাম্প শেষ"):L("check in on the day","ক্যাম্পের দিন চেক-ইন"))+'</small></div><div class="kpi"><span>'+L("Registered online","অনলাইনে নিবন্ধন")+'</span><b>'+N(all.filter(function(g){return g.src==="web"}).length)+'</b></div></div>'+
+ '<div class="grid g4"><div class="kpi"><span>'+L("Registered","নিবন্ধিত")+'</span><b>'+N(all.length)+'</b><small>'+L("of","মোট")+' '+N(e.cap)+' '+L("places","আসনের মধ্যে")+'</small></div><div class="kpi"><span>'+L("Places left","বাকি আসন")+'</span><b>'+N(Math.max(0,e.cap-all.length))+'</b></div><div class="kpi"><span>'+L("Attended","উপস্থিত")+'</span><b>'+N(att)+'</b><small>'+(past?L("session finished","সেশন শেষ"):L("check in on the day","সেশনের দিন চেক-ইন"))+'</small></div><div class="kpi"><span>'+L("Registered online","অনলাইনে নিবন্ধন")+'</span><b>'+N(all.filter(function(g){return g.src==="web"}).length)+'</b></div></div>'+
  '<div class="grid g21 mt"><div><div class="row mb"><input class="inp s" id="cQ" placeholder="'+L("Search name, token, phone","নাম, টোকেন, ফোন খুঁজুন")+'" value="'+esc(UI.cq||"")+'" style="flex:1;min-width:160px"><button class="btn sm g" id="cCsv">⬇ CSV</button><button class="btn sm g" id="cPdf">⬇ PDF</button></div>'+
   '<div class="tw" style="max-height:520px;overflow:auto"><table class="t cards"><thead><tr><th>'+L("Token","টোকেন")+'</th><th>'+L("Name (fictional)","নাম (কাল্পনিক)")+'</th><th class="c-hide">'+L("Age · Sex","বয়স · লিঙ্গ")+'</th><th class="c-hide">'+L("Area","এলাকা")+'</th><th>'+L("Main concern","প্রধান সমস্যা")+'</th><th>'+L("Status","স্ট্যাটাস")+'</th><th></th></tr></thead><tbody>'+
   (list.map(function(g){return'<tr><td class="c-ser"><span class="num">#'+N(g.tk)+'</span></td><td class="c-name">'+esc(rgName(g))+'<br><small>'+N(g.ph)+'</small></td><td class="c-hide">'+N(g.age)+' · '+(g.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td class="c-hide">'+AREA[g.ar][bn?1:0]+'</td><td><span class="tag">'+topic(g.cn)+'</span></td><td class="c-st">'+(g.st==="attended"?'<span class="chip st-visited">'+L("Attended","উপস্থিত")+'</span>':g.st==="noshow"?'<span class="chip st-noshow">'+L("Did not come","আসেননি")+'</span>':'<span class="chip st-confirmed">'+L("Registered","নিবন্ধিত")+'</span>')+'</td><td class="c-x">'+(g.st==="registered"?'<button class="btn xs" data-ci="'+g.id+'">✓ '+L("Check in","চেক-ইন")+'</button>':'')+'</td></tr>'}).join("")||'<tr><td colspan="7" class="empty">'+L("No registrations found.","কোনো নিবন্ধন পাওয়া যায়নি।")+'</td></tr>')+'</tbody></table></div></div>'+
   '<div class="card" style="padding:16px"><h3>'+L("Main concerns","প্রধান সমস্যা")+'</h3><p class="sub">'+L("Helps plan which specialists and medicines to bring","কোন বিশেষজ্ঞ ও ওষুধ লাগবে তা ঠিক করতে সাহায্য করে")+'</p>'+hbars(CONC.filter(function(k){return cnt[k]}).sort(function(a,c){return cnt[c]-cnt[a]}).map(function(k){return{l:topic(k),v:cnt[k],tl:L("Registrations","নিবন্ধন")}}))+
-  '<div class="mt">'+tog("evOpen",e.open,L("Registration open","নিবন্ধন চালু"),ROLE==="doc"?"":" disabled")+'</div><div class="mt">'+tog("evWeb",e.web,L("Show banner on website","ওয়েবসাইটে ব্যানার দেখান"),ROLE==="doc"?"":" disabled")+'</div><div class="mt">'+tog("evSms",e.sms,L("SMS confirmation with token","টোকেনসহ এসএমএস নিশ্চিতকরণ"),ROLE==="doc"?"":" disabled")+'</div></div></div></div>';
+  '<div class="mt">'+tog("evOpen",e.open,L("Registration open","নিবন্ধন চালু"),ROLE==="doc"?"":" disabled")+'</div><div class="mt">'+tog("evWeb",e.web,L("Show registration banner at the top of the home page","হোম পেজের শুরুতে নিবন্ধনের ব্যানার দেখান"),ROLE==="doc"?"":" disabled")+'</div><div class="mt">'+tog("evSms",e.sms,L("SMS confirmation with token","টোকেনসহ এসএমএস নিশ্চিতকরণ"),ROLE==="doc"?"":" disabled")+'</div></div></div></div>';
 }
 function evForm(e){
  e=e||{t:bi("",""),d:dKey(dShift(14)),tm:bi("9 AM – 2 PM","সকাল ৯টা – দুপুর ২টা"),v:bi("",""),cap:100,ds:bi("","")};
- return'<div class="pair"><label class="f"><span>'+L("Camp name","ক্যাম্পের নাম")+'<i>English</i></span><input class="inp" id="eTe" value="'+esc(e.t.en)+'"></label><label class="f"><span>'+L("Camp name","ক্যাম্পের নাম")+'<i>বাংলা</i></span><input class="inp" id="eTb" value="'+esc(e.t.bn)+'"></label></div>'+
+ return'<div class="pair"><label class="f"><span>'+L("Session name","সেশনের নাম")+'<i>English</i></span><input class="inp" id="eTe" value="'+esc(e.t.en)+'"></label><label class="f"><span>'+L("Session name","সেশনের নাম")+'<i>বাংলা</i></span><input class="inp" id="eTb" value="'+esc(e.t.bn)+'"></label></div>'+
  '<div class="pair"><label class="f"><span>'+L("Date","তারিখ")+'</span><input class="inp" type="date" id="eD" value="'+e.d+'"></label><label class="f"><span>'+L("Places","আসন সংখ্যা")+'</span><input class="inp" id="eC" inputmode="numeric" value="'+e.cap+'"></label></div>'+
  '<div class="pair"><label class="f"><span>'+L("Time","সময়")+'<i>English</i></span><input class="inp" id="eMe" value="'+esc(e.tm.en)+'"></label><label class="f"><span>'+L("Time","সময়")+'<i>বাংলা</i></span><input class="inp" id="eMb" value="'+esc(e.tm.bn)+'"></label></div>'+
  '<div class="pair"><label class="f"><span>'+L("Venue","স্থান")+'<i>English</i></span><input class="inp" id="eVe" value="'+esc(e.v.en)+'"></label><label class="f"><span>'+L("Venue","স্থান")+'<i>বাংলা</i></span><input class="inp" id="eVb" value="'+esc(e.v.bn)+'"></label></div>'+
- '<div class="pair"><label class="f"><span>'+L("About the camp","ক্যাম্পের বিবরণ")+'<i>English</i></span><textarea class="inp" id="eSe">'+esc(e.ds.en)+'</textarea></label><label class="f"><span>'+L("About the camp","ক্যাম্পের বিবরণ")+'<i>বাংলা</i></span><textarea class="inp" id="eSb">'+esc(e.ds.bn)+'</textarea></label></div>';
+ '<div class="pair"><label class="f"><span>'+L("About the session","সেশনের বিবরণ")+'<i>English</i></span><textarea class="inp" id="eSe">'+esc(e.ds.en)+'</textarea></label><label class="f"><span>'+L("About the session","সেশনের বিবরণ")+'<i>বাংলা</i></span><textarea class="inp" id="eSb">'+esc(e.ds.bn)+'</textarea></label></div>';
 }
 function readEv(e){e.t=bi($("#eTe").value.trim()||$("#eTb").value.trim(),$("#eTb").value.trim()||$("#eTe").value.trim());e.d=$("#eD").value||e.d;e.cap=parseInt($("#eC").value,10)||100;e.tm=bi($("#eMe").value,$("#eMb").value);e.v=bi($("#eVe").value,$("#eVb").value);e.ds=bi($("#eSe").value,$("#eSb").value);return e}
 function bindCamps(){
@@ -607,23 +607,23 @@ function bindCamps(){
  var q=$("#cQ");q.oninput=function(){UI.cq=this.value;var p=this.selectionStart;render();var n=$("#cQ");n.focus();n.setSelectionRange(p,p)};
  $$("[data-ci]").forEach(function(b){b.onclick=function(){S.rg.forEach(function(g){if(g.id===+b.dataset.ci)g.st="attended"});save();render();toast(L("Checked in","চেক-ইন হয়েছে"))}});
  [["#evOpen","open"],["#evWeb","web"],["#evSms","sms"]].forEach(function(x){var el=$(x[0]);if(el)el.onchange=function(){e[x[1]]=this.checked;save();render()}});
- var nw=$("#evNew");if(nw)nw.onclick=function(){modal('<h3>'+L("New camp","নতুন ক্যাম্প")+xBtn()+'</h3>'+evForm()+'<div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="eOk">'+L("Create camp","ক্যাম্প তৈরি")+'</button></div>',true);
-  $("#eOk").onclick=function(){var v=readEv({id:Date.now(),open:true,web:true,sms:true});if(!v.t.en){toast(L("Add a camp name","ক্যাম্পের নাম লিখুন"));return}S.ev.push(v);UI.ev=v.id;save();closeModal();logA("Created camp: "+v.t.en,"ক্যাম্প তৈরি: "+v.t.bn);render();toast(L("Camp created — registration is open","ক্যাম্প তৈরি — নিবন্ধন চালু"))}};
- var ed=$("#evEdit");if(ed)ed.onclick=function(){modal('<h3>'+L("Edit camp","ক্যাম্প এডিট")+xBtn()+'</h3>'+evForm(e)+'<div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="eOk">'+L("Save","সেভ")+'</button></div>',true);$("#eOk").onclick=function(){readEv(e);save();closeModal();render();toast(L("Saved","সেভ হয়েছে"))}};
+ var nw=$("#evNew");if(nw)nw.onclick=function(){modal('<h3>'+L("New session","নতুন সেশন")+xBtn()+'</h3>'+evForm()+'<div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="eOk">'+L("Create session","সেশন তৈরি")+'</button></div>',true);
+  $("#eOk").onclick=function(){var v=readEv({id:Date.now(),open:true,web:true,sms:true});if(!v.t.en){toast(L("Add a session name","সেশনের নাম লিখুন"));return}S.ev.push(v);UI.ev=v.id;save();closeModal();logA("Created session: "+v.t.en,"সেশন তৈরি: "+v.t.bn);render();toast(L("Session created — registration is open","সেশন তৈরি — নিবন্ধন চালু"))}};
+ var ed=$("#evEdit");if(ed)ed.onclick=function(){modal('<h3>'+L("Edit session","সেশন এডিট")+xBtn()+'</h3>'+evForm(e)+'<div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="eOk">'+L("Save","সেভ")+'</button></div>',true);$("#eOk").onclick=function(){readEv(e);save();closeModal();render();toast(L("Saved","সেভ হয়েছে"))}};
  $("#evForm").onclick=function(){
   var n=rgOf(e.id).length,full=n>=e.cap||!e.open||e.d<TODAY;
-  modal('<h3>'+L("Website preview","ওয়েবসাইট প্রিভিউ")+xBtn()+'</h3><div class="pubf"><span class="ey">'+L("Free medical camp","বিনামূল্যে মেডিকেল ক্যাম্প")+'</span><h2>'+esc(T2(e.t))+'</h2><p>📅 '+fD(e.d,true)+' · '+esc(T2(e.tm))+'<br>📍 '+esc(T2(e.v))+'</p>'+(T2(e.ds)?'<p class="hint">'+esc(T2(e.ds))+'</p>':'')+
-   (full?'<div class="note">'+L("Registration is closed for this camp.","এই ক্যাম্পের নিবন্ধন বন্ধ।")+'</div>':
+  modal('<h3>'+L("Website preview","ওয়েবসাইট প্রিভিউ")+xBtn()+'</h3><div class="pubf"><span class="ey">'+L("Free session","বিনামূল্যে সেশন")+'</span><h2>'+esc(T2(e.t))+'</h2><p>📅 '+fD(e.d,true)+' · '+esc(T2(e.tm))+'<br>📍 '+esc(T2(e.v))+'</p>'+(T2(e.ds)?'<p class="hint">'+esc(T2(e.ds))+'</p>':'')+
+   (full?'<div class="note">'+L("Registration is closed for this session.","এই সেশনের নিবন্ধন বন্ধ।")+'</div>':
    '<label class="f"><span>'+L("Full name","পুরো নাম")+'</span><input class="inp" id="pN"></label><div class="pair"><label class="f"><span>'+L("Mobile number","মোবাইল নম্বর")+'</span><input class="inp" id="pP" inputmode="tel" placeholder="01XXXXXXXXX"></label><label class="f"><span>'+L("Age","বয়স")+'</span><input class="inp" id="pA" inputmode="numeric"></label></div>'+
    '<div class="pair"><label class="f"><span>'+L("Sex","লিঙ্গ")+'</span><select class="inp" id="pS"><option value="M">'+L("Male","পুরুষ")+'</option><option value="F">'+L("Female","মহিলা")+'</option></select></label><label class="f"><span>'+L("Area","এলাকা")+'</span><select class="inp" id="pR">'+AREA.map(function(a,i){return'<option value="'+i+'">'+a[bn?1:0]+'</option>'}).join("")+'</select></label></div>'+
    '<label class="f"><span>'+L("Main concern","প্রধান সমস্যা")+'</span><select class="inp" id="pC">'+CONC.map(function(k){return'<option value="'+k+'">'+topic(k)+'</option>'}).join("")+'</select></label>'+
-   '<label class="chk"><input type="checkbox" id="pOk"><span>'+L("I agree that my details are used to organise this camp.","ক্যাম্প আয়োজনের জন্য আমার তথ্য ব্যবহারে আমি সম্মত।")+'</span></label><button class="btn" id="pGo" style="width:100%">'+L("Register for free","বিনামূল্যে নিবন্ধন করুন")+'</button><p class="hint" style="text-align:center">'+N(Math.max(0,e.cap-n))+' '+L("places left","টি আসন বাকি")+'</p>')+'</div>');
+   '<label class="chk"><input type="checkbox" id="pOk"><span>'+L("I agree that my details are used to organise this session.","সেশন আয়োজনের জন্য আমার তথ্য ব্যবহারে আমি সম্মত।")+'</span></label><button class="btn" id="pGo" style="width:100%">'+L("Register for free","বিনামূল্যে নিবন্ধন করুন")+'</button><p class="hint" style="text-align:center">'+N(Math.max(0,e.cap-n))+' '+L("places left","টি আসন বাকি")+'</p>')+'</div>');
   var go=$("#pGo");if(go)go.onclick=function(){if(!$("#pN").value.trim()||!$("#pP").value.trim()){toast(L("Name and mobile number are required","নাম ও মোবাইল নম্বর দিতে হবে"));return}if(!$("#pOk").checked){toast(L("Please tick the consent box","সম্মতির ঘরে টিক দিন"));return}
    var tk=rgOf(e.id).reduce(function(m,g){return Math.max(m,g.tk)},0)+1,nm=$("#pN").value.trim();
    S.rg.push({id:Date.now(),ev:e.id,tk:tk,nm:0,cn2:nm,age:+$("#pA").value||30,sx:$("#pS").value,ar:+$("#pR").value,cn:$("#pC").value,ph:$("#pP").value.replace(/^(\d{3})\d+(\d{3})$/,"$1XX-XXX$2"),st:"registered",src:"web",d:TODAY});save();
    $(".pubf").innerHTML='<div style="text-align:center;padding:20px 0"><div style="font-size:40px">✅</div><h2>'+L("You are registered","আপনার নিবন্ধন সম্পন্ন")+'</h2><p>'+L("Your token number is","আপনার টোকেন নম্বর")+' <b style="font-size:22px">#'+N(tk)+'</b></p><p class="hint">'+(e.sms?L("An SMS with the token is sent to your phone (demo: not really sent).","টোকেনসহ একটি এসএমএস আপনার ফোনে যাবে (ডেমো: আসলে পাঠানো হয়নি)।"):"")+'</p><button class="btn" data-close>'+L("Close","বন্ধ করুন")+'</button></div>';
-   logA("New camp registration #"+tk,"নতুন ক্যাম্প নিবন্ধন #"+toBn(tk));render()}};
- $("#cCsv").onclick=function(){var rows=[["Token","Name","Phone","Age","Sex","Area","Main concern","Status","Registered via","Date"]].concat(rgOf(e.id).map(function(g){return[g.tk,g.cn2||NM[g.nm][0],g.ph,g.age,g.sx,AREA[g.ar][0],topic2en(g.cn),g.st,g.src,g.d]}));dlCsv(rows,"camp-registrations-sample.csv")};
+   logA("New session registration #"+tk,"নতুন সেশন নিবন্ধন #"+toBn(tk));render()}};
+ $("#cCsv").onclick=function(){var rows=[["Token","Name","Phone","Age","Sex","Area","Main concern","Status","Registered via","Date"]].concat(rgOf(e.id).map(function(g){return[g.tk,g.cn2||NM[g.nm][0],g.ph,g.age,g.sx,AREA[g.ar][0],topic2en(g.cn),g.st,g.src,g.d]}));dlCsv(rows,"session-registrations-sample.csv")};
  $("#cPdf").onclick=function(){var l=rgOf(e.id);$("#printArea").innerHTML='<h1>'+esc(T2(e.t))+'</h1><div>'+fD(e.d,true)+' · '+esc(T2(e.tm))+' · '+esc(T2(e.v))+'</div><div class="wm">'+L("DEMO — sample data, fictional people","ডেমো — নমুনা ডেটা, কাল্পনিক ব্যক্তি")+'</div><table><thead><tr><th>'+L("Token","টোকেন")+'</th><th>'+L("Name","নাম")+'</th><th>'+L("Phone","ফোন")+'</th><th>'+L("Age/Sex","বয়স/লিঙ্গ")+'</th><th>'+L("Area","এলাকা")+'</th><th>'+L("Main concern","প্রধান সমস্যা")+'</th><th style="width:16%">'+L("Present","উপস্থিত")+'</th></tr></thead><tbody>'+l.map(function(g){return'<tr><td>'+N(g.tk)+'</td><td>'+esc(rgName(g))+'</td><td>'+N(g.ph)+'</td><td>'+N(g.age)+' / '+(g.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+AREA[g.ar][bn?1:0]+'</td><td>'+topic(g.cn)+'</td><td>'+(g.st==="attended"?"✓":"")+'</td></tr>'}).join("")+'</tbody></table>';setTimeout(function(){window.print()},60);toast(L("Choose “Save as PDF” in the print window","প্রিন্ট উইন্ডোতে “Save as PDF” বেছে নিন"))};
 }
 function topic2en(k){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i][0]===k)return TOPICS[i][1];return k}
@@ -712,13 +712,69 @@ function bindResearch(){
   dlCsv(rows,"research-export-sample-anonymised.csv")};
 }
 
+/* ----- pages & menu ----- */
+var SECS=[["hero",bi("Top of page (hero)","পাতার শুরু (হিরো)")],["book",bi("Chambers & appointment","চেম্বার ও অ্যাপয়েন্টমেন্ট")],["symptoms",bi("Signs to see a psychiatrist","মানসিক রোগের লক্ষণ")],["services",bi("Conditions we help with","যেসব সমস্যায় সেবা")],["videos",bi("Videos & photo cards","ভিডিও ও ফটো কার্ড")],["articles",bi("Articles / blog","প্রবন্ধ / ব্লগ")],["why",bi("Why Dr. Showkat is the best","কেন ডাক্তার শওকত সেরা")],["exp",bi("Experience, research & empathy","অভিজ্ঞতা, গবেষণা ও সহানুভূতি")],["training",bi("Training & credentials","প্রশিক্ষণ ও সনদ")],["pubs",bi("Research & publications","গবেষণা ও প্রকাশনা")],["featured",bi("Featured research","বিশেষ গবেষণা")],["gallery",bi("Photo gallery","ফটো গ্যালারি")],["sessions",bi("Sessions & registration","সেশন ও নিবন্ধন")],["reviews",bi("Reviews","রিভিউ")],["faq",bi("FAQ","সাধারণ প্রশ্ন")]];
+function secName(k){for(var i=0;i<SECS.length;i++)if(SECS[i][0]===k)return T2(SECS[i][1]);return k}
+function seedPages(){function p(id,en,b,menu,secs){return{id:id,t:bi(en,b),menu:menu,secs:secs}}
+ return[p("home","Home","হোম",true,["hero","book","symptoms","services","videos","articles","why","reviews","faq"]),
+  p("chambers","Chambers","চেম্বার",true,["book"]),
+  p("services","Services","সেবা",true,["symptoms","services"]),
+  p("videos","Videos","ভিডিও",true,["videos"]),
+  p("articles","Articles","প্রবন্ধ",true,["articles"]),
+  p("why","Why Dr. Showkat?","কেন ডাক্তার শওকত?",true,["why","exp","training","pubs","featured"]),
+  p("research","Research","গবেষণা",true,["exp","training","pubs","featured"]),
+  p("gallery","Gallery","ফটো গ্যালারি",true,["gallery"]),
+  p("sessions","Sessions","সেশন",true,["sessions"]),
+  p("reviews","Reviews","রিভিউ",false,["reviews"]),
+  p("faq","FAQ","প্রশ্নোত্তর",false,["faq"])]}
+function pgW(){if(!UI.pw)UI.pw=JSON.parse(JSON.stringify(S.pg));return UI.pw}
+function pgCur(){var w=pgW();for(var i=0;i<w.length;i++)if(w[i].id===UI.pgs)return w[i];UI.pgs=w[0].id;return w[0]}
+function pgPages(){
+ var w=pgW(),p=pgCur(),idx=w.indexOf(p),home=p.id==="home";
+ var list='<div class="secl">'+w.map(function(x){return'<button data-pgs="'+x.id+'" class="'+(x.id===p.id?"on ":"")+(x.menu?"":"hid")+'">'+esc(T2(x.t))+'<small>'+(x.menu?N(x.secs.length):L("not in menu","মেনুতে নেই"))+'</small></button>'}).join("")+'<button id="pgNew" style="color:var(--pri);font-weight:700">＋ '+L("New page","নতুন পেজ")+'</button></div>';
+ var sel='<select class="inp secsel mb" id="pgSel" aria-label="'+L("Page","পেজ")+'">'+w.map(function(x){return'<option value="'+x.id+'"'+(x.id===p.id?" selected":"")+'>'+esc(T2(x.t))+'</option>'}).join("")+'</select><button class="btn sm o secsel mb" id="pgNew2">＋ '+L("New page","নতুন পেজ")+'</button>';
+ var secs=p.secs.map(function(k,i){return'<div class="item"><div class="ih"><span class="n">'+N(i+1)+'</span><span class="tx">'+secName(k)+'</span><span class="acts"><button class="ib" data-su="'+i+'" aria-label="'+L("Move up","উপরে নিন")+'"'+(i?"":" disabled")+'>↑</button><button class="ib" data-sd="'+i+'" aria-label="'+L("Move down","নিচে নিন")+'"'+(i<p.secs.length-1?"":" disabled")+'>↓</button><button class="ib" data-sx="'+i+'" aria-label="'+L("Remove from this page","এই পেজ থেকে সরান")+'">✕</button></span></div></div>'}).join("")||'<p class="hint">'+L("No sections yet. Add one below.","এখনো কোনো সেকশন নেই। নিচে থেকে যোগ করুন।")+'</p>';
+ var free=SECS.filter(function(x){return p.secs.indexOf(x[0])<0});
+ return'<p class="lead">'+L("Choose the pages of the website, which ones appear in the menu and in what order, and which sections each page shows. A section can be on more than one page.","ওয়েবসাইটে কোন কোন পেজ থাকবে, কোনগুলো মেনুতে কোন ক্রমে দেখাবে এবং প্রতিটি পেজে কোন সেকশন থাকবে তা এখানে ঠিক করুন। একটি সেকশন একাধিক পেজে থাকতে পারে।")+'</p>'+
+ '<div class="ed">'+list+'<div>'+sel+'<div class="card"><div class="row mb"><h3 style="margin:0">'+esc(T2(p.t))+'</h3>'+(UI.pdirty?'<span class="dirty">'+L("Unsaved changes","সেভ করা হয়নি")+'</span>':'')+'<span class="sp"></span>'+tog("pgMenu",p.menu,L("Show in menu","মেনুতে দেখান"))+'</div>'+
+ '<div class="pair"><label class="f"><span>'+L("Page name (menu label)","পেজের নাম (মেনুর লেখা)")+'<i>English</i></span><input class="inp" id="pgTe" value="'+esc(p.t.en)+'"></label><label class="f"><span>'+L("Page name (menu label)","পেজের নাম (মেনুর লেখা)")+'<i>বাংলা</i></span><input class="inp" id="pgTb" value="'+esc(p.t.bn)+'"></label></div>'+
+ '<p class="hint">'+L("Page address","পেজের ঠিকানা")+': <b>'+(home?"index.html":"index.html#/"+esc(p.id))+'</b> · '+L("Menu position","মেনুতে অবস্থান")+': '+N(idx+1)+' <button class="ib" id="pgUp"'+(idx>0?"":" disabled")+' aria-label="'+L("Move left in menu","মেনুতে আগে নিন")+'">↑</button><button class="ib" id="pgDn"'+(idx<w.length-1?"":" disabled")+' aria-label="'+L("Move right in menu","মেনুতে পরে নিন")+'">↓</button></p>'+
+ '<div class="row mt mb"><h3 style="margin:0">'+L("Sections on this page","এই পেজের সেকশন")+' <small class="hint">('+N(p.secs.length)+')</small></h3></div>'+secs+
+ (free.length?'<div class="row mt"><select class="inp s" id="pgAddS" style="flex:1;min-width:180px">'+free.map(function(x){return'<option value="'+x[0]+'">'+T2(x[1])+'</option>'}).join("")+'</select><button class="btn sm o" id="pgAdd">＋ '+L("Add section","সেকশন যোগ করুন")+'</button></div>':'')+
+ '<div class="row mt"><a class="btn g sm" href="index.html'+(home?"":"#/"+esc(p.id))+'" target="_blank" rel="noopener">'+IC.ext.replace("<svg",'<svg width="15" height="15"')+' '+L("View on website","ওয়েবসাইটে দেখুন")+'</a>'+(home?'':'<button class="btn g sm" id="pgDel">🗑 '+L("Delete page","পেজ মুছুন")+'</button>')+'<span class="sp"></span><button class="btn g sm" id="pgUndo"'+(UI.pdirty?"":" disabled")+'>'+L("Discard","বাতিল")+'</button><button class="btn" id="pgSave">'+L("Save & publish","সেভ ও প্রকাশ")+'</button></div>'+
+ '<p class="hint mt">'+L("Demo: saved in this browser. Open the website in the same browser to see the new menu and pages.","ডেমো: এই ব্রাউজারে সেভ হয়। নতুন মেনু ও পেজ দেখতে একই ব্রাউজারে ওয়েবসাইট খুলুন।")+'</p></div></div></div>';
+}
+function bindPages(){
+ var w=pgW(),p=pgCur(),idx=w.indexOf(p);
+ function ch(){UI.pdirty=true;render()}
+ function sw(id){UI.pgs=id;render()}
+ $$("[data-pgs]").forEach(function(b){b.onclick=function(){sw(b.dataset.pgs)}});
+ var ps=$("#pgSel");if(ps)ps.onchange=function(){sw(this.value)};
+ $("#pgMenu").onchange=function(){p.menu=this.checked;ch()};
+ $("#pgTe").onchange=function(){p.t.en=this.value.trim();ch()};$("#pgTb").onchange=function(){p.t.bn=this.value.trim();ch()};
+ $("#pgUp").onclick=function(){w.splice(idx,1);w.splice(idx-1,0,p);ch()};$("#pgDn").onclick=function(){w.splice(idx,1);w.splice(idx+1,0,p);ch()};
+ $$("[data-su]").forEach(function(b){b.onclick=function(){var i=+b.dataset.su,t=p.secs[i];p.secs[i]=p.secs[i-1];p.secs[i-1]=t;ch()}});
+ $$("[data-sd]").forEach(function(b){b.onclick=function(){var i=+b.dataset.sd,t=p.secs[i];p.secs[i]=p.secs[i+1];p.secs[i+1]=t;ch()}});
+ $$("[data-sx]").forEach(function(b){b.onclick=function(){p.secs.splice(+b.dataset.sx,1);ch()}});
+ var ad=$("#pgAdd");if(ad)ad.onclick=function(){p.secs.push($("#pgAddS").value);ch()};
+ function nw(){modal('<h3>'+L("New page","নতুন পেজ")+xBtn()+'</h3><div class="pair"><label class="f"><span>'+L("Page name","পেজের নাম")+'<i>English</i></span><input class="inp" id="npE" placeholder="About"></label><label class="f"><span>'+L("Page name","পেজের নাম")+'<i>বাংলা</i></span><input class="inp" id="npB" placeholder="পরিচিতি"></label></div><p class="hint">'+L("You can add sections to the page after creating it.","পেজ তৈরির পর সেকশন যোগ করতে পারবেন।")+'</p><div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="npOk">'+L("Create page","পেজ তৈরি করুন")+'</button></div>');
+  $("#npOk").onclick=function(){var en=$("#npE").value.trim(),b=$("#npB").value.trim();if(!en&&!b){toast(L("Add a page name","পেজের নাম লিখুন"));return}
+   var id=(en||"page").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"page",k=id,n=2;while(w.some(function(x){return x.id===k}))k=id+"-"+(n++);
+   w.push({id:k,t:bi(en||b,b||en),menu:true,secs:[]});UI.pgs=k;UI.pdirty=true;closeModal();render()}}
+ $("#pgNew").onclick=nw;var n2=$("#pgNew2");if(n2)n2.onclick=nw;
+ var dl=$("#pgDel");if(dl)dl.onclick=function(){modal('<h3>'+L("Delete this page?","এই পেজ মুছবেন?")+xBtn()+'</h3><p>'+esc(T2(p.t))+'</p><p class="hint">'+L("The sections stay on the other pages. Tip: turn off “Show in menu” instead if you may need it again.","সেকশনগুলো অন্য পেজে থেকে যাবে। পরে লাগতে পারে মনে হলে মুছে না দিয়ে “মেনুতে দেখান” বন্ধ করুন।")+'</p><div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn d" id="pdOk">'+L("Delete","মুছুন")+'</button></div>');
+  $("#pdOk").onclick=function(){w.splice(idx,1);UI.pgs="home";UI.pdirty=true;closeModal();render()}};
+ $("#pgSave").onclick=function(){S.pg=JSON.parse(JSON.stringify(w));save();UI.pdirty=false;logA("Updated pages and menu","পেজ ও মেনু আপডেট");render();toast(L("Saved and published (demo)","সেভ ও প্রকাশ হয়েছে (ডেমো)"))};
+ $("#pgUndo").onclick=function(){UI.pw=null;UI.pdirty=false;render();toast(L("Changes discarded","পরিবর্তন বাতিল হয়েছে"))};
+}
+
 /* ---------- state ---------- */
 var KEY="drs_cms_demo_v1",S;
-function seed(){var cp=seedCamps();return{v:1,day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
+function seed(){var cp=seedCamps();return{v:1,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
-if(!S.rx)S.rx=[];if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
+if(!S.rx)S.rx=[];if(!S.pg)S.pg=seedPages();S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/calmer mind/.test(c.val.h.en))c.val.h=bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
 if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
 (S.xn||[]).forEach(function(x){NM.push(x)});
 save();
@@ -726,7 +782,7 @@ function logA(en,b){S.log.unshift({t:Date.now(),m:bi(en,b)});S.log=S.log.slice(0
 
 var ROLE=null;try{ROLE=sessionStorage.getItem("drs_role")}catch(e){}
 var route=(location.hash.replace(/^#\/?/,"")||"dashboard").split("?")[0];
-var UI={day:TODAY,ch:-1,stf:"all",q:"",sec:"hero",open:-1,post:null,seoP:"home",an:30,dirty:false};
+var UI={pgs:"home",pw:null,pdirty:false,day:TODAY,ch:-1,stf:"all",q:"",sec:"hero",open:-1,post:null,seoP:"home",an:30,dirty:false};
 
 /* ---------- icons ---------- */
 function ic(p){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
@@ -750,8 +806,9 @@ var NAV=[
  {id:"dashboard",l:bi("Dashboard","ড্যাশবোর্ড"),g:"cl",pa:true},
  {id:"bookings",l:bi("Bookings","বুকিং"),g:"cl",pa:true},
  {id:"rx",l:bi("Prescriptions","প্রেসক্রিপশন"),g:"cl"},
- {id:"camps",l:bi("Medical camps","মেডিকেল ক্যাম্প"),g:"cl",pa:true},
+ {id:"camps",l:bi("Session Registration Management","সেশন নিবন্ধন ব্যবস্থাপনা"),g:"cl",pa:true},
  {id:"research",l:bi("Research insights","গবেষণা বিশ্লেষণ"),g:"cl"},
+ {id:"pages",l:bi("Pages & menu","পেজ ও মেনু"),g:"web"},
  {id:"content",l:bi("Website content","ওয়েবসাইটের কনটেন্ট"),g:"web"},
  {id:"blog",l:bi("Blog","ব্লগ"),g:"web"},
  {id:"reviews",l:bi("Reviews","রিভিউ"),g:"web",pa:true},
@@ -760,6 +817,7 @@ var NAV=[
  {id:"social",l:bi("Social media panel","সোশ্যাল মিডিয়া প্যানেল"),g:"so"},
  {id:"analytics",l:bi("Visitor analytics","ভিজিটর অ্যানালিটিক্স"),g:"so"},
  {id:"users",l:bi("Users & roles","ইউজার ও অনুমতি"),g:"set"}];
+IC.pages=IC.pages||IC.content;
 var NG=[["cl",bi("Chamber & patients","চেম্বার ও রোগী")],["web",bi("Website","ওয়েবসাইট")],["so",bi("Social media & visitors","সোশ্যাল মিডিয়া ও ভিজিটর")],["set",bi("Settings","সেটিং")]];
 function navById(id){for(var i=0;i<NAV.length;i++)if(NAV[i].id===id)return NAV[i];return NAV[0]}
 function allowed(id){return ROLE==="doc"||navById(id).pa}
@@ -1081,8 +1139,8 @@ function bindSeo(){
 
 /* ----- users ----- */
 function pgUsers(){
- var P=[[bi("View dashboard","ড্যাশবোর্ড দেখা"),1,1],[bi("Bookings: view, add, change status, PDF","বুকিং: দেখা, যোগ, স্ট্যাটাস, পিডিএফ"),1,1],[bi("Write prescriptions, see patient history","প্রেসক্রিপশন লেখা, রোগীর ইতিহাস দেখা"),1,0],[bi("Camp registrations and check-in","ক্যাম্প নিবন্ধন ও চেক-ইন"),1,1],[bi("Create or edit camps","ক্যাম্প তৈরি বা এডিট"),1,0],[bi("Research insights and data export","গবেষণা বিশ্লেষণ ও ডেটা এক্সপোর্ট"),1,0],[bi("Approve reviews","রিভিউ অনুমোদন"),1,1],[bi("Edit website content","ওয়েবসাইট কনটেন্ট এডিট"),1,0],[bi("Write and publish blog posts","ব্লগ লেখা ও প্রকাশ"),1,0],[bi("SEO settings","এসইও সেটিং"),1,0],[bi("Add or remove users","ইউজার যোগ বা বাদ"),1,0]];
- return'<p class="lead">'+L("The doctor has full access. Chamber assistants only see the dashboard, bookings, medical camps and reviews. Prescriptions and research are doctor-only.","ডাক্তারের পূর্ণ অ্যাক্সেস। চেম্বার সহকারীরা শুধু ড্যাশবোর্ড, বুকিং, মেডিকেল ক্যাম্প ও রিভিউ দেখেন। প্রেসক্রিপশন ও গবেষণা শুধু ডাক্তারের জন্য।")+'</p>'+
+ var P=[[bi("View dashboard","ড্যাশবোর্ড দেখা"),1,1],[bi("Bookings: view, add, change status, PDF","বুকিং: দেখা, যোগ, স্ট্যাটাস, পিডিএফ"),1,1],[bi("Write prescriptions, see patient history","প্রেসক্রিপশন লেখা, রোগীর ইতিহাস দেখা"),1,0],[bi("Session registrations and check-in","সেশন নিবন্ধন ও চেক-ইন"),1,1],[bi("Create or edit sessions","সেশন তৈরি বা এডিট"),1,0],[bi("Research insights and data export","গবেষণা বিশ্লেষণ ও ডেটা এক্সপোর্ট"),1,0],[bi("Approve reviews","রিভিউ অনুমোদন"),1,1],[bi("Edit website content","ওয়েবসাইট কনটেন্ট এডিট"),1,0],[bi("Write and publish blog posts","ব্লগ লেখা ও প্রকাশ"),1,0],[bi("SEO settings","এসইও সেটিং"),1,0],[bi("Add or remove users","ইউজার যোগ বা বাদ"),1,0]];
+ return'<p class="lead">'+L("The doctor has full access. Chamber assistants only see the dashboard, bookings, sessions and reviews. Prescriptions and research are doctor-only.","ডাক্তারের পূর্ণ অ্যাক্সেস। চেম্বার সহকারীরা শুধু ড্যাশবোর্ড, বুকিং, সেশন ও রিভিউ দেখেন। প্রেসক্রিপশন ও গবেষণা শুধু ডাক্তারের জন্য।")+'</p>'+
  '<div class="grid g2"><div class="card"><div class="row mb"><h3 style="margin:0">'+L("Users","ইউজার")+'</h3><span class="sp"></span><button class="btn sm" id="uAdd">＋ '+L("Add assistant","সহকারী যোগ")+'</button></div>'+
  S.us.map(function(u,i){return'<div class="li"><span class="av" style="background:'+(u.role==="doc"?"var(--pri2)":"var(--pri)")+'">'+(u.role==="doc"?"Dr":"PA")+'</span><div class="tx"><b>'+esc(T2(u.nm))+'</b><small>'+(u.role==="doc"?L("Doctor · full access","ডাক্তার · পূর্ণ অ্যাক্সেস"):L("Assistant","সহকারী")+' · '+chName(u.ch,1))+' · '+N(u.ph)+'</small></div>'+(u.role==="doc"?"":tog("u"+i,u.on,"",' data-uon="'+i+'" aria-label="'+L("Active","সক্রিয়")+'"'))+'</div>'}).join("")+'</div>'+
  '<div class="card"><h3>'+L("What each role can do","কোন ভূমিকায় কী করা যায়")+'</h3><div class="tw mt"><table class="t perm"><thead><tr><th></th><th>'+L("Doctor","ডাক্তার")+'</th><th>'+L("Assistant","সহকারী")+'</th></tr></thead><tbody>'+P.map(function(p){return'<tr><td>'+T2(p[0])+'</td><td>'+(p[1]?'<span class="ok-i">✓</span>':'—')+'</td><td>'+(p[2]?'<span class="ok-i">✓</span>':'<span class="hint">—</span>')+'</td></tr>'}).join("")+'</tbody></table></div></div></div>';
@@ -1171,7 +1229,7 @@ function pgAnalytics(){
 function bindAnalytics(){$$("[data-an]").forEach(function(b){b.onclick=function(){UI.an=+b.dataset.an;render()}})}
 
 /* ================= SHELL ================= */
-var PAGES={dashboard:[pgDashboard],rx:[pgRx,bindRx],camps:[pgCamps,bindCamps],research:[pgResearch,bindResearch],bookings:[pgBookings,bindBookings],content:[pgContent,bindContent],blog:[pgBlog,bindBlog],reviews:[pgReviews,bindReviews],seo:[pgSeo,bindSeo],users:[pgUsers,bindUsers],post:[pgPost,bindPost],social:[pgSocial,bindSocial],analytics:[pgAnalytics,bindAnalytics]};
+var PAGES={dashboard:[pgDashboard],rx:[pgRx,bindRx],camps:[pgCamps,bindCamps],research:[pgResearch,bindResearch],bookings:[pgBookings,bindBookings],pages:[pgPages,bindPages],content:[pgContent,bindContent],blog:[pgBlog,bindBlog],reviews:[pgReviews,bindReviews],seo:[pgSeo,bindSeo],users:[pgUsers,bindUsers],post:[pgPost,bindPost],social:[pgSocial,bindSocial],analytics:[pgAnalytics,bindAnalytics]};
 function demoBar(){$("#demoBar").innerHTML='<b>'+L("Demo CMS","ডেমো সিএমএস")+'</b> · '+L("Sample data only. Patients are fictional and nothing is sent to a server.","শুধু নমুনা ডেটা। রোগীরা কাল্পনিক, কোনো তথ্য সার্ভারে যায় না।")}
 function login(){
  var role=UI.lr||"doc";
@@ -1194,7 +1252,7 @@ function shell(inner,cur){
  '<button class="lang" id="lb">'+(bn?"English":"বাংলা")+'</button><div class="who"><span class="av">'+(ROLE==="doc"?"Dr":"PA")+'</span><span>'+nm+'<small>'+(ROLE==="doc"?L("Doctor","ডাক্তার"):L("Assistant","সহকারী"))+'</small></span></div></div>'+
  '<div class="pg">'+inner+'</div></main></div>';
 }
-function locked(){return'<div class="card empty" style="padding:50px 20px"><div style="font-size:34px">🔒</div><h3>'+L("Doctor only","শুধু ডাক্তারের জন্য")+'</h3><p>'+L("Chamber assistants can use Dashboard, Bookings, Medical camps and Reviews.","চেম্বার সহকারীরা ড্যাশবোর্ড, বুকিং, মেডিকেল ক্যাম্প ও রিভিউ ব্যবহার করতে পারেন।")+'</p><a class="btn" href="#/bookings">'+L("Go to bookings","বুকিং-এ যান")+'</a></div>'}
+function locked(){return'<div class="card empty" style="padding:50px 20px"><div style="font-size:34px">🔒</div><h3>'+L("Doctor only","শুধু ডাক্তারের জন্য")+'</h3><p>'+L("Chamber assistants can use Dashboard, Bookings, Sessions and Reviews.","চেম্বার সহকারীরা ড্যাশবোর্ড, বুকিং, সেশন ও রিভিউ ব্যবহার করতে পারেন।")+'</p><a class="btn" href="#/bookings">'+L("Go to bookings","বুকিং-এ যান")+'</a></div>'}
 function render(){
  document.body.classList.toggle("bn",bn);document.documentElement.lang=bn?"bn":"en";demoBar();
  document.title=L("Demo CMS | Dr. Md. Showkat Ali Khan","ডেমো সিএমএস | ডাঃ মোঃ শওকত আলী খাঁন");
