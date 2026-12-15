@@ -722,16 +722,15 @@ function bindResearch(){
 }
 
 /* ----- pages & menu ----- */
-var SECS=[["hero",bi("Top of page (hero)","পাতার শুরু (হিরো)")],["book",bi("Chambers & appointment","চেম্বার ও অ্যাপয়েন্টমেন্ট")],["symptoms",bi("Signs to see a psychiatrist","মানসিক রোগের লক্ষণ")],["services",bi("Conditions we help with","যেসব সমস্যায় সেবা")],["videos",bi("Videos & photo cards","ভিডিও ও ফটো কার্ড")],["articles",bi("Articles / blog","প্রবন্ধ / ব্লগ")],["why",bi("Why Dr. Showkat is the best","কেন ডাক্তার শওকত সেরা")],["exp",bi("Experience, research & empathy","অভিজ্ঞতা, গবেষণা ও সহানুভূতি")],["training",bi("Training & credentials","প্রশিক্ষণ ও সনদ")],["pubs",bi("Research & publications","গবেষণা ও প্রকাশনা")],["featured",bi("Featured research","বিশেষ গবেষণা")],["gallery",bi("Photo gallery","ফটো গ্যালারি")],["sessions",bi("Sessions & registration","সেশন ও নিবন্ধন")],["reviews",bi("Reviews","রিভিউ")],["faq",bi("FAQ","সাধারণ প্রশ্ন")]];
+var SECS=[["hero",bi("Top of page (hero)","পাতার শুরু (হিরো)")],["book",bi("Chambers & appointment","চেম্বার ও অ্যাপয়েন্টমেন্ট")],["symptoms",bi("Signs to see a psychiatrist","মানসিক রোগের লক্ষণ")],["services",bi("Conditions we help with","যেসব সমস্যায় সেবা")],["videos",bi("Videos & photo cards","ভিডিও ও ফটো কার্ড")],["articles",bi("Articles / blog","প্রবন্ধ / ব্লগ")],["why",bi("Why Dr. Showkat is the best","কেন ডাক্তার শওকত সেরা")],["exp",bi("Professional & educational experience","পেশাগত ও শিক্ষাগত অভিজ্ঞতা")],["training",bi("Training & credentials","প্রশিক্ষণ ও সনদ")],["pubs",bi("Research & publications","গবেষণা ও প্রকাশনা")],["featured",bi("Featured research","বিশেষ গবেষণা")],["gallery",bi("Photo gallery","ফটো গ্যালারি")],["sessions",bi("Sessions & registration","সেশন ও নিবন্ধন")],["reviews",bi("Reviews","রিভিউ")],["faq",bi("FAQ","সাধারণ প্রশ্ন")]];
 function secName(k){for(var i=0;i<SECS.length;i++)if(SECS[i][0]===k)return T2(SECS[i][1]);return k}
 function seedPages(){function p(id,en,b,menu,secs){return{id:id,t:bi(en,b),menu:menu,secs:secs}}
- return[p("home","Home","হোম",true,["hero","why","book","symptoms","services","videos","articles","gallery","reviews","faq"]),
+ return[p("home","Home","হোম",true,["hero","why","book","symptoms","services","videos","articles","training","featured","gallery","reviews","faq"]),
   p("chambers","Chambers","চেম্বার",true,["book"]),
   p("services","Services","সেবা",true,["symptoms","services"]),
   p("videos","Videos & Gallery","ভিডিও ও গ্যালারি",true,["videos","gallery"]),
   p("articles","Articles","প্রবন্ধ",true,["articles"]),
   p("why","Why Dr. Showkat?","কেন ডাক্তার শওকত?",true,["why","exp","training","pubs","featured"]),
-  p("research","Research","গবেষণা",true,["exp","training","pubs","featured"]),
   p("sessions","Sessions","সেশন",true,["sessions","gallery","reviews"]),
   p("reviews","Reviews","রিভিউ",false,["reviews"]),
   p("faq","FAQ","প্রশ্নোত্তর",false,["faq"])]}
@@ -783,11 +782,11 @@ function bindPages(){
 
 /* ---------- state ---------- */
 var KEY="drs_cms_demo_v1",S;
-function seed(){var cp=seedCamps();return{v:1,pgv:2,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
+function seed(){var cp=seedCamps();return{v:1,pgv:3,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
-if(!S.rx)S.rx=[];if(!S.pg||!(S.pgv>=2)){S.pg=seedPages();S.pgv=2}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
+if(!S.rx)S.rx=[];if(!S.pg||!(S.pgv>=3)){S.pg=seedPages();S.pgv=3}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
 if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
 (S.xn||[]).forEach(function(x){NM.push(x)});
 save();
