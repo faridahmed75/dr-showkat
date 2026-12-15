@@ -296,6 +296,15 @@ body.bn .ax{font-size:12px}
  @page{size:A4;margin:12mm}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* page x section table */
+.pgm-w{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.pgm{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
+.pgm th,.pgm td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.pgm thead th{background:var(--bg,#f5f5f0);font-weight:700;position:sticky;top:0}
+.pgm tbody th{text-align:left;font-weight:600;position:sticky;left:0;background:var(--card,#fff);z-index:1}
+.pgm thead th:first-child{position:sticky;left:0;z-index:2}
+.pgm input{width:18px;height:18px;accent-color:var(--pri);cursor:pointer}
+.pgm tr:last-child>*{border-bottom:0}
 </style>
 </head>
 <body class="bn">
@@ -374,8 +383,8 @@ function seedContent(){
  function it(o){return{vis:true,f:o}}
  return [
  {id:"hero",an:"top",t:bi("Top of page (hero)","পাতার শুরু (হিরো)"),vis:true,
-  fields:[{k:"h",l:bi("Headline","শিরোনাম")},{k:"nm",l:bi("Doctor’s name","ডাক্তারের নাম")},{k:"sp",l:bi("Specialty line","বিশেষত্ব")},{k:"dg",l:bi("Degrees","ডিগ্রি")},{k:"ds",l:bi("Current post","বর্তমান পদ"),ty:"long"}],
-  val:{h:bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন"),nm:bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন"),sp:bi("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ"),dg:bi("MBBS, MPH (NIPSOM), MCPS (Psychiatry)","এমবিবিএস, এমপিএইচ (নিপসম), এমসিপিএস (সাইকিয়াট্রি)"),ds:bi("Assistant Professor (Department of Psychiatry), TMSS Medical College & Rafatullah Community Hospital","সহকারী অধ্যাপক (মনোরোগ বিভাগ), টিএমএসএস মেডিকেল কলেজ ও রফাতুল্লাহ্ কমিউনিটি হাসপাতাল")},
+  fields:[{k:"h",l:bi("Tagline above the name","নামের উপরের লাইন")},{k:"nm",l:bi("Doctor’s name","ডাক্তারের নাম")},{k:"sp",l:bi("Specialty line","বিশেষত্ব")},{k:"dg",l:bi("Degrees","ডিগ্রি")},{k:"ds",l:bi("Current post","বর্তমান পদ"),ty:"long"}],
+  val:{h:bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে"),nm:bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন"),sp:bi("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ"),dg:bi("MBBS, MPH (NIPSOM), MCPS (Psychiatry)","এমবিবিএস, এমপিএইচ (নিপসম), এমসিপিএস (সাইকিয়াট্রি)"),ds:bi("Assistant Professor (Department of Psychiatry), TMSS Medical College & Rafatullah Community Hospital","সহকারী অধ্যাপক (মনোরোগ বিভাগ), টিএমএসএস মেডিকেল কলেজ ও রফাতুল্লাহ্ কমিউনিটি হাসপাতাল")},
   il:bi("Stat cards","স্ট্যাট কার্ড"),ifl:[{k:"v",l:bi("Number","সংখ্যা"),ty:"one"},{k:"l",l:bi("Label","লেবেল")}],
   items:[it({v:"20+",l:bi("Years of experience","বছরের অভিজ্ঞতা")}),it({v:"15+",l:bi("Years in research","বছরের গবেষণা")}),it({v:"A46127",l:bi("BMDC Reg. No.","বিএমডিসি রেজি. নং")})]},
  {id:"chambers",an:"book",t:bi("Chambers & schedule","চেম্বার ও সময়সূচি"),vis:true,fields:[],
@@ -716,15 +725,14 @@ function bindResearch(){
 var SECS=[["hero",bi("Top of page (hero)","পাতার শুরু (হিরো)")],["book",bi("Chambers & appointment","চেম্বার ও অ্যাপয়েন্টমেন্ট")],["symptoms",bi("Signs to see a psychiatrist","মানসিক রোগের লক্ষণ")],["services",bi("Conditions we help with","যেসব সমস্যায় সেবা")],["videos",bi("Videos & photo cards","ভিডিও ও ফটো কার্ড")],["articles",bi("Articles / blog","প্রবন্ধ / ব্লগ")],["why",bi("Why Dr. Showkat is the best","কেন ডাক্তার শওকত সেরা")],["exp",bi("Experience, research & empathy","অভিজ্ঞতা, গবেষণা ও সহানুভূতি")],["training",bi("Training & credentials","প্রশিক্ষণ ও সনদ")],["pubs",bi("Research & publications","গবেষণা ও প্রকাশনা")],["featured",bi("Featured research","বিশেষ গবেষণা")],["gallery",bi("Photo gallery","ফটো গ্যালারি")],["sessions",bi("Sessions & registration","সেশন ও নিবন্ধন")],["reviews",bi("Reviews","রিভিউ")],["faq",bi("FAQ","সাধারণ প্রশ্ন")]];
 function secName(k){for(var i=0;i<SECS.length;i++)if(SECS[i][0]===k)return T2(SECS[i][1]);return k}
 function seedPages(){function p(id,en,b,menu,secs){return{id:id,t:bi(en,b),menu:menu,secs:secs}}
- return[p("home","Home","হোম",true,["hero","book","symptoms","services","videos","articles","why","reviews","faq"]),
+ return[p("home","Home","হোম",true,["hero","why","book","symptoms","services","videos","articles","gallery","reviews","faq"]),
   p("chambers","Chambers","চেম্বার",true,["book"]),
   p("services","Services","সেবা",true,["symptoms","services"]),
-  p("videos","Videos","ভিডিও",true,["videos"]),
+  p("videos","Videos & Gallery","ভিডিও ও গ্যালারি",true,["videos","gallery"]),
   p("articles","Articles","প্রবন্ধ",true,["articles"]),
   p("why","Why Dr. Showkat?","কেন ডাক্তার শওকত?",true,["why","exp","training","pubs","featured"]),
   p("research","Research","গবেষণা",true,["exp","training","pubs","featured"]),
-  p("gallery","Gallery","ফটো গ্যালারি",true,["gallery"]),
-  p("sessions","Sessions","সেশন",true,["sessions"]),
+  p("sessions","Sessions","সেশন",true,["sessions","gallery","reviews"]),
   p("reviews","Reviews","রিভিউ",false,["reviews"]),
   p("faq","FAQ","প্রশ্নোত্তর",false,["faq"])]}
 function pgW(){if(!UI.pw)UI.pw=JSON.parse(JSON.stringify(S.pg));return UI.pw}
@@ -742,8 +750,12 @@ function pgPages(){
  '<div class="row mt mb"><h3 style="margin:0">'+L("Sections on this page","এই পেজের সেকশন")+' <small class="hint">('+N(p.secs.length)+')</small></h3></div>'+secs+
  (free.length?'<div class="row mt"><select class="inp s" id="pgAddS" style="flex:1;min-width:180px">'+free.map(function(x){return'<option value="'+x[0]+'">'+T2(x[1])+'</option>'}).join("")+'</select><button class="btn sm o" id="pgAdd">＋ '+L("Add section","সেকশন যোগ করুন")+'</button></div>':'')+
  '<div class="row mt"><a class="btn g sm" href="index.html'+(home?"":"#/"+esc(p.id))+'" target="_blank" rel="noopener">'+IC.ext.replace("<svg",'<svg width="15" height="15"')+' '+L("View on website","ওয়েবসাইটে দেখুন")+'</a>'+(home?'':'<button class="btn g sm" id="pgDel">🗑 '+L("Delete page","পেজ মুছুন")+'</button>')+'<span class="sp"></span><button class="btn g sm" id="pgUndo"'+(UI.pdirty?"":" disabled")+'>'+L("Discard","বাতিল")+'</button><button class="btn" id="pgSave">'+L("Save & publish","সেভ ও প্রকাশ")+'</button></div>'+
- '<p class="hint mt">'+L("Demo: saved in this browser. Open the website in the same browser to see the new menu and pages.","ডেমো: এই ব্রাউজারে সেভ হয়। নতুন মেনু ও পেজ দেখতে একই ব্রাউজারে ওয়েবসাইট খুলুন।")+'</p></div></div></div>';
+ '<p class="hint mt">'+L("Demo: saved in this browser. Open the website in the same browser to see the new menu and pages.","ডেমো: এই ব্রাউজারে সেভ হয়। নতুন মেনু ও পেজ দেখতে একই ব্রাউজারে ওয়েবসাইট খুলুন।")+'</p></div></div></div>'+pgMatrix(w);
 }
+function pgMatrix(w){
+ return'<div class="card mt"><h3 style="margin:0 0 4px">'+L("Which section shows on which page","কোন সেকশন কোন পেজে দেখাবে")+'</h3><p class="hint mb">'+L("Tick a box to show a section on a page (for example the photo gallery or reviews on the Sessions page). A new tick adds the section at the end of that page; change the order above. Then press Save & publish.","কোনো সেকশন কোনো পেজে দেখাতে ঘরে টিক দিন (যেমন সেশন পেজে ফটো গ্যালারি বা রিভিউ)। নতুন টিক দিলে সেকশনটি সেই পেজের শেষে যোগ হবে; ক্রম উপরে বদলান। তারপর “সেভ ও প্রকাশ” চাপুন।")+'</p>'+
+ '<div class="pgm-w"><table class="pgm"><thead><tr><th>'+L("Section","সেকশন")+'</th>'+w.map(function(x){return'<th>'+esc(T2(x.t))+'</th>'}).join("")+'</tr></thead><tbody>'+
+ SECS.map(function(s){return'<tr><th>'+T2(s[1])+'</th>'+w.map(function(x){var on=x.secs.indexOf(s[0])>=0;return'<td><input type="checkbox" data-mx="'+x.id+'|'+s[0]+'"'+(on?" checked":"")+' aria-label="'+esc(T2(s[1])+" — "+T2(x.t))+'"></td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div></div>'}
 function bindPages(){
  var w=pgW(),p=pgCur(),idx=w.indexOf(p);
  function ch(){UI.pdirty=true;render()}
@@ -757,6 +769,7 @@ function bindPages(){
  $$("[data-sd]").forEach(function(b){b.onclick=function(){var i=+b.dataset.sd,t=p.secs[i];p.secs[i]=p.secs[i+1];p.secs[i+1]=t;ch()}});
  $$("[data-sx]").forEach(function(b){b.onclick=function(){p.secs.splice(+b.dataset.sx,1);ch()}});
  var ad=$("#pgAdd");if(ad)ad.onclick=function(){p.secs.push($("#pgAddS").value);ch()};
+ $$("[data-mx]").forEach(function(c){c.onchange=function(){var a=c.dataset.mx.split("|"),pg=w.filter(function(x){return x.id===a[0]})[0];if(!pg)return;var i=pg.secs.indexOf(a[1]);if(c.checked){if(i<0)pg.secs.push(a[1])}else if(i>=0)pg.secs.splice(i,1);var y=scrollY;ch();scrollTo(0,y)}});
  function nw(){modal('<h3>'+L("New page","নতুন পেজ")+xBtn()+'</h3><div class="pair"><label class="f"><span>'+L("Page name","পেজের নাম")+'<i>English</i></span><input class="inp" id="npE" placeholder="About"></label><label class="f"><span>'+L("Page name","পেজের নাম")+'<i>বাংলা</i></span><input class="inp" id="npB" placeholder="পরিচিতি"></label></div><p class="hint">'+L("You can add sections to the page after creating it.","পেজ তৈরির পর সেকশন যোগ করতে পারবেন।")+'</p><div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="npOk">'+L("Create page","পেজ তৈরি করুন")+'</button></div>');
   $("#npOk").onclick=function(){var en=$("#npE").value.trim(),b=$("#npB").value.trim();if(!en&&!b){toast(L("Add a page name","পেজের নাম লিখুন"));return}
    var id=(en||"page").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"page",k=id,n=2;while(w.some(function(x){return x.id===k}))k=id+"-"+(n++);
@@ -770,11 +783,11 @@ function bindPages(){
 
 /* ---------- state ---------- */
 var KEY="drs_cms_demo_v1",S;
-function seed(){var cp=seedCamps();return{v:1,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
+function seed(){var cp=seedCamps();return{v:1,pgv:2,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
-if(!S.rx)S.rx=[];if(!S.pg)S.pg=seedPages();S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/calmer mind/.test(c.val.h.en))c.val.h=bi("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
+if(!S.rx)S.rx=[];if(!S.pg||!(S.pgv>=2)){S.pg=seedPages();S.pgv=2}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
 if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
 (S.xn||[]).forEach(function(x){NM.push(x)});
 save();
