@@ -605,6 +605,8 @@ footer .w.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px;align-ite
 <section id="articles" data-pg="articles home"><div class="w">
 <div class="hd"><span class="ey" data-bn="প্রবন্ধ">Articles</span><h2 data-bn="প্রবন্ধ ও সচেতনতা">Articles & awareness</h2><p data-bn="রোগী ও পরিবারের জন্য সহজ ভাষায় মানসিক স্বাস্থ্য বিষয়ক লেখা — লক্ষণ চেনা, সাহায্য নেওয়া ও সুস্থ থাকার উপায়।">Easy-to-read guides for patients and families — recognising the signs, getting help and staying well.</p></div>
 <div class="al2" id="ag"></div>
+<div class="bl-home"><a class="btn o" href="#/articles" data-bn="সব প্রবন্ধ দেখুন">View all articles</a></div>
+<div id="blog"></div>
 </div></section>
 <section id="exp" class="wy wy-b" data-pg="why" aria-labelledby="exp-h"><div class="w"><div class="wy-hd"><h2 id="exp-h" data-bn="পেশাগত ও শিক্ষাগত অভিজ্ঞতা">Professional &amp; educational experience</h2></div>
 <div class="wy-grid wy-grid2">
@@ -1608,7 +1610,173 @@ body[data-page=sessions] #galg .gi:nth-child(n+7){display:none}
 @media(max-width:860px){body[data-page=home] #galg .gi:nth-child(n+3),body[data-page=sessions] #galg .gi:nth-child(n+5){display:none}}
 @media(max-width:520px){body[data-page=home] #galg .gi:nth-child(n+3){display:none}}
 @media(min-width:1240px) and (max-width:1320px){.mnav a{padding:7px 5px!important;font-size:13px!important}}
+/* round 14: Articles page in blog format */
+#blog{display:none}
+body[data-page=articles] #blog{display:block}
+body[data-page=articles] #ag,body[data-page=articles] .bl-home{display:none}
+body[data-page=articles] #articles.bp-on .hd{display:none}
+.bl-home{text-align:center;margin-top:6px}
+.bl-bar{display:flex;flex-direction:column;gap:14px;align-items:center;margin:0 0 28px}
+.bl-s{position:relative;width:100%;max-width:440px}
+.bl-s svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.bl-s input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 16px 11px 42px;font:inherit;font-size:14.5px}
+.bl-s input:focus{outline:2px solid var(--pri);outline-offset:1px;border-color:transparent}
+.bl-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:100%}
+.bl-ch button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;transition:.2s}
+.bl-ch button small{margin-left:6px;color:var(--mut);font-weight:600}
+.bl-ch button:hover{border-color:var(--pri)}
+.bl-ch button.on{background:var(--pri);border-color:var(--pri);color:var(--onp)}.bl-ch button.on small{color:inherit;opacity:.85}
+.bl-n{font-size:13.5px;color:var(--mut);margin:-12px 0 18px}
+.bl-ft{display:grid;grid-template-columns:1.15fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;margin-bottom:28px;transition:transform .25s,box-shadow .25s}
+.bl-ft:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(54,68,81,.16)}
+.bl-ft .bl-im{min-height:320px;height:100%}
+.bl-ft .bl-tx{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center}
+.bl-ft h3{font-size:clamp(22px,2.4vw,30px);line-height:1.3;margin:10px 0 12px;color:var(--ink)}
+.bl-ft p{font-size:15.5px}
+.bl-new{display:inline-block;background:var(--sun,#f5c04a);color:#3b2a00;font-size:12px;font-weight:700;border-radius:8px;padding:3px 9px;margin-right:8px}
+.bl-g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bl-c{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s}
+.bl-c:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(54,68,81,.16)}
+.bl-im{display:block;height:190px;background-size:cover;background-position:center;position:relative}
+.bl-im .ab{position:absolute;left:14px;bottom:12px;top:auto}
+.bl-tx{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.bl-mt{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.bl-mt i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+.bl-c h3{margin:8px 0 8px;font-size:17.5px;line-height:1.4;color:var(--ink)}
+.bl-tx p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:var(--mut)}
+.bl-au{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.bl-au img{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:top;background:var(--soft)}
+.bl-au b{display:block;color:var(--ink);font-size:13.5px}
+.bl-au .go{margin-left:auto;width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--pri2);display:grid;place-items:center;font-weight:700;flex:none;transition:.25s}
+.bl-c:hover .go,.bl-ft:hover .go{background:var(--pri);color:var(--onp);transform:rotate(-45deg)}
+.bl-more{text-align:center;margin-top:30px}
+.bl-emp{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--mut);border:1px dashed var(--line);border-radius:20px}
+/* single post */
+.bp-bc{font-size:13.5px;color:var(--mut);margin:0 0 22px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bp-bc a{color:var(--pri2);text-decoration:none;font-weight:600}.bp-bc a:hover{text-decoration:underline}
+.bp-bc span{color:var(--ink);font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-w{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.bp-tg{display:inline-block;background:var(--soft);color:var(--pri2);font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px;text-decoration:none}
+.bp-main h1{font-weight:800;font-size:clamp(26px,3.6vw,40px);line-height:1.25;letter-spacing:-.4px;margin:14px 0 16px;color:var(--ink)}
+.bp-by{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut);margin-bottom:24px}
+.bp-by img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:top;background:var(--soft)}
+.bp-by b{display:block;color:var(--ink);font-size:15px}
+.bp-cv{height:clamp(220px,36vw,420px);border-radius:24px;background-size:cover;background-position:center;margin-bottom:28px}
+.bp-body{font-size:17px;line-height:1.8;color:var(--ink)}
+.bp-body h2{font-size:24px;line-height:1.35;margin:30px 0 10px}
+.bp-body p{margin:0 0 16px}.bp-body ul,.bp-body ol{margin:0 0 18px;padding-left:22px}.bp-body li{margin:4px 0}
+.bp-body a{color:var(--pri2)}.bp-body img{max-width:100%;border-radius:14px}
+.bp-ph{border:1.5px dashed var(--line);background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;color:var(--mut);margin-bottom:20px}
+.bp-sh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mut)}
+.bp-sh a,.bp-sh button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;text-decoration:none}
+.bp-sh a:hover,.bp-sh button:hover{border-color:var(--pri);color:var(--pri2)}
+.bp-sh svg{width:16px;height:16px}
+.bp-cta{margin-top:30px;border-radius:22px;padding:24px 26px;background:linear-gradient(135deg,var(--pri2),var(--navy));color:#fff;display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+.bp-cta b{display:block;font-size:18px;margin-bottom:4px}.bp-cta span{color:#d8e6eb;font-size:14.5px}
+.bp-cta .btn{background:#fff;color:var(--navy)}
+.bp-back{display:inline-block;margin-top:26px;color:var(--pri2);font-weight:700;text-decoration:none}
+.bp-side{display:grid;gap:20px;position:sticky;top:96px}
+.bp-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.bp-box h4{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.bp-au{text-align:center}.bp-au img{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:top;background:var(--soft);margin-bottom:8px}
+.bp-au b{display:block;color:var(--ink);font-size:16px}.bp-au p{margin:6px 0 12px;font-size:13.5px;color:var(--mut);line-height:1.5}
+.bp-au .btn{width:100%;justify-content:center;padding:10px 16px;font-size:14px}
+.bp-tl{display:flex;flex-wrap:wrap;gap:8px}
+.bp-tl a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink);text-decoration:none;font-weight:600}
+.bp-tl a:hover{border-color:var(--pri);color:var(--pri2)}.bp-tl small{color:var(--mut);margin-left:4px}
+.bp-rc{display:grid;gap:12px}
+.bp-rc a{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+.bp-rc i{display:block;height:52px;border-radius:12px;background-size:cover;background-position:center}
+.bp-rc b{font-size:13.5px;line-height:1.4;display:block}.bp-rc small{font-size:12px;color:var(--mut)}
+.bp-rc a:hover b{color:var(--pri2)}
+.bp-rel{margin-top:54px}
+.bp-rel h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 20px;color:var(--ink)}
+@media(max-width:1000px){.bl-g{grid-template-columns:repeat(2,1fr)}.bp-w{grid-template-columns:1fr}.bp-side{position:static;grid-template-columns:repeat(2,1fr)}.bp-side .bp-au{grid-row:span 2}}
+@media(max-width:760px){.bl-ft{grid-template-columns:1fr}.bl-ft .bl-im{min-height:200px;height:200px}.bl-ft .bl-tx{padding:22px 20px}}
+@media(max-width:640px){.bl-g{grid-template-columns:1fr}.bp-side{grid-template-columns:1fr}.bp-side .bp-au{grid-row:auto}.bl-ch{justify-content:flex-start;align-self:stretch;max-width:none;flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}.bl-ch::-webkit-scrollbar{display:none}.bl-ch button{flex:none}.bl-im{height:170px}.bp-body{font-size:16px}.bp-cta{padding:20px}.bp-cta .btn{width:100%;justify-content:center}}
 </style>
+<script>
+/* round 14: Articles page in blog format (list + one page per article). Published posts come from the demo CMS when it has been opened in this browser. */
+(function(){
+var MO=[["Jan","জানুয়ারি"],["Feb","ফেব্রুয়ারি"],["Mar","মার্চ"],["Apr","এপ্রিল"],["May","মে"],["Jun","জুন"],["Jul","জুলাই"],["Aug","আগস্ট"],["Sep","সেপ্টেম্বর"],["Oct","অক্টোবর"],["Nov","নভেম্বর"],["Dec","ডিসেম্বর"]];
+function L(e,b){return bn?b:e}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pick(o){return o?(bn?(o.bn||o.en):(o.en||o.bn))||"":""}
+function slugify(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function dk(off){var d=new Date(Date.now()+6*3600e3);d.setUTCHours(0,0,0,0);d.setUTCDate(d.getUTCDate()+off);return d.toISOString().slice(0,10)}
+var TODAY=dk(0);
+function fd(k){var d=new Date(k+"T00:00:00Z");if(isNaN(d))return"";return bn?toBn(d.getUTCDate())+" "+MO[d.getUTCMonth()][1]+" "+toBn(d.getUTCFullYear()):d.getUTCDate()+" "+MO[d.getUTCMonth()][0]+" "+d.getUTCFullYear()}
+var PH_EN="<p class=\"bp-ph\">[Sample article. The doctor’s approved text will appear here. In the real website he writes and publishes articles from the CMS, in Bangla and English.]</p>",
+    PH_BN="<p class=\"bp-ph\">[নমুনা প্রবন্ধ। ডাক্তারের অনুমোদিত লেখা এখানে দেখাবে। আসল ওয়েবসাইটে তিনি সিএমএস থেকে বাংলা ও ইংরেজিতে প্রবন্ধ লিখে প্রকাশ করবেন।]</p>";
+/* posts: from the demo CMS if it has blog data, otherwise the built-in sample list (same as the CMS seed) */
+var POSTS=[];
+function load(){var C=null;try{C=JSON.parse(localStorage.getItem("drs_cms_demo_v1")||"null")}catch(e){}
+ if(C&&C.pov>=2&&C.po&&C.po.length){
+  POSTS=C.po.filter(function(p){return(p.st==="published"||p.st==="scheduled")&&p.d&&p.d<=TODAY&&(p.ti.en||p.ti.bn)}).map(function(p,n){
+   return{slug:p.slug||slugify(p.ti.en)||("post-"+p.id),tp:p.tp,ti:p.ti,ex:p.ex||{en:"",bn:""},md:p.md||{en:"",bn:""},body:p.body||{en:"",bn:""},d:p.d,cover:p.cover||"",n:n}})}
+ else POSTS=A.map(function(a,n){return{slug:slugify(a[1]),tp:a[0],ti:{en:a[1],bn:a[2]},ex:{en:"",bn:""},md:{en:"",bn:""},body:{en:"",bn:""},d:dk(-(n*5+2)),cover:"",n:n}});
+ POSTS.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:a.n-b.n});
+ POSTS.forEach(function(p,i){p.i=i})}
+function tname(k){var t=tn(k);return t?t[bn?2:1]:k}
+function ex(p){var e=pick(p.ex)||pick(p.md);if(e)return e;if(window.CM&&CM[p.tp])return CM[p.tp][bn?2:1];var x=document.createElement("div");x.innerHTML=pick(p.body);return(x.textContent||"").slice(0,140)}
+function txt(h){var x=document.createElement("div");x.innerHTML=h||"";return(x.textContent||"").trim()}
+function bodyOf(p){var b=pick(p.body),t=txt(b);return t?b:(bn?PH_BN:PH_EN)}
+function mins(p){var w=txt(bodyOf(p)).split(/\s+/).filter(Boolean).length;return Math.max(1,Math.round(w/200))}
+function rd(p){var m=mins(p);return bn?toBn(m)+" মিনিটে পড়ুন":m+" min read"}
+function cov(p){return p.cover?"url('"+p.cover+"')":bg(p.tp,p.n)}
+function photo(){var i=document.querySelector(".dimg");return i?i.src:""}
+function href(p){return"#/articles/"+encodeURIComponent(p.slug)}
+var DR=["Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন"];
+function au(){return'<div class="bl-au"><img alt="" src="'+photo()+'" loading="lazy"><span><b>'+DR[bn?1:0]+'</b>'+L("Psychiatrist","মনোরোগ বিশেষজ্ঞ")+'</span><span class="go" aria-hidden="true">→</span></div>'}
+function meta(p){return'<div class="bl-mt"><time datetime="'+p.d+'">'+fd(p.d)+'</time><i></i><span>'+rd(p)+'</span></div>'}
+function card(p){return'<a class="bl-c" href="'+href(p)+'"><span class="bl-im" style="background-image:'+cov(p)+'"><span class="ab">'+tname(p.tp)+'</span></span><span class="bl-tx">'+meta(p)+'<h3>'+esc(pick(p.ti))+'</h3><p>'+esc(ex(p))+'</p>'+au()+'</span></a>'}
+function feat(p){return'<a class="bl-ft" href="'+href(p)+'"><span class="bl-im" style="background-image:'+cov(p)+'"><span class="ab">'+tname(p.tp)+'</span></span><span class="bl-tx"><div class="bl-mt"><span class="bl-new">'+L("Latest","সর্বশেষ")+'</span><time datetime="'+p.d+'">'+fd(p.d)+'</time><i></i><span>'+rd(p)+'</span></div><h3>'+esc(pick(p.ti))+'</h3><p>'+esc(ex(p))+'</p>'+au()+'</span></a>'}
+var st={tp:"all",q:"",lim:9,slug:null};
+function topics(){var c={};POSTS.forEach(function(p){c[p.tp]=(c[p.tp]||0)+1});return T.slice(1).filter(function(t){return c[t[0]]}).map(function(t){return[t[0],c[t[0]]]})}
+function list(){var root=document.getElementById("blog");document.getElementById("articles").classList.remove("bp-on");
+ var q=st.q.trim().toLowerCase(),l=POSTS.filter(function(p){return(st.tp=="all"||p.tp==st.tp)&&(!q||(p.ti.en+" "+p.ti.bn+" "+tname(p.tp)+" "+ex(p)).toLowerCase().indexOf(q)>-1)});
+ var plain=st.tp=="all"&&!q,f=plain&&l.length?l[0]:null,rest=f?l.slice(1):l,shown=rest.slice(0,st.lim);
+ var chips='<button data-tp="all" class="'+(st.tp=="all"?"on":"")+'">'+L("All","সব")+'<small>'+bd(POSTS.length)+'</small></button>'+topics().map(function(t){return'<button data-tp="'+t[0]+'" class="'+(st.tp==t[0]?"on":"")+'">'+tname(t[0])+'<small>'+bd(t[1])+'</small></button>'}).join("");
+ root.innerHTML='<div class="bl-bar"><label class="bl-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="blq" value="'+esc(st.q)+'" placeholder="'+L("Search articles","প্রবন্ধ খুঁজুন")+'" aria-label="'+L("Search articles","প্রবন্ধ খুঁজুন")+'"></label><div class="bl-ch" role="group" aria-label="'+L("Filter by topic","বিষয় অনুযায়ী দেখুন")+'">'+chips+'</div></div>'+
+  (plain?"":'<p class="bl-n">'+(bn?toBn(l.length)+"টি প্রবন্ধ পাওয়া গেছে":l.length+" article"+(l.length==1?"":"s")+" found")+'</p>')+
+  (f?feat(f):"")+'<div class="bl-g">'+(shown.length?shown.map(card).join(""):(f?"":'<div class="bl-emp">'+L("No articles found. Try another word or topic.","কোনো প্রবন্ধ পাওয়া যায়নি। অন্য শব্দ বা বিষয় দিয়ে চেষ্টা করুন।")+'</div>'))+'</div>'+
+  (rest.length>st.lim?'<div class="bl-more"><button class="btn o" id="blm" type="button">'+L("Load more articles","আরও প্রবন্ধ দেখুন")+' ('+bd(rest.length-st.lim)+')</button></div>':"");
+ root.querySelectorAll("[data-tp]").forEach(function(b){b.onclick=function(){st.tp=b.dataset.tp;st.lim=9;list()}});
+ var qi=document.getElementById("blq");qi.oninput=function(){st.q=qi.value;st.lim=9;var pos=qi.selectionStart;list();var n=document.getElementById("blq");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
+ var m=document.getElementById("blm");if(m)m.onclick=function(){st.lim+=6;list()}}
+function share(p){var u=location.href,t=pick(p.ti);return'<div class="bp-sh"><span>'+L("Share:","শেয়ার করুন:")+'</span>'+
+ '<a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>Facebook</a>'+
+ '<a href="https://wa.me/?text='+encodeURIComponent(t+" "+u)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp</a>'+
+ '<button type="button" id="bpcp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg><span>'+L("Copy link","লিংক কপি")+'</span></button></div>'}
+function post(p){var root=document.getElementById("blog");document.getElementById("articles").classList.add("bp-on");
+ var rel=POSTS.filter(function(x){return x!==p&&x.tp==p.tp}).concat(POSTS.filter(function(x){return x!==p&&x.tp!=p.tp})).slice(0,3),
+  rec=POSTS.filter(function(x){return x!==p}).slice(0,4);
+ root.innerHTML='<nav class="bp-bc" aria-label="'+L("Breadcrumb","অবস্থান")+'"><a href="#/">'+L("Home","হোম")+'</a>›<a href="#/articles">'+L("Articles","প্রবন্ধ")+'</a>›<span>'+esc(pick(p.ti))+'</span></nav>'+
+ '<div class="bp-w"><article class="bp-main"><a class="bp-tg" href="#/articles" data-tpl="'+p.tp+'">'+tname(p.tp)+'</a><h1>'+esc(pick(p.ti))+'</h1>'+
+ '<div class="bp-by"><img alt="" src="'+photo()+'"><span><b>'+DR[bn?1:0]+'</b><time datetime="'+p.d+'">'+fd(p.d)+'</time> · '+rd(p)+'</span></div>'+
+ '<div class="bp-cv" style="background-image:'+cov(p)+'" role="img" aria-label="'+esc(tname(p.tp))+'"></div>'+
+ '<div class="bp-body">'+bodyOf(p)+'</div>'+share(p)+
+ '<div class="bp-cta"><div><b>'+L("Worried about these signs in yourself or a family member?","নিজের বা পরিবারের কারও মধ্যে এমন লক্ষণ দেখে চিন্তিত?")+'</b><span>'+L("Book a visit at Bogura, Joypurhat or Kichok.","বগুড়া, জয়পুরহাট বা কিচকে সাক্ষাতের সময় নিন।")+'</span></div><a class="btn" href="#book">'+L("Book an appointment","অ্যাপয়েন্টমেন্ট নিন")+'</a></div>'+
+ '<a class="bp-back" href="#/articles">← '+L("All articles","সব প্রবন্ধ")+'</a></article>'+
+ '<aside class="bp-side"><div class="bp-box bp-au"><img alt="" src="'+photo()+'"><b>'+DR[bn?1:0]+'</b><p>'+L("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ")+'</p><a class="btn" href="#/why">'+L("About the doctor","ডাক্তার সম্পর্কে")+'</a></div>'+
+ '<div class="bp-box"><h4>'+L("Topics","বিষয়")+'</h4><div class="bp-tl">'+topics().map(function(t){return'<a href="#/articles" data-tpl="'+t[0]+'">'+tname(t[0])+'<small>'+bd(t[1])+'</small></a>'}).join("")+'</div></div>'+
+ (rec.length?'<div class="bp-box"><h4>'+L("Recent articles","সাম্প্রতিক প্রবন্ধ")+'</h4><div class="bp-rc">'+rec.map(function(x){return'<a href="'+href(x)+'"><i style="background-image:'+cov(x)+'"></i><span><b>'+esc(pick(x.ti))+'</b><small>'+fd(x.d)+'</small></span></a>'}).join("")+'</div></div>':"")+
+ '</aside></div>'+
+ (rel.length?'<section class="bp-rel" aria-label="'+L("Related articles","সম্পর্কিত প্রবন্ধ")+'"><h2>'+L("Related articles","সম্পর্কিত প্রবন্ধ")+'</h2><div class="bl-g">'+rel.map(card).join("")+'</div></section>':"");
+ root.querySelectorAll("[data-tpl]").forEach(function(a){a.addEventListener("click",function(){st.tp=a.dataset.tpl;st.q="";st.lim=9})});
+ var cp=document.getElementById("bpcp");cp.onclick=function(){var s=cp.querySelector("span"),ok=function(){s.textContent=L("Link copied","লিংক কপি হয়েছে")};if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(ok,ok);else ok()}}
+function find(s){for(var i=0;i<POSTS.length;i++)if(POSTS[i].slug==s)return POSTS[i];return null}
+/* called by the router: slug = null for the list */
+window.blogView=function(s){st.slug=s||null;var p=s?find(s):null;if(s&&!p){st.slug=null;try{history.replaceState(null,"","#/articles")}catch(e){}}if(p)post(p);else list()};
+window.BLOGT=function(){var p=st.slug&&find(st.slug);return p?pick(p.ti):null};
+/* home page carousel: same posts, each card opens its article page */
+ra=function(){var h=POSTS.slice(0,12).map(function(p){return'<a class="ac" href="'+href(p)+'"><div class="am" style="background-image:'+cov(p)+'"><span class="ab">'+tname(p.tp)+'</span></div><div class="at"><h3>'+esc(pick(p.ti))+'</h3><div class="af"><span>'+L("Read article","পড়ুন")+'</span><span class="go">→</span></div></div></a>'}).join("");
+ document.getElementById("ag").innerHTML='<div class="mt">'+h+h+'</div>'};
+load();
+var _setL=setL;setL=function(){_setL();if(document.body.dataset.page=="articles")blogView(st.slug)};
+ra();
+})();
+</script>
 <script>
 /* round 10: separate pages with a menu (desktop row, mobile ☰), photo cards, gallery */
 (function(){
@@ -1621,7 +1789,7 @@ function closeM(){nav.classList.remove("open");mb.setAttribute("aria-expanded","
 mb.onclick=function(e){e.stopPropagation();var o=!nav.classList.contains("open");nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o)};
 document.addEventListener("click",function(e){if(nav.classList.contains("open")&&!e.target.closest("#mnav,#mbtn"))closeM()});
 addEventListener("keydown",function(e){if(e.key=="Escape")closeM()});
-function title(){document.title=(cur=="home"?"":P[cur][bn?1:0]+" | ")+BASE}
+function title(){var bt=cur=="articles"&&window.BLOGT&&BLOGT();document.title=(cur=="home"?"":(bt||P[cur][bn?1:0])+" | ")+BASE}
 function show(p){if(!P[p])p="home";cur=p;
  secs.forEach(function(s){s.hidden=s.dataset.pg.split(" ").indexOf(p)<0});
  nav.querySelectorAll("a").forEach(function(a){var on=a.dataset.p==p;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
@@ -1637,6 +1805,7 @@ function route(){var h=location.hash;
  if(!h||h=="#"||h=="#/"||h=="#top"){show("home");return}
  if(h=="#/research"&&!P.research){history.replaceState(null,"","#/why");show("why");top();return}
  if(h=="#/gallery"&&!P.gallery){show("videos");setTimeout(function(){siv.call(document.getElementById("gallery"),{block:"start"})},60);return}
+ var bm=h.match(/^#\/articles(?:\/([^?]*))?$/);if(bm&&P.articles){if(window.blogView)blogView(bm[1]?decodeURIComponent(bm[1]):null);show("articles");top();return}
  if(h.charAt(1)=="/"){show(h.slice(2));top();return}
  var el=document.getElementById(h.slice(1));if(!el){show("home");return}
  var s=el.closest("main [data-pg]");if(s&&s.dataset.pg.split(" ").indexOf("home")<0)show(pageOf(el));else show("home");
