@@ -420,12 +420,12 @@ function seedContent(){
  ];
 }
 function seedPosts(){
- var A=[["dep","Understanding depression: signs families should notice","বিষণ্ণতা বোঝা: পরিবারের যেসব লক্ষণ খেয়াল রাখা উচিত"],["add","Internet addiction: when screen time becomes a problem","ইন্টারনেট আসক্তি: স্ক্রিন টাইম কখন সমস্যা হয়ে দাঁড়ায়"],["slp","Better sleep habits for a calmer mind","ভালো ঘুমের অভ্যাস, শান্ত মনের জন্য"],["gad","Anxiety vs. everyday worry","উদ্বেগ ও সাধারণ দুশ্চিন্তার পার্থক্য"],["chd","Supporting a child with ADHD","ADHD আছে এমন শিশুকে সহায়তা"],["pan","What happens during a panic attack","প্যানিক অ্যাটাকের সময় কী ঘটে"]];
- var stt=["published","published","published","scheduled","draft","draft"];
+ /* the 12 sample articles shown on the website (newest first), plus one scheduled and one draft */
+ var A=[["dep","Understanding depression: signs families should notice","বিষণ্ণতা বোঝা: পরিবারের যেসব লক্ষণ খেয়াল রাখা উচিত"],["add","Internet addiction: when screen time becomes a problem","ইন্টারনেট আসক্তি: স্ক্রিন টাইম কখন সমস্যা হয়ে দাঁড়ায়"],["slp","Better sleep habits for a calmer mind","ভালো ঘুমের অভ্যাস, শান্ত মনের জন্য"],["gad","Anxiety vs. everyday worry","উদ্বেগ ও সাধারণ দুশ্চিন্তার পার্থক্য"],["chd","Supporting a child with ADHD","ADHD আছে এমন শিশুকে সহায়তা"],["pan","What happens during a panic attack","প্যানিক অ্যাটাকের সময় কী ঘটে"],["ocd","OCD: more than being neat","ওসিডি: শুধু গোছানো স্বভাব নয়"],["dem","Memory loss: normal ageing or dementia?","ভুলে যাওয়া: স্বাভাবিক বার্ধক্য নাকি স্মৃতিভ্রংশ?"],["bip","Bipolar disorder: understanding mood swings","বাইপোলার ডিজঅর্ডার: মেজাজের ওঠানামা বোঝা"],["ppd","Postpartum depression: caring for new mothers","প্রসব-পরবর্তী বিষণ্ণতা: নতুন মায়েদের যত্ন"],["ptsd","Coping after a traumatic event","মানসিক আঘাতের পর নিজেকে সামলানো"],["adj","Adjusting to big life changes","জীবনের বড় পরিবর্তনে মানিয়ে নেওয়া"],["sch","Schizophrenia: early signs and family support","সিজোফ্রেনিয়া: শুরুর লক্ষণ ও পরিবারের ভূমিকা"],["add","Drug addiction: treatment is possible","মাদকাসক্তি: চিকিৎসায় মুক্তি সম্ভব"]];
  return A.map(function(a,i){var slug=a[1].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  return{id:i+1,tp:a[0],ti:bi(a[1],a[2]),slug:slug,st:stt[i],d:dKey(dShift(i<3?-(i*9+4):i===3?3:0)),
-   body:bi("<p>[Sample text. The doctor’s approved article goes here.]</p><h2>Key points</h2><ul><li>Point one</li><li>Point two</li></ul>","<p>[নমুনা লেখা। ডাক্তারের অনুমোদিত প্রবন্ধ এখানে বসবে।]</p><h2>মূল কথা</h2><ul><li>প্রথম পয়েন্ট</li><li>দ্বিতীয় পয়েন্ট</li></ul>"),
-   mt:bi(a[1]+" | Dr. Showkat Ali Khan",a[2]+" | ডাঃ শওকত আলী খাঁন"),md:bi("",""),kw:"",cover:""}});
+  return{id:i+1,tp:a[0],ti:bi(a[1],a[2]),slug:slug,st:i<12?"published":i===12?"scheduled":"draft",d:dKey(dShift(i<12?-(i*5+2):i===12?3:0)),
+   body:bi("<p>[Sample article. The doctor’s approved text will appear here. In the real website he writes and publishes articles from the CMS, in Bangla and English.]</p>","<p>[নমুনা প্রবন্ধ। ডাক্তারের অনুমোদিত লেখা এখানে দেখাবে। আসল ওয়েবসাইটে তিনি সিএমএস থেকে বাংলা ও ইংরেজিতে প্রবন্ধ লিখে প্রকাশ করবেন।]</p>"),
+   ex:bi("",""),mt:bi(a[1]+" | Dr. Showkat Ali Khan",a[2]+" | ডাঃ শওকত আলী খাঁন"),md:bi("",""),kw:"",cover:""}});
 }
 function seedReviews(){
  var o=[];for(var i=0;i<5;i++)o.push({id:i+1,nm:bi("Sample reviewer "+(i+1),"নমুনা রিভিউয়ার "+toBn(i+1)),ty:i%2?bi("Family member","পরিবারের সদস্য"):bi("Patient","রোগী"),r:[5,4,5,5,4][i],d:dKey(dShift(-i*2-1)),st:i<3?"pending":"approved",show:i>=3,cons:true,ph:"01XXX-XXX"+(200+i*37)});
@@ -782,11 +782,11 @@ function bindPages(){
 
 /* ---------- state ---------- */
 var KEY="drs_cms_demo_v1",S;
-function seed(){var cp=seedCamps();return{v:1,pgv:3,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
+function seed(){var cp=seedCamps();return{v:1,pgv:3,pov:2,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
-if(!S.rx)S.rx=[];if(!S.pg||!(S.pgv>=3)){S.pg=seedPages();S.pgv=3}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
+if(!S.rx)S.rx=[];if(!(S.pov>=2)){S.po=seedPosts();S.pov=2}if(!S.pg||!(S.pgv>=3)){S.pg=seedPages();S.pgv=3}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
 if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
 (S.xn||[]).forEach(function(x){NM.push(x)});
 save();
@@ -1046,10 +1046,10 @@ function confirmLeave(){return window.confirm(L("You have unsaved changes. Leave
 /* ----- blog ----- */
 function pgBlog(){
  if(UI.post!=null)return blogEditor();
- return'<p class="lead">'+L("Write articles in Bangla and English. Each post gets its own page, link and SEO settings.","বাংলা ও ইংরেজিতে প্রবন্ধ লিখুন। প্রতিটি পোস্টের নিজস্ব পাতা, লিংক ও এসইও সেটিং থাকবে।")+'</p>'+
+ return'<p class="lead">'+L("Write articles in Bangla and English. Each post gets its own page, link and SEO settings. Published posts appear on the website’s Articles page (newest first).","বাংলা ও ইংরেজিতে প্রবন্ধ লিখুন। প্রতিটি পোস্টের নিজস্ব পাতা, লিংক ও এসইও সেটিং থাকবে। প্রকাশিত পোস্ট ওয়েবসাইটের প্রবন্ধ পাতায় দেখাবে (নতুনটি আগে)।")+'</p>'+
  '<div class="card"><div class="row mb"><h3 style="margin:0">'+L("All posts","সব পোস্ট")+' <small class="hint">('+N(S.po.length)+')</small></h3><span class="sp"></span><button class="btn sm" id="poNew">＋ '+L("New post","নতুন পোস্ট")+'</button></div>'+
  '<div class="tw"><table class="t"><thead><tr><th>'+L("Title","শিরোনাম")+'</th><th>'+L("Topic","বিষয়")+'</th><th>'+L("Status","স্ট্যাটাস")+'</th><th>'+L("Date","তারিখ")+'</th><th></th></tr></thead><tbody>'+
- S.po.map(function(p,i){return'<tr><td style="min-width:220px"><b>'+esc(T2(p.ti))+'</b><br><small>/blog/'+esc(p.slug)+'</small></td><td><span class="tag">'+topic(p.tp)+'</span></td><td>'+stChip(p.st)+'</td><td style="white-space:nowrap">'+fD(p.d)+'</td><td><button class="btn xs o" data-po="'+i+'">'+L("Edit","এডিট")+'</button></td></tr>'}).join("")+'</tbody></table></div></div>';
+ S.po.map(function(p,i){return'<tr><td style="min-width:220px"><b>'+esc(T2(p.ti))+'</b><br><small>/blog/'+esc(p.slug)+'</small></td><td><span class="tag">'+topic(p.tp)+'</span></td><td>'+stChip(p.st)+'</td><td style="white-space:nowrap">'+fD(p.d)+'</td><td style="white-space:nowrap"><button class="btn xs o" data-po="'+i+'">'+L("Edit","এডিট")+'</button>'+(p.st==="published"&&p.d<=TODAY?' <a class="btn xs g" href="index.html#/articles/'+encodeURIComponent(p.slug)+'" target="_blank" rel="noopener">'+L("View","দেখুন")+' ↗</a>':'')+'</td></tr>'}).join("")+'</tbody></table></div></div>';
 }
 function blogEditor(){
  var p=S.po[UI.post],L2=UI.blang||(bn?"bn":"en");
@@ -1061,6 +1061,7 @@ function blogEditor(){
   '<div class="rte-bar" role="toolbar"><button data-cmd="bold" aria-label="Bold"><b>B</b></button><button data-cmd="italic" aria-label="Italic"><i>I</i></button><button data-cmd="h2">H2</button><button data-cmd="insertUnorderedList">• '+L("List","তালিকা")+'</button><button data-cmd="link">🔗 '+L("Link","লিংক")+'</button><button data-cmd="img">🖼 '+L("Image","ছবি")+'</button><button data-cmd="vid">▶ '+L("Video","ভিডিও")+'</button></div>'+
   '<div class="rte" id="poB" contenteditable="true" aria-label="'+L("Post body","পোস্টের লেখা")+'">'+p.body[L2]+'</div>'+
   '<p class="hint">'+L("Write in Bangla and English separately with the tabs above. A post can also be published in one language only.","উপরের ট্যাব দিয়ে বাংলা ও ইংরেজি আলাদা লিখুন। চাইলে শুধু এক ভাষাতেও পোস্ট করা যাবে।")+'</p>'+
+  '<label class="f mt"><span>'+L("Short summary (shown on the blog card)","সংক্ষিপ্ত সারাংশ (ব্লগ কার্ডে দেখাবে)")+'<i>'+(L2==="en"?"English":"বাংলা")+'</i></span><textarea class="inp" id="poEx" rows="2" placeholder="'+L("One or two sentences. If empty, the topic’s short description is shown.","এক-দুই লাইন। খালি থাকলে বিষয়ের ছোট বিবরণ দেখাবে।")+'">'+esc((p.ex||{})[L2]||"")+'</textarea></label>'+
  '</div><div>'+
   '<div class="card"><h3>'+L("Publish","প্রকাশ")+'</h3>'+
    '<label class="f mt"><span>'+L("Status","স্ট্যাটাস")+'</span><select class="inp" id="poS">'+["draft","scheduled","published"].map(function(s){return'<option value="'+s+'"'+(p.st===s?" selected":"")+'>'+stChip(s).replace(/<[^>]+>/g,"")+'</option>'}).join("")+'</select></label>'+
@@ -1080,10 +1081,10 @@ function blogEditor(){
 }
 function serp(t,d,u){return'<div class="serp mt"><div class="u"><i>Dr</i><span>drshowkatalikhan.com'+esc(u||"")+'</span></div><div class="ti">'+esc((t||"").slice(0,62))+((t||"").length>62?"…":"")+'</div><div class="de">'+(d?esc(d.slice(0,165))+(d.length>165?"…":""):'<span style="color:#b42318">'+L("No description yet — Google will pick text from the page.","এখনো বিবরণ নেই — গুগল পাতা থেকে নিজে লেখা বেছে নেবে।")+'</span>')+'</div></div>'}
 function bindBlog(){
- if(UI.post==null){$("#poNew").onclick=function(){S.po.unshift({id:Date.now(),tp:"dep",ti:bi("",""),slug:"new-post",st:"draft",d:TODAY,body:bi("<p></p>","<p></p>"),mt:bi("",""),md:bi("",""),kw:"",cover:""});UI.post=0;UI.blang=bn?"bn":"en";render()};
+ if(UI.post==null){$("#poNew").onclick=function(){S.po.unshift({id:Date.now(),tp:"dep",ti:bi("",""),slug:"new-post",st:"draft",d:TODAY,body:bi("<p></p>","<p></p>"),ex:bi("",""),mt:bi("",""),md:bi("",""),kw:"",cover:""});UI.post=0;UI.blang=bn?"bn":"en";render()};
   $$("[data-po]").forEach(function(b){b.onclick=function(){UI.post=+b.dataset.po;UI.blang=bn?"bn":"en";render()}});return}
  var p=S.po[UI.post],L2=UI.blang||(bn?"bn":"en");
- function grab(){p.ti[L2]=$("#poT").value;p.body[L2]=$("#poB").innerHTML;p.st=$("#poS").value;p.d=$("#poD").value;p.tp=$("#poTp").value;p.slug=$("#poSl").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-")||"post";p.mt[L2]=$("#poMt").value;p.md[L2]=$("#poMd").value;p.kw=$("#poKw").value}
+ function grab(){if(!p.ex)p.ex=bi("","");p.ex[L2]=$("#poEx").value;p.ti[L2]=$("#poT").value;p.body[L2]=$("#poB").innerHTML;p.st=$("#poS").value;p.d=$("#poD").value;p.tp=$("#poTp").value;p.slug=$("#poSl").value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-")||"post";p.mt[L2]=$("#poMt").value;p.md[L2]=$("#poMd").value;p.kw=$("#poKw").value}
  $("#poBack").onclick=function(){grab();save();UI.post=null;render()};
  $$("[data-bl]").forEach(function(b){b.onclick=function(){grab();UI.blang=b.dataset.bl;render()}});
  $("#poT").oninput=function(){if(L2==="en"&&(!p.slug||p.slug==="new-post"||p._auto)){p._auto=true;$("#poSl").value=this.value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}};
