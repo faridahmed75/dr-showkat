@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Demo CMS | Dr. Md. Showkat Ali Khan</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#4f8ba0">
+<meta name="theme-color" content="#4972fe">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <!-- Bangla digits ০-৯ only, from Noto Sans Bengali (clearer ১ than Hind Siliguri). Keep this link separate. -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f5f0;--card:#fff;--ink:#1d2733;--mut:#5d6b76;--pri:#4f8ba0;--pri2:#2f5a70;--onp:#fff;--navy:#364451;--soft:#e6eef0;--line:#d6e1e4;--sun:#ffc83d;
---c0:#1586b3;--c1:#c27a1c;--c2:#8b62b0;--ok:#0f7a4f;--okb:#dcf5ea;--warn:#8a5300;--warnb:#fff1d6;--bad:#b42318;--badb:#fde8e6;color-scheme:light}
+:root{--bg:#f6f9fd;--card:#fff;--ink:#0b0b0c;--mut:#5e5e66;--pri:#4972fe;--pri2:#2147c7;--onp:#fff;--navy:#011c7a;--soft:#eef3fc;--line:#dfe6f3;--sun:#f2b53a;
+--c0:#4972fe;--c1:#d97706;--c2:#a21caf;--ok:#0f7a4f;--okb:#dcf5ea;--warn:#8a5300;--warnb:#fff1d6;--bad:#b42318;--badb:#fde8e6;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-body.bn{font-family:"Noto Sans Bengali","Hind Siliguri",Inter,system-ui,sans-serif}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Urbanist,"Noto Sans Bengali","Anek Bangla",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body.bn{font-family:"Noto Sans Bengali","Anek Bangla",Urbanist,system-ui,sans-serif}
 a{color:var(--pri2)}
 button,input,select,textarea{font:inherit;color:inherit}
-.dm{background:var(--navy);color:#dbe8ec;text-align:center;font-size:12.5px;padding:6px 12px;position:sticky;top:0;z-index:50}
+.dm{background:var(--navy);color:#ccdbf5;text-align:center;font-size:12.5px;padding:6px 12px;position:sticky;top:0;z-index:50}
 .dm b{color:#fff}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--pri);color:var(--onp);border:0;border-radius:999px;padding:10px 20px;font-weight:600;font-size:14.5px;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,box-shadow .2s;white-space:nowrap}
-.btn:hover{background:var(--pri2);box-shadow:0 8px 20px rgba(79,139,160,.3)}.btn:active{transform:scale(.97)}
+.btn:hover{background:var(--pri2);box-shadow:0 8px 20px rgba(73,114,254,.3)}.btn:active{transform:scale(.97)}
 .btn.o{background:transparent;color:var(--pri2);border:1.5px solid var(--pri)}.btn.o:hover{background:var(--soft);box-shadow:none}
 .btn.sm{padding:7px 14px;font-size:13.5px}.btn.xs{padding:4px 10px;font-size:12.5px}
 .btn.g{background:transparent;color:var(--mut);border:1px solid var(--line)}.btn.g:hover{background:var(--soft);color:var(--ink);box-shadow:none}
@@ -35,15 +35,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .ib:hover{background:var(--soft);color:var(--pri2)}
 .lang{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:13px}
 /* login */
-.login{min-height:calc(100vh - 31px);display:grid;place-items:center;padding:24px 16px;background:radial-gradient(800px 400px at 10% 0%,#d9ebf0,transparent),radial-gradient(700px 400px at 100% 100%,#e4eee9,transparent),var(--bg)}
-.lc{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 24px 60px rgba(54,68,81,.14)}
+.login{min-height:calc(100vh - 31px);display:grid;place-items:center;padding:24px 16px;background:radial-gradient(800px 400px at 10% 0%,#ccdbf5,transparent),radial-gradient(700px 400px at 100% 100%,#eef3fc,transparent),var(--bg)}
+.lc{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 24px 60px rgba(38,51,128,.14)}
 .lc .brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}
 .lc h1{font-size:22px;margin:4px 0 2px}
 .brand img{height:52px;width:auto}
 .brand b{display:block;font-size:15px}.brand small{color:var(--mut);font-size:12.5px;line-height:1.3;display:block}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--soft);padding:4px;border-radius:999px}
 .seg button{border:0;background:transparent;border-radius:999px;padding:9px 10px;cursor:pointer;font-weight:600;color:var(--mut);font-size:13.5px}
-.seg button.on{background:var(--card);color:var(--pri2);box-shadow:0 3px 10px rgba(54,68,81,.12)}
+.seg button.on{background:var(--card);color:var(--pri2);box-shadow:0 3px 10px rgba(38,51,128,.12)}
 .hint{font-size:12.5px;color:var(--mut)}
 /* app shell */
 .app{display:grid;grid-template-columns:250px 1fr;min-height:calc(100vh - 31px)}
@@ -80,7 +80,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .kpi span{color:var(--mut);font-size:13px;display:block}
 .kpi b{font-size:30px;letter-spacing:-.6px;display:block;line-height:1.2;margin-top:4px}
 .kpi small{color:var(--mut);font-size:12.5px}
-.kpi.hl{background:linear-gradient(135deg,#4685a4,#6aa5b8);color:#fff;border:0}.kpi.hl span,.kpi.hl small{color:#e6f2f6}
+.kpi.hl{background:linear-gradient(135deg,#3f58c4,#5e7fee);color:#fff;border:0}.kpi.hl span,.kpi.hl small{color:#eef3fc}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .sp{flex:1}
 .mt{margin-top:16px}.mb{margin-bottom:16px}
@@ -89,7 +89,7 @@ label.f{display:block;font-size:13px;font-weight:600;margin-bottom:12px}
 label.f>span{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
 label.f>span i{font-style:normal;font-weight:500;color:var(--mut);font-size:12px}
 .inp{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:14.5px;outline:none;transition:border .2s,box-shadow .2s}
-.inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,139,160,.18)}
+.inp:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(73,114,254,.18)}
 textarea.inp{min-height:84px;resize:vertical}
 select.inp{padding-right:30px}
 .inp.s{width:auto;padding:7px 10px;font-size:13.5px;border-radius:10px}
@@ -97,29 +97,29 @@ select.inp{padding-right:30px}
 .lt{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:0 6px;background:var(--soft);color:var(--pri2);margin-left:4px;vertical-align:1px}
 .tog{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;font-weight:500}
 .tog input{position:absolute;opacity:0;width:1px;height:1px}
-.tog i{width:38px;height:22px;border-radius:999px;background:#c5d0d4;position:relative;transition:.2s;flex:none}
+.tog i{width:38px;height:22px;border-radius:999px;background:#bfc7d9;position:relative;transition:.2s;flex:none}
 .tog i:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .tog input:checked+i{background:var(--pri)}.tog input:checked+i:after{left:19px}
 .tog input:focus-visible+i{outline:2px solid var(--pri2);outline-offset:2px}
 .chk{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;margin-bottom:8px}
-.chk:has(input:checked){border-color:var(--pri);background:#f1f7f9}
+.chk:has(input:checked){border-color:var(--pri);background:#f6f9fd}
 .chk input{margin-top:3px;accent-color:var(--pri);width:17px;height:17px}
 /* chips / status */
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600;white-space:nowrap}
 .chip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
-.st-pending{background:var(--warnb);color:var(--warn)}.st-confirmed{background:#e2f0f6;color:#1d5d78}.st-visited{background:var(--okb);color:var(--ok)}.st-noshow{background:#eceff1;color:#4b5963}.st-cancelled{background:var(--badb);color:var(--bad)}
-.st-published{background:var(--okb);color:var(--ok)}.st-draft{background:#eceff1;color:#4b5963}.st-scheduled{background:#e2f0f6;color:#1d5d78}.st-approved{background:var(--okb);color:var(--ok)}.st-rejected{background:var(--badb);color:var(--bad)}
+.st-pending{background:var(--warnb);color:var(--warn)}.st-confirmed{background:#eef3fc;color:#2147c7}.st-visited{background:var(--okb);color:var(--ok)}.st-noshow{background:#f3f3f3;color:#5e5e66}.st-cancelled{background:var(--badb);color:var(--bad)}
+.st-published{background:var(--okb);color:var(--ok)}.st-draft{background:#f3f3f3;color:#5e5e66}.st-scheduled{background:#eef3fc;color:#2147c7}.st-approved{background:var(--okb);color:var(--ok)}.st-rejected{background:var(--badb);color:var(--bad)}
 .tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:600;background:var(--soft);color:var(--pri2)}
 .tag.rp{background:#efe7f6;color:#5f3f80}
 .sample{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#7a4b00;background:#fff4d6;border:1px dashed #e7c46a;border-radius:8px;padding:1px 8px;vertical-align:middle}
 /* tables */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
 table.t{width:100%;border-collapse:collapse;font-size:14px}
-.t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700;padding:11px 12px;border-bottom:1px solid var(--line);background:#f8fafa;white-space:nowrap}
+.t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--mut);font-weight:700;padding:11px 12px;border-bottom:1px solid var(--line);background:#f6f9fd;white-space:nowrap}
 body.bn .t th{text-transform:none;letter-spacing:0;font-size:13px}
 .t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .t tr:last-child td{border-bottom:0}
-.t tr:hover td{background:#fafcfc}
+.t tr:hover td{background:#fafbff}
 .t .num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pri2)}
 .t small{color:var(--mut)}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
@@ -128,15 +128,15 @@ body.bn .t th{text-transform:none;letter-spacing:0;font-size:13px}
 .cw svg{width:100%;height:auto;display:block;overflow:visible}
 .ax{font-size:11px;fill:var(--mut)}
 body.bn .ax{font-size:12px}
-.gl{stroke:#e5ecee;stroke-width:1}
+.gl{stroke:#e6ebf5;stroke-width:1}
 .hit{fill:transparent;cursor:crosshair}
-.col .xh{opacity:0;stroke:#9fb0b8;stroke-width:1;stroke-dasharray:3 3}
+.col .xh{opacity:0;stroke:#9aa6c4;stroke-width:1;stroke-dasharray:3 3}
 .col .pt{opacity:0}
 .col:hover .xh,.col:hover .pt,.col:focus .xh,.col:focus .pt{opacity:1}
-.col:hover .bg{fill:rgba(79,139,160,.07)}
+.col:hover .bg{fill:rgba(73,114,254,.07)}
 .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink);margin:2px 0 10px}
 .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-#tip{position:fixed;z-index:90;pointer-events:none;background:#1d2733;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:opacity .12s;max-width:240px}
+#tip{position:fixed;z-index:90;pointer-events:none;background:#0b0b0c;color:#fff;border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.2);opacity:0;transition:opacity .12s;max-width:240px}
 #tip.on{opacity:1}#tip b{font-weight:700}
 #tip .r{display:flex;gap:8px;justify-content:space-between}#tip .r i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
 .hbar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 48px;gap:10px;align-items:center;font-size:13.5px;margin:9px 0}
@@ -171,7 +171,7 @@ body.bn .ax{font-size:12px}
 .ib2{padding:4px 16px 14px}
 .dirty{font-size:12.5px;font-weight:600;color:var(--warn);background:var(--warnb);border-radius:999px;padding:3px 10px}
 .saved{font-size:12.5px;font-weight:600;color:var(--ok);background:var(--okb);border-radius:999px;padding:3px 10px}
-.rte-bar{display:flex;gap:4px;flex-wrap:wrap;border:1.5px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px;background:#f8fafa}
+.rte-bar{display:flex;gap:4px;flex-wrap:wrap;border:1.5px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px;background:#f6f9fd}
 .rte-bar button{border:1px solid transparent;background:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;font-size:13px;color:var(--ink)}
 .rte-bar button:hover{background:var(--card);border-color:var(--line)}
 .rte{border:1.5px solid var(--line);border-radius:0 0 12px 12px;min-height:220px;padding:12px 14px;background:var(--card);outline:none;font-size:15px;line-height:1.7}
@@ -190,7 +190,7 @@ body.bn .ax{font-size:12px}
 .ckl .li b{font-weight:500}
 .ok-i{color:var(--ok);font-weight:700}.w-i{color:var(--warn);font-weight:700}
 /* modal & toast */
-.ov{position:fixed;inset:0;background:rgba(29,39,51,.45);z-index:80;display:grid;place-items:center;padding:16px;animation:fd .2s}
+.ov{position:fixed;inset:0;background:rgba(11,11,12,.45);z-index:80;display:grid;place-items:center;padding:16px;animation:fd .2s}
 @keyframes fd{from{opacity:0}}
 .mo{background:var(--card);border-radius:22px;width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow:auto;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pp .25s cubic-bezier(.2,.7,.2,1)}
 .mo.w{max-width:760px}
@@ -198,7 +198,7 @@ body.bn .ax{font-size:12px}
 .mo h3{margin:0 0 14px;font-size:18px;display:flex;align-items:center;gap:8px}
 .mo .x{margin-left:auto}
 .mof{display:flex;gap:10px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#1d2733;color:#fff;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:95;pointer-events:none;max-width:calc(100vw - 30px);text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#0b0b0c;color:#fff;border-radius:999px;padding:11px 20px;font-size:14px;font-weight:600;opacity:0;transition:.3s;z-index:95;pointer-events:none;max-width:calc(100vw - 30px);text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .prog{height:8px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:6px}
 .prog div{height:100%;background:var(--pri);width:0;transition:width .4s}
@@ -206,7 +206,7 @@ body.bn .ax{font-size:12px}
 .chan:last-child{border-bottom:0}
 .ci{display:grid;place-items:center;color:#fff;font-weight:800;flex:none}.chan .ci{width:40px;height:40px;border-radius:12px}
 .ci.web{background:var(--pri)}.ci.yt{background:#c4302b}.ci.fb{background:#1877f2}
-.note{background:#f1f7f9;border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--ink)}
+.note{background:#f6f9fd;border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--ink)}
 .note.y{background:#fffaf0;border-left-color:#e2a83a}
 .perm td:not(:first-child),.perm th:not(:first-child){text-align:center}
 .stars{color:#e2a21b;letter-spacing:1px}
@@ -230,7 +230,7 @@ body.bn .ax{font-size:12px}
 .tli b{font-size:13px;display:block;margin-bottom:3px}.tli small{color:var(--mut);display:block;margin-top:3px;font-size:12.5px}
 .evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .evc{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit;color:inherit}
-.evc.on{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,139,160,.15)}
+.evc.on{border-color:var(--pri);box-shadow:0 0 0 3px rgba(73,114,254,.15)}
 .evc b{font-size:14.5px}.evc small{color:var(--mut);font-size:12.5px}
 .pubf{background:linear-gradient(135deg,var(--soft),var(--card));border:2px solid var(--pri);border-radius:20px;padding:18px}
 .pubf h2{margin:4px 0 8px;font-size:20px}
@@ -243,7 +243,7 @@ body.bn .ax{font-size:12px}
  .side{position:fixed;left:0;top:0;height:100vh;width:280px;z-index:70;transform:translateX(-105%);transition:transform .25s;box-shadow:20px 0 60px rgba(0,0,0,.15);padding-top:20px}
  body.nav-open .side{transform:none}
  body.nav-open .scrim{display:block}
- .scrim{display:none;position:fixed;inset:0;background:rgba(29,39,51,.4);z-index:65}
+ .scrim{display:none;position:fixed;inset:0;background:rgba(11,11,12,.4);z-index:65}
  .burger{display:inline-grid}
  .top{padding:10px 14px}
  .top h2{font-size:17px}
@@ -281,14 +281,14 @@ body.bn .ax{font-size:12px}
  #printArea table{width:100%;border-collapse:collapse;margin-top:10px}
  #printArea th,#printArea td{border:1px solid #888;padding:5px 6px;text-align:left}
  #printArea th{background:#eee}
- #printArea .rxp-h{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #2f5a70;padding-bottom:8px}
- #printArea .rxp-h h1{color:#2f5a70}
+ #printArea .rxp-h{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #2147c7;padding-bottom:8px}
+ #printArea .rxp-h h1{color:#2147c7}
  #printArea .rxp-p{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid #999;padding:6px 0;margin-bottom:8px}
  #printArea .rxp-b{display:grid;grid-template-columns:34% 1fr;min-height:150mm}
  #printArea .rxp-l{border-right:1px solid #999;padding-right:10px}
  #printArea .rxp-r{padding-left:14px}
  #printArea h4{margin:10px 0 3px;font-size:12.5px}
- #printArea .rxs{font-size:30px;font-weight:700;color:#2f5a70;line-height:1}
+ #printArea .rxs{font-size:30px;font-weight:700;color:#2147c7;line-height:1}
  #printArea .rxm{margin:7px 0}
  #printArea .rxp-f{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #999;padding-top:6px;margin-top:10px}
  #printArea .sig{border-top:1px solid #000;padding-top:2px;min-width:45mm;text-align:center;margin-top:24px}
@@ -298,7 +298,7 @@ body.bn .ax{font-size:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* online consultation */
 .onr{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:4px 14px;align-items:start}
-.onr.new{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,139,160,.14)}
+.onr.new{border-color:var(--pri);box-shadow:0 0 0 3px rgba(73,114,254,.14)}
 .onr .tm{font-weight:800;color:var(--pri2);font-size:15px}.onr .tm s{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
 .onr .nm b{font-size:15px}.onr .nm small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .onr .bx{grid-column:2/-1;display:grid;gap:10px;margin-top:8px}
@@ -316,7 +316,7 @@ body.bn .onr ol{list-style-type:bengali}
 .pgm-w{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
 .pgm{border-collapse:collapse;width:100%;font-size:13px;min-width:640px}
 .pgm th,.pgm td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-.pgm thead th{background:var(--bg,#f5f5f0);font-weight:700;position:sticky;top:0}
+.pgm thead th{background:var(--bg,#f6f9fd);font-weight:700;position:sticky;top:0}
 .pgm tbody th{text-align:left;font-weight:600;position:sticky;left:0;background:var(--card,#fff);z-index:1}
 .pgm thead th:first-child{position:sticky;left:0;z-index:2}
 .pgm input{width:18px;height:18px;accent-color:var(--pri);cursor:pointer}
@@ -325,7 +325,7 @@ body.bn .onr ol{list-style-type:bengali}
 /* patient details, BMI, private fields */
 .ptg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}.ptg .wide{grid-column:1/-1}
 .htf{font-size:13px;font-weight:600;margin-bottom:12px}.htl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.hu{display:inline-flex;background:var(--soft);border-radius:999px;padding:2px}.hu button{border:0;background:transparent;border-radius:999px;padding:3px 9px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}.hu button[aria-pressed=true]{background:var(--card);color:var(--pri2);box-shadow:0 1px 4px rgba(54,68,81,.18)}
+.hu{display:inline-flex;background:var(--soft);border-radius:999px;padding:2px}.hu button{border:0;background:transparent;border-radius:999px;padding:3px 9px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}.hu button[aria-pressed=true]{background:var(--card);color:var(--pri2);box-shadow:0 1px 4px rgba(38,51,128,.18)}
 .hft,.hcm{display:flex;align-items:center;gap:6px}.hft[hidden],.hcm[hidden]{display:none}.hft i,.hcm i{font-style:normal;font-weight:500;color:var(--mut)}.hft .inp,.hcm .inp{min-width:0;flex:1;width:100%}
 .bm-u{background:#dcebf7;color:#1d5078}.bm-n{background:var(--okb);color:var(--ok)}.bm-o{background:var(--warnb);color:var(--warn)}.bm-h{background:var(--badb);color:var(--bad)}
 .bmn{font-size:30px;line-height:1.15;color:var(--pri2)}.bmx.e .bmn{color:var(--mut)}
@@ -338,6 +338,24 @@ body.bn .onr ol{list-style-type:bengali}
 .lkb{border:1.5px dashed #b9a7cc;background:#faf7fc;border-radius:16px;padding:14px 16px;margin:16px 0}.lkh{display:flex;gap:8px;align-items:center;color:#5f3f80;font-size:14.5px;margin-bottom:8px}.lkb .hint{margin:0 0 4px}
 @media(max-width:420px){.lkb .ptg{grid-template-columns:1fr}}
 .bmp>*{min-width:0}
+/* round 18: new site theme */
+body{font-size:15.5px}
+.dm{background:#011c7a}
+.login{background:linear-gradient(120deg,#2147c7 30%,#8aa4f5 85%,#eef3fc)}
+.lc{border:0;border-radius:32px;box-shadow:0 24px 60px rgba(1,28,122,.28)}
+.lc .btn[type=submit]{background:#011c7a}.lc .btn[type=submit]:hover{background:#2147c7}
+.btn{font-weight:600}.btn:hover{background:#3f58c4}
+.btn.o,.btn.g,.btn.d{background:#fff}
+.side{background:#fff}
+.nav{border-radius:999px;padding:9px 14px}
+.nav.on{background:var(--pri2);color:#fff;font-weight:600}.nav.on svg{color:#fff}.nav.on .ct{background:#fff;color:var(--pri2)}
+.seg button.on{background:#011c7a;color:#fff}
+.card,.kpi,.tw{border-color:#e6ebf5;box-shadow:0 8px 24px rgba(38,51,128,.05)}
+.card{border-radius:24px}.kpi{border-radius:22px}
+.kpi b,.top h2,.card h3,.mo h3{letter-spacing:0;font-weight:600}
+.kpi.hl{background:linear-gradient(180deg,#5e7fee,#3f58c4)}
+.inp{border-radius:14px}
+.av{background:#011c7a}
 </style>
 </head>
 <body class="bn">
@@ -378,7 +396,7 @@ var CH=[
 {id:0,n:["Allied Health Care, Bogura","এলাইড হেলথ কেয়ার, বগুড়া"],sh:["Bogura","বগুড়া"],a:["Colony (opposite Tajma Ceramics), Sherpur Road, Bogura","কলোনী (তাজমা সিরামিকের বিপরীতে), শেরপুর রোড, বগুড়া"],p:"01345-903963",s:[[[6,1,3,4],16,19]],cap:[13,22]},
 {id:1,n:["Al Madina Diagnostic Center, Joypurhat","আল মদিনা ডায়াগনস্টিক সেন্টার, জয়পুরহাট"],sh:["Joypurhat","জয়পুরহাট"],a:["CO Colony, Sadar Road, Joypurhat","সিও কলোনী, সদর রোড, জয়পুরহাট"],p:"01345-903963",s:[[[0,2],15.5,19],[[5],11,19]],cap:[8,15]},
 {id:2,n:["Promis Drug Addiction Treatment & Research Center, Kichok","প্রমিস মাদকাসক্তি নিরাময় ও গবেষণা কেন্দ্র, কিচক"],sh:["Kichok","কিচক"],a:["Kichok Bazar, Shibganj, Bogura","কিচক বাজার, শিবগঞ্জ, বগুড়া"],p:"01347-292600",s:[[[5],8,10]],cap:[4,8]}];
-var CC=["var(--c0)","var(--c1)","var(--c2)"],CHX=["#1586b3","#c27a1c","#8b62b0"];
+var CC=["var(--c0)","var(--c1)","var(--c2)"],CHX=["#4972fe","#d97706","#a21caf"];
 var TOPICS=[["dep","Depression","বিষণ্ণতা"],["gad","Anxiety (GAD)","উদ্বেগ (GAD)"],["pan","Panic Attack","প্যানিক অ্যাটাক"],["ocd","OCD","ওসিডি"],["bip","Mania (Bipolar)","বাইপোলার"],["sch","Schizophrenia","সিজোফ্রেনিয়া"],["slp","Sleep Disorders","ঘুমের সমস্যা"],["add","Addiction & Internet","আসক্তি ও ইন্টারনেট"],["chd","Child (Autism, ADHD)","শিশু মনোরোগ"],["dem","Dementia / Memory","স্মৃতিভ্রংশ"],["pho","Phobias","ফোবিয়া"],["ptsd","Stress & PTSD","স্ট্রেস ও PTSD"],["mig","Migraine & Headache","মাইগ্রেন ও মাথাব্যথা"],["adj","Adjustment Disorders","অ্যাডজাস্টমেন্ট ডিসঅর্ডার"],["sex","Sexual Disorders","যৌন সমস্যা"],["eat","Eating Disorders","খাদ্যাভ্যাসজনিত সমস্যা"],["ibs","IBS / Chronic Diarrhea","আইবিএস"],["epi","Epilepsy","মৃগীরোগ"],["gdy","Gender Dysphoria","জেন্ডার ডিসফোরিয়া"],["ppd","Postpartum","প্রসব-পরবর্তী"]];
 function topic(k){for(var i=0;i<TOPICS.length;i++)if(TOPICS[i][0]===k)return bn?TOPICS[i][2]:TOPICS[i][1];return k}
 /* fictional sample names */
@@ -1013,10 +1031,10 @@ function bindResearch(){
 }
 
 /* ----- pages & menu ----- */
-var SECS=[["hero",bi("Top of page (hero)","পাতার শুরু (হিরো)")],["book",bi("Chambers & appointment","চেম্বার ও অ্যাপয়েন্টমেন্ট")],["online",bi("Online consultation","অনলাইন পরামর্শ")],["symptoms",bi("Signs to see a psychiatrist","মানসিক রোগের লক্ষণ")],["services",bi("Conditions we help with","যেসব সমস্যায় সেবা")],["videos",bi("Videos & photo cards","ভিডিও ও ফটো কার্ড")],["articles",bi("Articles / blog","প্রবন্ধ / ব্লগ")],["why",bi("Why Dr. Showkat is the best","কেন ডাক্তার শওকত সেরা")],["exp",bi("Professional & educational experience","পেশাগত ও শিক্ষাগত অভিজ্ঞতা")],["training",bi("Training & credentials","প্রশিক্ষণ ও সনদ")],["pubs",bi("Research & publications","গবেষণা ও প্রকাশনা")],["featured",bi("Featured research","বিশেষ গবেষণা")],["gallery",bi("Photo gallery","ফটো গ্যালারি")],["sessions",bi("Sessions & registration","সেশন ও নিবন্ধন")],["reviews",bi("Reviews","রিভিউ")],["faq",bi("FAQ","সাধারণ প্রশ্ন")]];
+var SECS=[["hero",bi("Top of page (hero)","পাতার শুরু (হিরো)")],["book",bi("Chambers & appointment","চেম্বার ও অ্যাপয়েন্টমেন্ট")],["online",bi("Online consultation","অনলাইন পরামর্শ")],["symptoms",bi("Signs to see a psychiatrist","মানসিক রোগের লক্ষণ")],["services",bi("Conditions we help with","যেসব সমস্যায় সেবা")],["videos",bi("Videos & photo cards","ভিডিও ও ফটো কার্ড")],["articles",bi("Articles / blog","প্রবন্ধ / ব্লগ")],["why",bi("Why Dr. Showkat is the best","কেন ডাক্তার শওকত সেরা")],["exp",bi("Professional & educational experience","পেশাগত ও শিক্ষাগত অভিজ্ঞতা")],["training",bi("Training & credentials","প্রশিক্ষণ ও সনদ")],["pubs",bi("Research & publications","গবেষণা ও প্রকাশনা")],["featured",bi("Featured research","বিশেষ গবেষণা")],["gallery",bi("Photo gallery","ফটো গ্যালারি")],["sessions",bi("Sessions & registration","সেশন ও নিবন্ধন")],["reviews",bi("Reviews","রিভিউ")],["contact",bi("Contact & map","যোগাযোগ ও মানচিত্র")],["faq",bi("FAQ","সাধারণ প্রশ্ন")]];
 function secName(k){for(var i=0;i<SECS.length;i++)if(SECS[i][0]===k)return T2(SECS[i][1]);return k}
 function seedPages(){function p(id,en,b,menu,secs){return{id:id,t:bi(en,b),menu:menu,secs:secs}}
- return[p("home","Home","হোম",true,["hero","why","book","online","symptoms","services","videos","articles","training","featured","gallery","reviews","faq"]),
+ return[p("home","Home","হোম",true,["hero","why","book","online","symptoms","services","videos","articles","training","featured","gallery","reviews","contact","faq"]),
   p("chambers","Chambers","চেম্বার",true,["book"]),
   p("online","Online visit","অনলাইন পরামর্শ",true,["online"]),
   p("services","Services","সেবা",true,["symptoms","services"]),
@@ -1077,13 +1095,13 @@ function bindPages(){
 var ONP=/\/onlineadmin(\.html)?$/.test(location.pathname),KEY=ONP?"drs_cms_demo_v1_online":"drs_cms_demo_v1",S;
 if(ONP)try{var k0=localStorage.getItem("drs_cms_demo_v1"),s0=k0&&JSON.parse(k0);if(s0&&!localStorage.getItem(KEY))localStorage.setItem(KEY,k0);
  if(s0&&s0.pgv===4){s0.pg=s0.pg.filter(function(p){return p.id!=="online"});s0.pg.forEach(function(p){p.secs=p.secs.filter(function(k){return k!=="online"})});s0.pgv=3;localStorage.setItem("drs_cms_demo_v1",JSON.stringify(s0))}}catch(e){}
-function seed(){var cp=seedCamps();return{v:1,pgv:4,pov:2,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
+function seed(){var cp=seedCamps();return{v:1,pgv:5,pov:2,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
 if(!S||S.v!==1)S=seed();
 if(S.pgv===3&&S.pg){S.pg.some(function(p){if(p.id!=="home")return false;var i=p.secs.indexOf("book");if(p.secs.indexOf("online")<0)p.secs.splice(i+1,0,"online");return true});if(!S.pg.some(function(p){return p.id==="online"})){var ci=0;S.pg.forEach(function(p,i){if(p.id==="chambers")ci=i});S.pg.splice(ci+1,0,{id:"online",t:bi("Online visit","অনলাইন পরামর্শ"),menu:true,secs:["online"]})}
  S.ct.forEach(function(c){if(c.id==="faq")(c.items||[]).forEach(function(it){if(it.f.a&&/coming soon/.test(it.f.a.en))it.f.a=bi("Yes. Choose a time on the “Online visit” page, pay by bKash or Nagad and write the transaction ID. Once we confirm, you get a Google Meet link. The doctor may ask you to visit a chamber if he needs to see you in person.","হ্যাঁ। “অনলাইন পরামর্শ” পাতায় সময় বেছে নিন, বিকাশ বা নগদে ফি দিয়ে ট্রানজেকশন আইডি লিখুন। নিশ্চিত হলে Google Meet লিংক পাবেন। প্রয়োজন হলে ডাক্তার আপনাকে চেম্বারে আসতে বলতে পারেন।")})});S.pgv=4}
-if(!S.rx)S.rx=[];if(!(S.pov>=2)){S.po=seedPosts();S.pov=2}if(!S.pg||!(S.pgv>=4)){S.pg=seedPages();S.pgv=4}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
+if(!S.rx)S.rx=[];if(!(S.pov>=2)){S.po=seedPosts();S.pov=2}if(!S.pg||!(S.pgv>=4)){S.pg=seedPages();S.pgv=4}if(!(S.pgv>=5)){S.pg.some(function(p){if(p.id!=="home")return false;if(p.secs.indexOf("contact")<0){var i=p.secs.indexOf("faq");p.secs.splice(i<0?p.secs.length:i,0,"contact")}return true});S.pgv=5}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
 if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];if(S.pt){var kp={};Object.keys(S.pt).forEach(function(k){var r=ONL.find(ONL.get(),+k);if(r&&r.u&&r.d>=TODAY)kp[k]=S.pt[k]});S.pt=Object.assign(seedPt(),kp)}var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
 (S.xn||[]).forEach(function(x){NM.push(x)});ptInit();
 save();
@@ -1170,7 +1188,7 @@ function stackChart(days){
  days.forEach(function(d,i){
   var x=pl+step*i+(step-bw)/2,y0=pt+ih,tot=d.v[0]+d.v[1]+d.v[2],top=-1;
   for(var c=2;c>=0;c--)if(d.v[c]>0){top=c;break}
-  var tipH='<b>'+fD(d.k,true)+'</b>'+[0,1,2].map(function(c){return'<div class="r"><span><i style="background:'+CHX[c]+'"></i>'+chName(c,1)+'</span><b>'+N(d.v[c])+'</b></div>'}).join("")+'<div class="r" style="border-top:1px solid #4a5866;margin-top:3px;padding-top:3px"><span>'+L("Total","মোট")+'</span><b>'+N(tot)+'</b></div>';
+  var tipH='<b>'+fD(d.k,true)+'</b>'+[0,1,2].map(function(c){return'<div class="r"><span><i style="background:'+CHX[c]+'"></i>'+chName(c,1)+'</span><b>'+N(d.v[c])+'</b></div>'}).join("")+'<div class="r" style="border-top:1px solid #5e5e66;margin-top:3px;padding-top:3px"><span>'+L("Total","মোট")+'</span><b>'+N(tot)+'</b></div>';
   g+='<g class="col" tabindex="0" data-tip="'+esc(tipH)+'"><rect class="bg hit" x="'+(pl+step*i)+'" y="'+pt+'" width="'+step+'" height="'+ih+'" rx="6"/>';
   for(var c2=0;c2<3;c2++){var h=ih*d.v[c2]/max;if(h<=0)continue;var yy=y0-h;var hh=h-(c2===top?0:2);
    g+=c2===top?'<path d="'+topRound(x,yy,bw,Math.max(hh,1),4)+'" fill="'+CHX[c2]+'"/>':'<rect x="'+x+'" y="'+(yy+2)+'" width="'+bw+'" height="'+Math.max(hh,1)+'" fill="'+CHX[c2]+'"/>';y0=yy}
@@ -1186,7 +1204,7 @@ function lineChart(pts,lbl,opt){opt=opt||{};
  var path="",area="";
  pts.forEach(function(p,i){var x=pl+step*i,y=pt+ih-ih*p.v/max;path+=(i?"L":"M")+x.toFixed(1)+","+y.toFixed(1)});
  area=path+"L"+(pl+iw)+","+(pt+ih)+"L"+pl+","+(pt+ih)+"Z";
- g+='<path d="'+area+'" fill="rgba(21,134,179,.10)"/><path d="'+path+'" fill="none" stroke="'+CHX[0]+'" stroke-width="2" stroke-linejoin="round"/>';
+ g+='<path d="'+area+'" fill="rgba(73,114,254,.10)"/><path d="'+path+'" fill="none" stroke="'+CHX[0]+'" stroke-width="2" stroke-linejoin="round"/>';
  pts.forEach(function(p,i){var x=pl+step*i,y=pt+ih-ih*p.v/max;
   g+='<g class="col" tabindex="0" data-tip="'+esc('<b>'+(opt.tt?opt.tt(p):fD(p.k,true))+'</b><div class="r"><span>'+lbl+'</span><b>'+(opt.dec?N(p.v):fmtN(p.v))+'</b></div>')+'"><rect class="hit" x="'+(x-step/2)+'" y="'+pt+'" width="'+step+'" height="'+ih+'"/><line class="xh" x1="'+x+'" x2="'+x+'" y1="'+pt+'" y2="'+(pt+ih)+'"/><circle class="pt" cx="'+x+'" cy="'+y+'" r="4.5" fill="'+CHX[0]+'" stroke="#fff" stroke-width="2"/></g>';
   var xl=opt.xl?opt.xl(p,i,n):(i%5===0||i===n-1?N(kDate(p.k).getUTCDate())+" "+MON[kDate(p.k).getUTCMonth()][bn?1:0]:null);if(xl)g+='<text class="ax" x="'+x+'" y="'+(H-9)+'" text-anchor="'+(i===0?"start":i===n-1?"end":"middle")+'">'+xl+'</text>'});
@@ -1219,8 +1237,8 @@ function pgDashboard(){
    '<details class="tv"><summary>'+L("View as table","টেবিল হিসেবে দেখুন")+'</summary><div class="tw mt">'+tbl+'</div></details></div>'+
   '<div class="card"><h3>'+L("By chamber","চেম্বার অনুযায়ী")+'</h3><p class="sub">'+L("Bookings, last 30 days","বুকিং, গত ৩০ দিন")+'</p>'+
    hbars([0,1,2].map(function(c){return{l:chName(c,1),v:c30[c],c:CHX[c],tl:L("Bookings","বুকিং")}}))+
-   '<h3 class="mt">'+L("New vs repeat patients","নতুন বনাম পুরাতন রোগী")+'</h3><div class="split"><div style="width:'+(100-rp)+'%;background:#9fb0b8" data-tip="'+esc('<b>'+L("New","নতুন")+'</b> '+N(all30-ret))+'"></div><div style="width:'+rp+'%;background:#2f5a70" data-tip="'+esc('<b>'+L("Repeat","পুরাতন")+'</b> '+N(ret))+'"></div></div>'+
-   '<div class="lg"><span><i style="background:#9fb0b8"></i>'+L("New","নতুন")+' · '+N(all30-ret)+'</span><span><i style="background:#2f5a70"></i>'+L("Repeat","পুরাতন")+' · '+N(ret)+'</span></div></div>'+
+   '<h3 class="mt">'+L("New vs repeat patients","নতুন বনাম পুরাতন রোগী")+'</h3><div class="split"><div style="width:'+(100-rp)+'%;background:#9aa6c4" data-tip="'+esc('<b>'+L("New","নতুন")+'</b> '+N(all30-ret))+'"></div><div style="width:'+rp+'%;background:#2147c7" data-tip="'+esc('<b>'+L("Repeat","পুরাতন")+'</b> '+N(ret))+'"></div></div>'+
+   '<div class="lg"><span><i style="background:#9aa6c4"></i>'+L("New","নতুন")+' · '+N(all30-ret)+'</span><span><i style="background:#2147c7"></i>'+L("Repeat","পুরাতন")+' · '+N(ret)+'</span></div></div>'+
  '</div>'+
  '<div class="grid g2 mt">'+
   '<div class="card"><div class="row"><h3>'+L("Next patients today","আজকের পরবর্তী রোগী")+'</h3><span class="sp"></span><a class="btn sm o" href="#/bookings">'+L("Open list","তালিকা খুলুন")+'</a></div>'+
@@ -1393,8 +1411,8 @@ function bindBlog(){
  $$("[data-cmd]").forEach(function(b){b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){var c=b.dataset.cmd;$("#poB").focus();
   if(c==="h2")document.execCommand("formatBlock",false,"h2");
   else if(c==="link"){var u=prompt(L("Link address","লিংকের ঠিকানা"),"https://");if(u)document.execCommand("createLink",false,u)}
-  else if(c==="img")document.execCommand("insertHTML",false,'<p style="border:2px dashed #d6e1e4;border-radius:10px;padding:18px;text-align:center;color:#5d6b76">🖼 '+L("Image placeholder","ছবির জায়গা")+'</p>');
-  else if(c==="vid")document.execCommand("insertHTML",false,'<p style="border:2px dashed #d6e1e4;border-radius:10px;padding:18px;text-align:center;color:#5d6b76">▶ '+L("YouTube / Facebook video embed","ইউটিউব / ফেসবুক ভিডিও")+'</p>');
+  else if(c==="img")document.execCommand("insertHTML",false,'<p style="border:2px dashed #dfe6f3;border-radius:10px;padding:18px;text-align:center;color:#5e5e66">🖼 '+L("Image placeholder","ছবির জায়গা")+'</p>');
+  else if(c==="vid")document.execCommand("insertHTML",false,'<p style="border:2px dashed #dfe6f3;border-radius:10px;padding:18px;text-align:center;color:#5e5e66">▶ '+L("YouTube / Facebook video embed","ইউটিউব / ফেসবুক ভিডিও")+'</p>');
   else document.execCommand(c,false,null)}});
  var cv=$("#poCv"),cf=$("#poCvF");cv.onclick=function(){cf.click()};cv.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();cf.click()}};
  cf.onchange=function(){var f=cf.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var img=new Image();img.onload=function(){var c=document.createElement("canvas"),w=Math.min(800,img.width),h=Math.round(img.height*w/img.width);c.width=w;c.height=h;c.getContext("2d").drawImage(img,0,0,w,h);p.cover=c.toDataURL("image/jpeg",.7);cv.innerHTML='<img src="'+p.cover+'" alt="">'};img.src=r.result};r.readAsDataURL(f)};
@@ -1406,7 +1424,7 @@ function bindBlog(){
 /* ----- reviews ----- */
 function pgReviews(){
  var pend=S.rv.filter(function(r){return r.st==="pending"}),done=S.rv.filter(function(r){return r.st!=="pending"});
- function card(r){var i=S.rv.indexOf(r);return'<div class="rvw"><div class="row"><b>'+esc(T2(r.nm))+'</b><span class="tag">'+esc(T2(r.ty))+'</span><span class="stars" aria-label="'+N(r.r)+' / '+N(5)+'">'+"★★★★★".slice(0,r.r)+'<span style="color:#d6e1e4">'+"★★★★★".slice(r.r)+'</span></span><span class="sp"></span>'+stChip(r.st)+'</div>'+
+ function card(r){var i=S.rv.indexOf(r);return'<div class="rvw"><div class="row"><b>'+esc(T2(r.nm))+'</b><span class="tag">'+esc(T2(r.ty))+'</span><span class="stars" aria-label="'+N(r.r)+' / '+N(5)+'">'+"★★★★★".slice(0,r.r)+'<span style="color:#dfe6f3">'+"★★★★★".slice(r.r)+'</span></span><span class="sp"></span>'+stChip(r.st)+'</div>'+
   '<p>'+L("[Sample submission. The patient’s own words from the website form appear here.]","[নমুনা জমা। ওয়েবসাইটের ফর্মে রোগীর নিজের লেখা এখানে দেখাবে।]")+'</p>'+
   '<div class="row hint"><span>'+fD(r.d)+'</span><span>· '+L("Phone","ফোন")+' '+N(r.ph)+'</span><span>· ✓ '+L("Consent to publish given","প্রকাশের সম্মতি দেওয়া হয়েছে")+'</span></div>'+
   '<div class="row mt">'+(r.st==="pending"?'<button class="btn sm" data-ap="'+i+'">✓ '+L("Approve","অনুমোদন")+'</button><button class="btn sm d" data-rj="'+i+'">'+L("Reject","বাতিল")+'</button>':(r.st==="approved"?tog("sh"+i,r.show,L("Show on website","ওয়েবসাইটে দেখান"),' data-sh="'+i+'"'):'')+'<span class="sp"></span><button class="btn xs g" data-rs="'+i+'">'+L("Move back to pending","অপেক্ষমাণে ফেরত নিন")+'</button>')+'</div></div>'}
