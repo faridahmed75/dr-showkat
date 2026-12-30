@@ -517,9 +517,9 @@ function pgRx(){
  '<div class="kpi"><span>'+L("Still to see","বাকি আছে")+'</span><b>'+N(today.length-done)+'</b><small>'+L("patients","জন রোগী")+'</small></div></div>'+
  '<div class="card"><div class="row mb"><h3 style="margin:0">'+L("Today’s patients","আজকের রোগী")+'</h3><span class="sp"></span><input class="inp s" id="rxQ" placeholder="'+L("Search name or serial","নাম বা সিরিয়াল খুঁজুন")+'" value="'+esc(UI.rq||"")+'" style="min-width:200px"></div>'+
  '<div class="tw"><table class="t cards"><thead><tr><th>'+L("Serial","সিরিয়াল")+'</th><th>'+L("Patient (fictional)","রোগী (কাল্পনিক)")+'</th><th class="c-hide">'+L("Age · Sex","বয়স · লিঙ্গ")+'</th><th>'+L("Visit","ভিজিট")+'</th><th>'+L("Prescription","প্রেসক্রিপশন")+'</th><th></th></tr></thead><tbody>'+
- (list.map(function(b){var x=rxFor(b.id),ok=x&&x.saved;return'<tr><td class="c-ser"><span class="num">#'+N(b.ser)+'</span></td><td class="c-name">'+NM[b.nm][bn?1:0]+'<br><small>'+f12(b.t)+' · '+chName(b.c,1)+'</small></td><td class="c-hide">'+N(b.age)+' · '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</td><td class="c-st">'+(ok?'<span class="chip st-visited">'+L("Written","লেখা হয়েছে")+'</span>':x?'<span class="chip st-draft">'+L("Draft","খসড়া")+'</span>':'<span class="chip st-pending">'+L("Not yet","এখনো না")+'</span>')+'</td><td class="c-x"><button class="btn xs'+(ok?" o":"")+'" data-rx="'+b.id+'">'+(ok?L("Open","খুলুন"):L("Write","লিখুন"))+'</button>'+(b.rp?' <button class="btn xs g" data-hx="'+b.id+'">'+L("History","ইতিহাস")+'</button>':'')+'</td></tr>'}).join("")||'<tr><td colspan="6" class="empty">'+L("No patients today.","আজ কোনো রোগী নেই।")+'</td></tr>')+
+ (list.map(function(b){var x=rxFor(b.id),ok=x&&x.saved;return'<tr><td class="c-ser"><span class="num">#'+N(b.ser)+'</span></td><td class="c-name">'+esc(NM[b.nm][bn?1:0])+'<br><small>'+f12(b.t)+' · '+chName(b.c,1)+'</small></td><td class="c-hide">'+N(b.age)+' · '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</td><td class="c-st">'+(ok?'<span class="chip st-visited">'+L("Written","লেখা হয়েছে")+'</span>':x?'<span class="chip st-draft">'+L("Draft","খসড়া")+'</span>':'<span class="chip st-pending">'+L("Not yet","এখনো না")+'</span>')+'</td><td class="c-x"><button class="btn xs'+(ok?" o":"")+'" data-rx="'+b.id+'">'+(ok?L("Open","খুলুন"):L("Write","লিখুন"))+'</button>'+(b.rp?' <button class="btn xs g" data-hx="'+b.id+'">'+L("History","ইতিহাস")+'</button>':'')+'</td></tr>'}).join("")||'<tr><td colspan="6" class="empty">'+L("No patients today.","আজ কোনো রোগী নেই।")+'</td></tr>')+
  '</tbody></table></div></div>'+
- (saved.length?'<div class="card mt"><h3>'+L("Recently written","সাম্প্রতিক প্রেসক্রিপশন")+'</h3>'+saved.map(function(x){return'<div class="li"><div class="tx"><b>'+NM[x.nm][bn?1:0]+'</b><small>'+fD(x.d)+' · '+(x.dx.length?x.dx.map(function(c){return dxN(dxI(c))}).join(", "):"—")+'</small></div><button class="btn xs o" data-rx="'+x.bid+'">'+L("Open","খুলুন")+'</button><button class="btn xs g" data-rxp="'+x.bid+'">'+L("Print","প্রিন্ট")+'</button></div>'}).join("")+'</div>':'');
+ (saved.length?'<div class="card mt"><h3>'+L("Recently written","সাম্প্রতিক প্রেসক্রিপশন")+'</h3>'+saved.map(function(x){return'<div class="li"><div class="tx"><b>'+esc(NM[x.nm][bn?1:0])+'</b><small>'+fD(x.d)+' · '+(x.dx.length?x.dx.map(function(c){return dxN(dxI(c))}).join(", "):"—")+'</small></div><button class="btn xs o" data-rx="'+x.bid+'">'+L("Open","খুলুন")+'</button><button class="btn xs g" data-rxp="'+x.bid+'">'+L("Print","প্রিন্ট")+'</button></div>'}).join("")+'</div>':'');
 }
 function histHTML(b){var h=histFor(b);if(!h.length)return'<div class="empty" style="padding:14px">'+L("First visit — no history yet.","প্রথম ভিজিট — আগের কোনো ইতিহাস নেই।")+'</div>';
  return'<div class="tl">'+h.slice().reverse().map(function(v){return'<div class="tli"><b>'+fD(v.d,true)+'</b><div>'+v.dx.map(function(c){return'<span class="tag">'+dxN(dxI(c),1)+'</span>'}).join(" ")+'</div><small>'+v.mc.map(mcN).join(" · ")+(v.sc!=null&&v.sc!==""?' · PHQ-9 '+N(v.sc):'')+'</small></div>'}).join("")+'</div>'}
@@ -534,7 +534,7 @@ function rxEditor(b){
   '<button class="ib" data-mx="'+i+'" aria-label="'+L("Remove","বাদ দিন")+'">✕</button></div>'}).join("");
  return'<div class="row mb"><button class="btn sm g" id="rxBack">‹ '+(b.on?L("Online visits","অনলাইন সাক্ষাৎ"):L("Today’s patients","আজকের রোগী"))+'</button><span class="sp"></span>'+(x.saved?'<span class="saved">'+L("Saved","সেভ হয়েছে")+'</span>':'<span class="dirty">'+L("Draft","খসড়া")+'</span>')+'</div>'+
  '<div class="grid g21"><div class="card">'+
-  '<div class="rxh"><div><b style="font-size:17px">'+NM[b.nm][bn?1:0]+'</b> '+sampleTag()+'<div class="hint">'+N(b.age)+' '+L("yrs","বছর")+' · '+(b.sx==="M"?L("Male","পুরুষ"):L("Female","মহিলা"))+' · '+L("Serial","সিরিয়াল")+' #'+N(b.ser)+' · '+chName(b.c,1)+' · '+fD(b.d)+'</div></div></div>'+
+  '<div class="rxh"><div><b style="font-size:17px">'+esc(NM[b.nm][bn?1:0])+'</b> '+sampleTag()+'<div class="hint">'+N(b.age)+' '+L("yrs","বছর")+' · '+(b.sx==="M"?L("Male","পুরুষ"):L("Female","মহিলা"))+' · '+L("Serial","সিরিয়াল")+' #'+N(b.ser)+' · '+chName(b.c,1)+' · '+fD(b.d)+'</div></div></div>'+
   '<div class="pair mt"><label class="f"><span>'+L("Blood pressure","রক্তচাপ")+'</span><input class="inp" id="rxBp" value="'+esc(x.bp)+'" placeholder="120/80"></label><label class="f"><span>'+L("Weight (kg)","ওজন (কেজি)")+'</span><input class="inp" id="rxWt" value="'+esc(x.wt)+'" inputmode="decimal"></label></div>'+
   '<div class="fl">'+L("Chief complaints","প্রধান সমস্যা")+'</div>'+chips("cc",CCX,x.cc)+'<input class="inp mt" id="rxCt" value="'+esc(x.cct)+'" placeholder="'+L("Other complaints, duration…","অন্যান্য সমস্যা, কতদিন ধরে…")+'">'+
   '<div class="fl">'+L("Diagnosis","রোগ নির্ণয়")+'</div><div class="row" style="gap:6px">'+x.dx.map(function(c,i){return'<span class="tag" style="padding:4px 10px">'+dxN(dxI(c),1)+' <button class="lnk" data-dxx="'+i+'" aria-label="'+L("Remove","বাদ দিন")+'">✕</button></span>'}).join("")+
@@ -554,7 +554,7 @@ function bindRx(){
  if(UI.rxB==null){
   var q=$("#rxQ");if(q)q.oninput=function(){UI.rq=this.value;var p=this.selectionStart;render();var n=$("#rxQ");n.focus();n.setSelectionRange(p,p)};
   $$("[data-rx]").forEach(function(btn){btn.onclick=function(){UI.rxB=+btn.dataset.rx;render();window.scrollTo(0,0)}});
-  $$("[data-hx]").forEach(function(btn){btn.onclick=function(){var b=findB(+btn.dataset.hx);modal('<h3>'+L("History","ইতিহাস")+' — '+NM[b.nm][bn?1:0]+xBtn()+'</h3>'+histHTML(b))}});
+  $$("[data-hx]").forEach(function(btn){btn.onclick=function(){var b=findB(+btn.dataset.hx);modal('<h3>'+L("History","ইতিহাস")+' — '+esc(NM[b.nm][bn?1:0])+xBtn()+'</h3>'+histHTML(b))}});
   return}
  var b=findB(UI.rxB),x=rxFor(b.id);
  function grab(){x.bp=$("#rxBp").value;x.wt=$("#rxWt").value;x.cct=$("#rxCt").value;x.note=$("#rxNt").value;x.fu=+$("#rxFu").value;x.cs=$("#rxCs").checked;var sc=$("#rxSc");if(sc)x.sc=sc.value.replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)});
@@ -570,11 +570,11 @@ function bindRx(){
  $("#rxSave").onclick=function(){grab();if(!x.dx.length){toast(L("Add a diagnosis first","আগে রোগ নির্ণয় যোগ করুন"));return}x.saved=true;if(b.on){onSent(b,x);save();logA("Online prescription sent, #"+b.ser,"অনলাইন প্রেসক্রিপশন পাঠানো হয়েছে, #"+toBn(b.ser));UI.of="end";UI.rxB=null;location.hash="#/online";toast(L("Prescription sent to the patient","প্রেসক্রিপশন রোগীকে পাঠানো হয়েছে"));return}if(b.st!=="visited")b.st="visited";save();logA("Prescription saved for "+NM[b.nm][0],"প্রেসক্রিপশন সেভ: "+NM[b.nm][1]);render();toast(L("Prescription saved to patient history","প্রেসক্রিপশন রোগীর ইতিহাসে সেভ হয়েছে"))};
  $("#rxPrint").onclick=function(){grab();save();printRx(b,x)};
 }
-function printRx(b,x){
+function rxDoc(b,x){
  var c=CH[b.c]||OCH,i=bn?1:0;
  var h='<div class="rxp"><div class="rxp-h"><div><h1>'+L("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন")+'</h1><div>'+L("MBBS, MPH (NIPSOM), MCPS (Psychiatry)","এমবিবিএস, এমপিএইচ (নিপসম), এমসিপিএস (সাইকিয়াট্রি)")+'</div><div>'+L("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ")+'</div><div>'+L("BMDC Reg. No. A46127","বিএমডিসি রেজি. নং A46127")+'</div></div><div style="text-align:right"><b>'+c.n[i]+'</b><div>'+c.a[i]+'</div><div>'+L("Serial","সিরিয়াল")+': '+N(c.p)+'</div></div></div>'+
  '<div class="wm">'+L("DEMO — sample prescription, fictional patient. Not for medical use.","ডেমো — নমুনা প্রেসক্রিপশন, কাল্পনিক রোগী। চিকিৎসায় ব্যবহারযোগ্য নয়।")+'</div>'+
- '<div class="rxp-p"><span>'+L("Name","নাম")+': <b>'+NM[b.nm][i]+'</b></span><span>'+L("Age","বয়স")+': '+N(b.age)+'</span><span>'+L("Sex","লিঙ্গ")+': '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</span><span>'+L("Date","তারিখ")+': '+fD(x.d,true)+'</span></div>'+
+ '<div class="rxp-p"><span>'+L("Name","নাম")+': <b>'+esc(NM[b.nm][i])+'</b></span><span>'+L("Age","বয়স")+': '+N(b.age)+'</span><span>'+L("Sex","লিঙ্গ")+': '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</span><span>'+L("Date","তারিখ")+': '+fD(x.d,true)+'</span></div>'+
  '<div class="rxp-b"><div class="rxp-l">'+(x.bp||x.wt?'<h4>'+L("O/E","পরীক্ষা")+'</h4><div>'+(x.bp?'BP: '+esc(x.bp)+'<br>':'')+(x.wt?L("Wt","ওজন")+': '+esc(x.wt)+' kg':'')+'</div>':'')+
  '<h4>'+L("C/C","প্রধান সমস্যা")+'</h4><div>'+x.cc.map(function(k){return"• "+CCX[k][i]}).join("<br>")+(x.cct?"<br>• "+esc(x.cct):"")+'</div>'+
  '<h4>'+L("Diagnosis","রোগ নির্ণয়")+'</h4><div>'+x.dx.map(function(c){return dxN(dxI(c),1)}).join("<br>")+'</div>'+
@@ -582,8 +582,10 @@ function printRx(b,x){
  '<div class="rxp-r"><div class="rxs">℞</div>'+x.meds.map(function(m,j){return'<div class="rxm"><b>'+N(j+1)+'. '+(esc(m.n)||"["+mcN(m.c)+"]")+'</b><div>'+N(m.dose)+' · '+(m.meal==="b"?L("before meal","খাবারের আগে"):L("after meal","খাবারের পরে"))+' · '+N(m.dur)+' '+L("days","দিন")+'</div></div>'}).join("")+
  (x.adv.length?'<h4>'+L("Advice","পরামর্শ")+'</h4><div>'+x.adv.map(function(k){return"• "+ADV[k][i]}).join("<br>")+'</div>':'')+(x.note?'<div style="margin-top:6px">'+esc(x.note)+'</div>':'')+
  '<h4>'+L("Follow-up","পরবর্তী সাক্ষাৎ")+'</h4><div>'+N(x.fu)+' '+L("weeks later, with this prescription","সপ্তাহ পর, এই প্রেসক্রিপশনসহ")+'</div></div></div>'+
- '<div class="rxp-f"><span>'+L("Emergency: call 999","জরুরি প্রয়োজনে: ৯৯৯")+'</span><span class="sig">'+L("Signature","স্বাক্ষর")+'</span></div></div>';
- $("#printArea").innerHTML=h;var old=document.title;document.title=(bn?"প্রেসক্রিপশন-":"prescription-")+x.d;
+ '<div class="rxp-f"><span>'+L("Emergency: call 999","জরুরি প্রয়োজনে: ৯৯৯")+'</span><span class="sig">'+(b.on?L("Digital signature (sample)","ডিজিটাল স্বাক্ষর (নমুনা)"):L("Signature","স্বাক্ষর"))+'</span></div></div>';
+ return h}
+function printRx(b,x){
+ $("#printArea").innerHTML=rxDoc(b,x);var old=document.title;document.title=(bn?"প্রেসক্রিপশন-":"prescription-")+x.d;
  setTimeout(function(){window.print();document.title=old},60);toast(L("Choose “Save as PDF” in the print window","প্রিন্ট উইন্ডোতে “Save as PDF” বেছে নিন"));
 }
 
@@ -631,7 +633,10 @@ function onNm(b){if(b.ni!=null&&NM[b.ni]&&NM[b.ni][0]===b.nm[0]&&NM[b.ni][1]===b
  var p=[b.nm[0],b.nm[1]];NM.push(p);S.xn=S.xn||[];S.xn.push(p);save();return NM.length-1}
 function onAd(b){return{on:true,id:b.id,d:b.d,c:3,ser:b.ref,t:b.t/60,nm:onNm(b),age:b.age,sx:b.sx,rp:b.vt==="fu"&&!b.u,ph:b.ph,st:b.st==="done"?"visited":"confirmed"}}
 function onFind(id){var b=ONL.find(ONL.get(),id);return b?onAd(b):null}
-function onSent(b,x){ONL.upd(b.id,function(r){r.st="done";r.rx={dx:x.dx.map(function(c){var d=DX[dxI(c)];return[d[1],d[2]]}),meds:x.meds.map(function(m){return{n:m.n,g:MC[m.c]||["",""],dose:m.dose,dur:m.dur,meal:m.meal}}),inv:x.inv.map(function(k){return INV[k]}),adv:x.adv.map(function(k){return ADV[k]}),note:x.note,fu:x.fu}})}
+function onSent(b,x){ONL.upd(b.id,function(r){r.st="done";r.rx={dx:x.dx.map(function(c){var d=DX[dxI(c)];return[d[1],d[2]]}),meds:x.meds.map(function(m){return{n:m.n,g:MC[m.c]||["",""],dose:m.dose,dur:m.dur,meal:m.meal}}),inv:x.inv.map(function(k){return INV[k]}),adv:x.adv.map(function(k){return ADV[k]}),note:x.note,fu:x.fu};r.rxh=onDoc(b,x)})}
+/* the patient gets exactly the document the admin panel prints, in both languages */
+function onDoc(b,x){var k=bn,o={};bn=true;o.bn=rxDoc(b,x);bn=false;o.en=rxDoc(b,x);bn=k;return o}
+function onFill(){ONL.get().bk.forEach(function(b){if(b.st==="done"&&b.rx&&!b.rxh){var x=rxFor(b.id);if(x)ONL.upd(b.id,function(r){r.rxh=onDoc(onAd(b),x)})}})}
 function onTodo(){return ONL.get().bk.filter(function(b){return(b.st==="check"||b.st==="paid")&&b.d>=TODAY}).length}
 function onMsg(b,late){var l=b.link==="demo"?L("(private Google Meet link)","(ব্যক্তিগত Google Meet লিংক)"):b.link;
  return L("Your appointment is confirmed.\n","আপনার অ্যাপয়েন্টমেন্ট নিশ্চিত হয়েছে।\n")+ONL.df(b.d,bn)+", "+ONL.tm(b.t+(late||0),bn)+L("\n\nJoin here 10 minutes before:\n","\n\n১০ মিনিট আগে এই লিংকে ঢুকুন:\n")+l+L("\n\nTap “Ask to join” and wait. Help: ","\n\n“Ask to join” চেপে অপেক্ষা করুন। সাহায্য: ")+N(OCH.p)}
@@ -931,7 +936,10 @@ function bindPages(){
 }
 
 /* ---------- state ---------- */
-var KEY="drs_cms_demo_v1",S;
+/* works under both file names. The online pair keeps its own copy of the data, so the older index.html and admin.html stay as they were. */
+var ONP=/\/onlineadmin(\.html)?$/.test(location.pathname),KEY=ONP?"drs_cms_demo_v1_online":"drs_cms_demo_v1",S;
+if(ONP)try{var k0=localStorage.getItem("drs_cms_demo_v1"),s0=k0&&JSON.parse(k0);if(s0&&!localStorage.getItem(KEY))localStorage.setItem(KEY,k0);
+ if(s0&&s0.pgv===4){s0.pg=s0.pg.filter(function(p){return p.id!=="online"});s0.pg.forEach(function(p){p.secs=p.secs.filter(function(k){return k!=="online"})});s0.pgv=3;localStorage.setItem("drs_cms_demo_v1",JSON.stringify(s0))}}catch(e){}
 function seed(){var cp=seedCamps();return{v:1,pgv:4,pov:2,pg:seedPages(),day:TODAY,bk:genBookings(),ct:seedContent(),po:seedPosts(),rv:seedReviews(),seo:seedSeo(),so:seedSocial(),us:seedUsers(),log:[],rx:[],ev:cp.ev,rg:cp.rg}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
@@ -1077,7 +1085,7 @@ function pgDashboard(){
  '</div>'+
  '<div class="grid g2 mt">'+
   '<div class="card"><div class="row"><h3>'+L("Next patients today","আজকের পরবর্তী রোগী")+'</h3><span class="sp"></span><a class="btn sm o" href="#/bookings">'+L("Open list","তালিকা খুলুন")+'</a></div>'+
-   (next.length?next.map(function(b){return'<div class="li"><span class="num" style="width:34px;font-weight:800;color:var(--pri2)">#'+N(b.ser)+'</span><div class="tx"><b>'+NM[b.nm][bn?1:0]+'</b><small>'+f12(b.t)+' · '+chName(b.c,1)+'</small></div>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</div>'}).join(""):'<div class="empty">'+L("No more patients waiting today.","আজ আর কোনো রোগী অপেক্ষায় নেই।")+'</div>')+'</div>'+
+   (next.length?next.map(function(b){return'<div class="li"><span class="num" style="width:34px;font-weight:800;color:var(--pri2)">#'+N(b.ser)+'</span><div class="tx"><b>'+esc(NM[b.nm][bn?1:0])+'</b><small>'+f12(b.t)+' · '+chName(b.c,1)+'</small></div>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</div>'}).join(""):'<div class="empty">'+L("No more patients waiting today.","আজ আর কোনো রোগী অপেক্ষায় নেই।")+'</div>')+'</div>'+
   '<div class="card"><h3>'+L("Needs your attention","আপনার মনোযোগ দরকার")+'</h3>'+
    (function(){var up=S.ev.filter(function(e){return e.d>=TODAY}).sort(function(a,c){return a.d<c.d?-1:1})[0],rxd=S.rx.filter(function(x){return x.saved&&x.d===TODAY}).length;return(up?'<div class="li"><span>⛺</span><div class="tx"><b>'+esc(T2(up.t))+'</b><small>'+fD(up.d)+' · '+N(rgOf(up.id).length)+' / '+N(up.cap)+' '+L("registered","নিবন্ধিত")+'</small></div><a class="btn xs o" href="#/camps">'+L("Open","খুলুন")+'</a></div>':'')+(ROLE==="doc"?'<div class="li"><span>℞</span><div class="tx"><b>'+N(rxd)+' '+L("prescriptions written today","টি প্রেসক্রিপশন আজ লেখা হয়েছে")+'</b></div><a class="btn xs o" href="#/rx">'+L("Open","খুলুন")+'</a></div>':'')})()+'<div class="li"><span>🎥</span><div class="tx"><b>'+N(onTodo())+' '+L("online bookings to check or confirm","টি অনলাইন বুকিং যাচাই বা নিশ্চিত করা বাকি")+'</b></div><a class="btn xs o" href="#/online">'+L("Open","খুলুন")+'</a></div><div class="li"><span>⭐</span><div class="tx"><b>'+N(pend)+' '+L("reviews waiting for approval","টি রিভিউ অনুমোদনের অপেক্ষায়")+'</b></div><a class="btn xs o" href="#/reviews">'+L("Review","দেখুন")+'</a></div>'+
    '<div class="li"><span>📝</span><div class="tx"><b>'+N(S.po.filter(function(p){return p.st==="draft"}).length)+' '+L("blog drafts","টি ব্লগ খসড়া")+'</b></div><a class="btn xs o" href="#/blog">'+L("Open","খুলুন")+'</a></div>'+
@@ -1090,7 +1098,7 @@ function bkFiltered(){var q=UI.q.trim().toLowerCase();return S.bk.filter(functio
 function pgBookings(){
  var list=bkFiltered(),dayAll=bkOn(UI.day,UI.ch),cnt={};["pending","confirmed","visited","noshow","cancelled"].forEach(function(s){cnt[s]=dayAll.filter(function(b){return b.st===s}).length});
  var opts=[["all",L("All","সব")],["pending",L("Pending","অপেক্ষমাণ")],["confirmed",L("Confirmed","নিশ্চিত")],["visited",L("Visited","দেখানো হয়েছে")],["noshow",L("No-show","আসেননি")],["cancelled",L("Cancelled","বাতিল")]];
- var rows=list.map(function(b){return'<tr><td class="c-ser"><span class="num">#'+N(b.ser)+'</span></td><td class="c-name">'+NM[b.nm][bn?1:0]+'<br><small>'+f12(b.t)+(UI.ch<0?' · '+chName(b.c,1):'')+'</small></td>'+
+ var rows=list.map(function(b){return'<tr><td class="c-ser"><span class="num">#'+N(b.ser)+'</span></td><td class="c-name">'+esc(NM[b.nm][bn?1:0])+'<br><small>'+f12(b.t)+(UI.ch<0?' · '+chName(b.c,1):'')+'</small></td>'+
   '<td class="c-hide">'+N(b.age)+' · '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</td><td class="c-hide">'+srcL(b.src)+'</td><td class="c-hide">'+N(b.ph)+'</td>'+
   '<td class="c-st">'+stChip(b.st)+'</td><td class="c-x"><select class="inp s" data-bst="'+b.id+'" aria-label="'+L("Change status","স্ট্যাটাস পরিবর্তন")+'">'+opts.slice(1).map(function(o){return'<option value="'+o[0]+'"'+(o[0]===b.st?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'+(b.st!=="visited"&&b.st!=="cancelled"?' <button class="btn xs" data-vis="'+b.id+'">✓ '+L("Visited","এসেছেন")+'</button>':'')+'</td></tr>'}).join("");
  return'<p class="lead">'+L("The assistant opens this list each chamber day, confirms serials and downloads the PDF for the desk.","চেম্বারের দিনে সহকারী এই তালিকা খুলে সিরিয়াল নিশ্চিত করবেন ও ডেস্কের জন্য পিডিএফ নামাবেন।")+'</p>'+
@@ -1123,7 +1131,7 @@ function printList(){
  chs.forEach(function(c){var l=list.filter(function(b){return b.c===c});if(!l.length)return;
   h+='<div style="page-break-inside:avoid;margin-bottom:18px"><h1>'+L("Booking list","বুকিং তালিকা")+' — '+chName(c)+'</h1><div>'+L("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন")+' · '+fD(UI.day,true)+' · '+L("Serial phone","সিরিয়াল নম্বর")+': '+N(CH[c].p)+'</div><div class="wm">'+L("DEMO — sample data, fictional patients","ডেমো — নমুনা ডেটা, কাল্পনিক রোগী")+'</div>'+
   '<table><thead><tr><th>'+L("Serial","সিরিয়াল")+'</th><th>'+L("Time","সময়")+'</th><th>'+L("Patient","রোগী")+'</th><th>'+L("Age/Sex","বয়স/লিঙ্গ")+'</th><th>'+L("Visit","ভিজিট")+'</th><th>'+L("Phone","ফোন")+'</th><th>'+L("Status","স্ট্যাটাস")+'</th><th style="width:22%">'+L("Notes","নোট")+'</th></tr></thead><tbody>'+
-  l.map(function(b){return'<tr><td>'+N(b.ser)+'</td><td>'+f12(b.t)+'</td><td>'+NM[b.nm][bn?1:0]+'</td><td>'+N(b.age)+' / '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+(b.rp?L("Repeat","পুরাতন"):L("New","নতুন"))+'</td><td>'+N(b.ph)+'</td><td>'+stChip(b.st).replace(/<[^>]+>/g,"")+'</td><td></td></tr>'}).join("")+'</tbody></table><div style="margin-top:6px">'+L("Total","মোট")+': '+N(l.length)+'</div></div>'});
+  l.map(function(b){return'<tr><td>'+N(b.ser)+'</td><td>'+f12(b.t)+'</td><td>'+esc(NM[b.nm][bn?1:0])+'</td><td>'+N(b.age)+' / '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+(b.rp?L("Repeat","পুরাতন"):L("New","নতুন"))+'</td><td>'+N(b.ph)+'</td><td>'+stChip(b.st).replace(/<[^>]+>/g,"")+'</td><td></td></tr>'}).join("")+'</tbody></table><div style="margin-top:6px">'+L("Total","মোট")+': '+N(l.length)+'</div></div>'});
  if(!h){toast(L("Nothing to print for this day.","এই দিনে প্রিন্ট করার মতো কিছু নেই।"));return}
  $("#printArea").innerHTML=h;var old=document.title;document.title=(bn?"বুকিং-তালিকা-":"booking-list-")+UI.day;
  setTimeout(function(){window.print();document.title=old},60);
@@ -1424,12 +1432,13 @@ function render(){
  document.body.classList.toggle("bn",bn);document.documentElement.lang=bn?"bn":"en";demoBar();
  document.title=L("Demo CMS | Dr. Md. Showkat Ali Khan","ডেমো সিএমএস | ডাঃ মোঃ শওকত আলী খাঁন");
  var root=$("#root");
- if(!ROLE){root.innerHTML=login();bindLogin();return}
+ if(!ROLE){root.innerHTML=login();bindLogin();webL();return}
  if(!PAGES[route])route="dashboard";
  var ok=allowed(route),p=PAGES[route];
  root.innerHTML=shell(ok?p[0]():locked(),route);
- bindShell();if(ok&&p[1])p[1]();
+ bindShell();if(ok&&p[1])p[1]();webL();
 }
+function webL(){if(ONP)$$('a[href^="index.html"]').forEach(function(x){x.setAttribute("href",x.getAttribute("href").replace("index.html","online.html"))})}
 function bindLogin(){
  $("#lb").onclick=function(){bn=!bn;render()};
  $$("[data-lr]").forEach(function(b){b.onclick=function(){UI.lr=b.dataset.lr;render()}});
@@ -1456,7 +1465,7 @@ window.addEventListener("storage",function(e){if(e.key!==ONL.KEY)return;var o=ON
  if(nw)toast(L("New online booking received","নতুন অনলাইন বুকিং এসেছে"))});
 window.addEventListener("beforeunload",function(e){if(UI.dirty){e.preventDefault();e.returnValue=""}});
 window.addEventListener("afterprint",function(){$("#printArea").innerHTML=""});
-render();
+onFill();render();
 })();
 </script>
 </body>
