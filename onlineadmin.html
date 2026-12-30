@@ -321,6 +321,23 @@ body.bn .onr ol{list-style-type:bengali}
 .pgm thead th:first-child{position:sticky;left:0;z-index:2}
 .pgm input{width:18px;height:18px;accent-color:var(--pri);cursor:pointer}
 .pgm tr:last-child>*{border-bottom:0}
+
+/* patient details, BMI, private fields */
+.ptg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:end}.ptg .wide{grid-column:1/-1}
+.htf{font-size:13px;font-weight:600;margin-bottom:12px}.htl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.hu{display:inline-flex;background:var(--soft);border-radius:999px;padding:2px}.hu button{border:0;background:transparent;border-radius:999px;padding:3px 9px;font:inherit;font-size:12px;color:var(--mut);cursor:pointer}.hu button[aria-pressed=true]{background:var(--card);color:var(--pri2);box-shadow:0 1px 4px rgba(54,68,81,.18)}
+.hft,.hcm{display:flex;align-items:center;gap:6px}.hft[hidden],.hcm[hidden]{display:none}.hft i,.hcm i{font-style:normal;font-weight:500;color:var(--mut)}.hft .inp,.hcm .inp{min-width:0;flex:1;width:100%}
+.bm-u{background:#dcebf7;color:#1d5078}.bm-n{background:var(--okb);color:var(--ok)}.bm-o{background:var(--warnb);color:var(--warn)}.bm-h{background:var(--badb);color:var(--bad)}
+.bmn{font-size:30px;line-height:1.15;color:var(--pri2)}.bmx.e .bmn{color:var(--mut)}
+.bmb{display:flex;gap:2px;position:relative;margin-top:14px}.bmb i{height:10px}.bmb i:first-child{border-radius:9px 0 0 9px}.bmb i:nth-child(4){border-radius:0 9px 9px 0}
+.bmb i.bm-u{background:#7fb2d9}.bmb i.bm-n{background:#4fb287}.bmb i.bm-o{background:#e2a83a}.bmb i.bm-h{background:#d9695f}
+.bmb u{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;border-radius:4px;background:var(--ink);box-shadow:0 0 0 2px var(--card)}
+.bmt{position:relative;height:18px;margin:6px 0 8px;font-size:11.5px;color:var(--mut)}.bmt span{position:absolute;transform:translateX(-50%)}
+.bml{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-top:1px solid var(--line)}.bml span{color:var(--mut)}.bml b{text-align:right}
+.bms{font-size:14px;min-height:0}.bmc{padding:14px 16px;margin-bottom:14px}.bmh{display:block;font-size:13px;margin-bottom:2px}
+.lkb{border:1.5px dashed #b9a7cc;background:#faf7fc;border-radius:16px;padding:14px 16px;margin:16px 0}.lkh{display:flex;gap:8px;align-items:center;color:#5f3f80;font-size:14.5px;margin-bottom:8px}.lkb .hint{margin:0 0 4px}
+@media(max-width:420px){.lkb .ptg{grid-template-columns:1fr}}
+.bmp>*{min-width:0}
 </style>
 </head>
 <body class="bn">
@@ -524,8 +541,126 @@ function pgRx(){
 function histHTML(b){var h=histFor(b);if(!h.length)return'<div class="empty" style="padding:14px">'+L("First visit — no history yet.","প্রথম ভিজিট — আগের কোনো ইতিহাস নেই।")+'</div>';
  return'<div class="tl">'+h.slice().reverse().map(function(v){return'<div class="tli"><b>'+fD(v.d,true)+'</b><div>'+v.dx.map(function(c){return'<span class="tag">'+dxN(dxI(c),1)+'</span>'}).join(" ")+'</div><small>'+v.mc.map(mcN).join(" · ")+(v.sc!=null&&v.sc!==""?' · PHQ-9 '+N(v.sc):'')+'</small></div>'}).join("")+'</div>'}
 function chips(name,arr,sel){return'<div class="chips">'+arr.map(function(a,i){return'<label class="chp"><input type="checkbox" data-'+name+'="'+i+'"'+(sel.indexOf(i)>=0?" checked":"")+'><span>'+a[bn?1:0]+'</span></label>'}).join("")+'</div>'}
+/* ---------- patient details, BMI and private notes ----------
+   S.pt[booking id] holds what the assistant or doctor typed. It stays in the admin data only:
+   it is never written to the shared online data, and rxDoc() prints only bp, pu, ht, wt and ad. */
+function ptOf(id){return(S.pt&&S.pt[id])||null}
+function enD(v){return String(v==null?"":v).replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)})}
+function num(v){var s=enD(v).trim().replace(",",".");return/^\d+(\.\d+)?$/.test(s)?s:""}
+function r1(n){return Math.round(n*10)/10}
+function ftIn(cm){var t=Math.round(cm/2.54);return[Math.floor(t/12),t%12]}
+function htTxt(cm){if(!num(cm))return"";var f=ftIn(+cm);return N(cm)+" "+L("cm","সেমি")+" ("+N(f[0])+"′"+N(f[1])+"″)"}
+function bmiV(ht,wt){var h=+num(ht),w=+num(wt);return h>=50&&h<=250&&w>=2&&w<=400?r1(w/(h*h/1e4)):null}
+/* Asian adult ranges: under 18.5 / 18.5-22.9 / 23-27.4 / 27.5 and over (WHO expert consultation, Lancet 2004). The doctor approves the ranges and words. */
+var BMA=[[18.5,bi("Underweight","ওজন কম"),"u"],[23,bi("Healthy range","স্বাভাবিক ওজন"),"n"],[27.5,bi("Overweight (raised risk)","ওজন বেশি (ঝুঁকি বেশি)"),"o"],[999,bi("Obese range (high risk)","স্থূলতা (উচ্চ ঝুঁকি)"),"h"]],
+ BMW=[[18.5,bi("Underweight","ওজন কম")],[25,bi("Normal","স্বাভাবিক")],[30,bi("Overweight","ওজন বেশি")],[999,bi("Obese","স্থূলতা")]];
+function bmC(t,v){for(var i=0;i<t.length;i++)if(v<t[i][0])return t[i]}
+function bmiShort(ht,wt,age){var v=bmiV(ht,wt);if(v==null)return"";var c=bmC(BMA,v);return'<b>BMI '+N(v.toFixed(1))+'</b>'+(age>=19?' <span class="chip bm-'+c[2]+'">'+T2(c[1])+'</span>':' <span class="hint">'+L("Under 19: use the BMI-for-age chart","১৯ বছরের কম: বয়সভিত্তিক BMI চার্ট দেখুন")+'</span>')}
+function bmiBox(ht,wt,age){
+ var v=bmiV(ht,wt);
+ if(v==null)return'<div class="bmx e"><b class="bmn">—</b><div class="hint">'+(num(ht)&&num(wt)?L("Please check the height and weight.","উচ্চতা ও ওজন আবার দেখুন।"):L("Enter height and weight to see the BMI.","BMI দেখতে উচ্চতা ও ওজন লিখুন।"))+'</div></div>';
+ var c=bmC(BMA,v),h2=Math.pow(+num(ht)/100,2),sub='<div class="hint">'+htTxt(num(ht))+' · '+N(num(wt))+' '+L("kg","কেজি")+'</div>';
+ if(!(age>=19))return'<div class="bmx"><div class="row"><b class="bmn">'+N(v.toFixed(1))+'</b><span class="hint">kg/m²</span></div>'+sub+'<div class="note y mt" style="font-size:12.5px">'+(age>0?L("Under 19: adult ranges do not apply. Please use the WHO BMI-for-age chart (5 to 19 years).","১৯ বছরের কম: বড়দের মাপ প্রযোজ্য নয়। WHO-এর বয়সভিত্তিক BMI চার্ট (৫ থেকে ১৯ বছর) দেখুন।"):L("Write the age to see the range.","ওজনের ধরন দেখতে বয়স লিখুন।"))+'</div></div>';
+ return'<div class="bmx"><div class="row"><b class="bmn">'+N(v.toFixed(1))+'</b><span class="hint">kg/m²</span><span class="sp"></span><span class="chip bm-'+c[2]+'">'+T2(c[1])+'</span></div>'+sub+
+  '<div class="bmb" aria-hidden="true"><i style="flex:3.5" class="bm-u"></i><i style="flex:4.5" class="bm-n"></i><i style="flex:4.5" class="bm-o"></i><i style="flex:7.5" class="bm-h"></i><u style="left:'+Math.max(1,Math.min(99,(v-15)*5))+'%"></u></div>'+
+  '<div class="bmt" aria-hidden="true">'+[[17.5,18.5],[40,23],[62.5,27.5]].map(function(t){return'<span style="left:'+t[0]+'%">'+N(t[1])+'</span>'}).join("")+'</div>'+
+  '<div class="bml"><span>'+L("Healthy weight for this height","এই উচ্চতায় স্বাভাবিক ওজন")+'</span><b>'+N(Math.ceil(18.5*h2))+'–'+N(Math.floor(22.9*h2))+' '+L("kg","কেজি")+'</b></div>'+
+  '<div class="bml"><span>'+L("By WHO international ranges","WHO আন্তর্জাতিক মাপে")+'</span><b>'+T2(bmC(BMW,v)[1])+'</b></div></div>'}
+
+/* choice lists for the fields that are not printed */
+var PTL={
+ oc:[["student",bi("Student","শিক্ষার্থী")],["service",bi("Service","চাকরি")],["business",bi("Business","ব্যবসা")],["farmer",bi("Farmer","কৃষক")],["home",bi("Homemaker","গৃহিণী")],["labour",bi("Day labourer","দিনমজুর")],["abroad",bi("Works abroad","প্রবাসী")],["retired",bi("Retired","অবসরপ্রাপ্ত")],["none",bi("No work now","বর্তমানে কাজ নেই")],["other",bi("Other","অন্যান্য")]],
+ ed:[["none",bi("No schooling","পড়াশোনা করেননি")],["primary",bi("Primary","প্রাথমিক")],["secondary",bi("Secondary","মাধ্যমিক")],["higher_secondary",bi("Higher secondary","উচ্চ মাধ্যমিক")],["graduate",bi("Graduate or above","স্নাতক বা তার বেশি")]],
+ ms:[["single",bi("Single","অবিবাহিত")],["married",bi("Married","বিবাহিত")],["separated",bi("Separated or divorced","আলাদা বা তালাকপ্রাপ্ত")],["widowed",bi("Widowed","বিধবা বা বিপত্নীক")]],
+ ar:[["rural",bi("Village","গ্রাম")],["town",bi("Town","উপজেলা বা জেলা শহর")],["city",bi("City","বড় শহর")]],
+ du:[["under_1m",bi("Less than 1 month","১ মাসের কম")],["1_6m",bi("1 to 6 months","১ থেকে ৬ মাস")],["6_24m",bi("6 months to 2 years","৬ মাস থেকে ২ বছর")],["2_5y",bi("2 to 5 years","২ থেকে ৫ বছর")],["over_5y",bi("More than 5 years","৫ বছরের বেশি")]],
+ fh:[["no",bi("No","নেই")],["yes",bi("Yes","আছে")],["unknown",bi("Not known","জানা নেই")]],
+ su:[["none",bi("None","নেই")],["tobacco",bi("Tobacco only","শুধু তামাক")],["other",bi("Other substances","অন্যান্য মাদক")],["past",bi("In the past","আগে ছিল")]],
+ tx:[["none",bi("First treatment","এটাই প্রথম চিকিৎসা")],["doctor",bi("Treated by a doctor before","আগে ডাক্তার দেখিয়েছেন")],["hospital",bi("Admitted before","আগে ভর্তি ছিলেন")],["other",bi("Healer or other","কবিরাজ বা অন্যান্য")]],
+ mt:[["regular",bi("Takes regularly","নিয়মিত খান")],["misses",bi("Sometimes misses","মাঝে মাঝে বাদ যায়")],["stopped",bi("Stopped","বন্ধ করেছেন")],["na",bi("Not on medicine","ওষুধ চলছে না")]],
+ sr:[["none",bi("No concern now","এখন আশঙ্কা নেই")],["past",bi("In the past","আগে ছিল")],["now",bi("Present, needs a plan","এখন আছে, ব্যবস্থা দরকার")]]};
+var PTB=["oc","ed","ms","ar","al","cm","oi"],PTD=["du","fh","su","tx","mt","sr","pn"],PTR=["oc","ed","ms","ar","du","fh","su","tx","mt"],
+ PTN={oc:bi("Occupation","পেশা"),ed:bi("Education","শিক্ষা"),ms:bi("Marital status","বৈবাহিক অবস্থা"),ar:bi("Lives in","বসবাস"),al:bi("Allergies","অ্যালার্জি"),cm:bi("Medicines taken now","এখন যে ওষুধ খান"),oi:bi("Other illnesses","অন্যান্য রোগ"),du:bi("Length of illness","কতদিনের অসুস্থতা"),fh:bi("Mental illness in family","পরিবারে মানসিক রোগ"),su:bi("Substance use","মাদক বা তামাক ব্যবহার"),tx:bi("Earlier treatment","আগের চিকিৎসা"),mt:bi("Takes medicine regularly?","নিয়মিত ওষুধ খান?"),sr:bi("Self-harm risk","নিজের ক্ষতি করার ঝুঁকি"),pn:bi("Doctor’s private note","ডাক্তারের নিজস্ব নোট")};
+function ptF(k,p){var v=(p&&p[k])||"",l='<label class="f"><span>'+T2(PTN[k])+'</span>';
+ return PTL[k]?l+'<select class="inp" data-pt="'+k+'"><option value="">'+L("Not asked","জিজ্ঞেস করা হয়নি")+'</option>'+PTL[k].map(function(o){return'<option value="'+o[0]+'"'+(o[0]===v?" selected":"")+'>'+T2(o[1])+'</option>'}).join("")+'</select></label>':
+ k==="pn"?'<label class="f wide"><span>'+T2(PTN[k])+'</span><textarea class="inp" data-pt="pn">'+esc(v)+'</textarea></label>':l+'<input class="inp" data-pt="'+k+'" value="'+esc(v)+'"></label>'}
+/* pf: id prefix, so the same fields work in the form, the prescription and the calculator */
+function htF(pf,cm){var u=UI.hu||"ft",f=num(cm)?ftIn(+cm):["",""];
+ return'<div class="f htf"><span class="htl">'+L("Height","উচ্চতা")+'<span class="hu">'+[["ft",L("ft, in","ফুট, ইঞ্চি")],["cm",L("cm","সেমি")]].map(function(o){return'<button type="button" data-hu="'+o[0]+'" aria-pressed="'+(u===o[0])+'">'+o[1]+'</button>'}).join("")+'</span></span>'+
+ '<input type="hidden" id="'+pf+'Ht" value="'+esc(num(cm))+'"><span class="hft"'+(u==="ft"?"":" hidden")+'><input class="inp" id="'+pf+'Hf" inputmode="numeric" value="'+N(f[0])+'" placeholder="'+N(5)+'" aria-label="'+L("Height, feet","উচ্চতা, ফুট")+'"><i>'+L("ft","ফুট")+'</i><input class="inp" id="'+pf+'Hi" inputmode="numeric" value="'+N(f[1])+'" placeholder="'+N(4)+'" aria-label="'+L("Height, inches","উচ্চতা, ইঞ্চি")+'"><i>'+L("in","ইঞ্চি")+'</i></span>'+
+ '<span class="hcm"'+(u==="cm"?"":" hidden")+'><input class="inp" id="'+pf+'Hc" inputmode="decimal" value="'+esc(N(num(cm)))+'" placeholder="'+N(163)+'" aria-label="'+L("Height, cm","উচ্চতা, সেমি")+'"><i>'+L("cm","সেমি")+'</i></span></div>'}
+function wtF(pf,v){return'<label class="f"><span>'+L("Weight (kg)","ওজন (কেজি)")+'</span><input class="inp" id="'+pf+'Wt" value="'+esc(N(v||""))+'" inputmode="decimal" placeholder="'+N(60)+'"></label>'}
+function bindBmi(pf,box,cb){
+ var H=$("#"+pf+"Ht"),f=$("#"+pf+"Hf"),i=$("#"+pf+"Hi"),c=$("#"+pf+"Hc"),w=$("#"+pf+"Wt"),root=H.parentNode;
+ function up(){cb(num(H.value),num(w.value))}
+ f.oninput=i.oninput=function(){var a=num(f.value),b=num(i.value);H.value=a?r1((+a*12+(+b||0))*2.54):"";c.value=N(H.value);up()};
+ c.oninput=function(){H.value=num(c.value);var t=H.value?ftIn(+H.value):["",""];f.value=N(t[0]);i.value=N(t[1]);up()};
+ w.oninput=up;
+ $$("[data-hu]",root).forEach(function(b){b.onclick=function(){UI.hu=b.dataset.hu;$$("[data-hu]",root).forEach(function(x){x.setAttribute("aria-pressed",x===b)});root.querySelector(".hft").hidden=UI.hu!=="ft";root.querySelector(".hcm").hidden=UI.hu!=="cm"}});
+ up()}
+function ptBad(ht,wt){return ht&&(+ht<50||+ht>250)?L("Please check the height","উচ্চতা আবার দেখুন"):wt&&(+wt<2||+wt>400)?L("Please check the weight","ওজন আবার দেখুন"):""}
+function lockT(t){return'<div class="lkh"><span aria-hidden="true">🔒</span><b>'+t+'</b></div>'}
+
+/* the form for the assistant (bookings and online visits) */
+function ptForm(b){
+ var x=rxFor(b.id),p=ptOf(b.id)||{},doc=ROLE==="doc";
+ if(x&&x.saved&&!doc){toast(L("The prescription is already written. Ask the doctor to change it.","প্রেসক্রিপশন লেখা হয়ে গেছে। পরিবর্তন করতে ডাক্তারকে বলুন।"));return}
+ modal('<h3>'+L("Patient details","রোগীর তথ্য")+xBtn()+'</h3><p class="hint" style="margin-top:0"><b>'+esc(NM[b.nm][bn?1:0])+'</b> · #'+N(b.ser)+' · '+chName(b.c,1)+' · '+fD(b.d)+(b.on?'<br>'+L("Online visit: ask the patient for height and weight by phone.","অনলাইন সাক্ষাৎ: উচ্চতা ও ওজন রোগীর কাছ থেকে ফোনে জেনে নিন।"):"")+'</p>'+
+ '<div class="fl" style="margin-top:4px">'+L("Fills in the prescription","প্রেসক্রিপশনে নিজে নিজে বসবে")+'</div><div class="ptg">'+
+ '<label class="f"><span>'+L("Age","বয়স")+'</span><input class="inp" id="ptAge" inputmode="numeric" value="'+N(b.age)+'"></label><label class="f"><span>'+L("Sex","লিঙ্গ")+'</span><select class="inp" id="ptSx"><option value="M">'+L("Male","পুরুষ")+'</option><option value="F"'+(b.sx==="F"?" selected":"")+'>'+L("Female","মহিলা")+'</option></select></label>'+
+ htF("pt",p.ht)+wtF("pt",p.wt)+
+ '<label class="f"><span>'+L("Blood pressure","রক্তচাপ")+'</span><input class="inp" id="ptBp" value="'+esc(N(p.bp||""))+'" placeholder="'+N("120/80")+'"></label><label class="f"><span>'+L("Pulse (per minute)","নাড়ি (মিনিটে)")+'</span><input class="inp" id="ptPu" inputmode="numeric" value="'+esc(N(p.pu||""))+'" placeholder="'+N(72)+'"></label>'+
+ '<label class="f wide"><span>'+L("Address","ঠিকানা")+'</span><input class="inp" id="ptAd" value="'+esc(p.ad||"")+'" placeholder="'+L("Area, upazila, district","এলাকা, উপজেলা, জেলা")+'"></label></div>'+
+ '<div class="card bmc" id="ptBmi"></div>'+
+ '<div class="lkb">'+lockT(L("Not printed on the patient’s prescription","রোগীর প্রেসক্রিপশনে ছাপা হয় না"))+'<div class="ptg">'+PTB.map(function(k){return ptF(k,p)}).join("")+'</div></div>'+
+ '<div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn" id="ptOk">'+L("Save patient details","রোগীর তথ্য সেভ করুন")+'</button></div>',1);
+ var ag=$("#ptAge"),show=function(h,w){$("#ptBmi").innerHTML='<b class="bmh">BMI</b>'+bmiBox(h,w,+num(ag.value))};
+ bindBmi("pt",0,show);ag.oninput=function(){show(num($("#ptHt").value),num($("#ptWt").value))};
+ $("#ptOk").onclick=function(){
+  var age=+num(ag.value),h=num($("#ptHt").value),w=num($("#ptWt").value),e=!(age>0&&age<120)?L("Write the age","বয়স লিখুন"):$("#ptWt").value.trim()&&!w?L("Please check the weight","ওজন আবার দেখুন"):ptBad(h,w);if(e){toast(e);return}
+  var q=S.pt[b.id]||(S.pt[b.id]={}),sx=$("#ptSx").value;
+  q.ht=h;q.wt=w;q.bp=enD($("#ptBp").value).trim();q.pu=num($("#ptPu").value);q.ad=$("#ptAd").value.trim();$$("#ov [data-pt]").forEach(function(i){q[i.dataset.pt]=i.value.trim()});q.by=ROLE;q.v=(q.v||0)+1;
+  if(b.on)ONL.upd(b.id,function(r){r.age=age;r.sx=sx});else{b.age=age;b.sx=sx}
+  save();closeModal();logA("Patient details saved, #"+b.ser,"রোগীর তথ্য সেভ হয়েছে, #"+toBn(b.ser));render();toast(L("Saved. The prescription is filled in for the doctor.","সেভ হয়েছে। ডাক্তারের প্রেসক্রিপশনে তথ্য বসে গেছে।"))}}
+function ptBtn(b){var p=ptOf(b.id);return'<button class="btn xs '+(p?"g":"o")+'" data-ptb="'+b.id+'">'+(p?"✓ ":"")+L("Patient details","রোগীর তথ্য")+'</button>'}
+function bindPt(){$$("[data-ptb]").forEach(function(e){e.onclick=function(){var b=findB(+e.dataset.ptb);if(b)ptForm(b)}})}
+
+/* prescription side: copy in what the assistant saved, until the prescription is signed */
+var PTV=["bp","wt","ht","pu","ad"];
+function ptFill(b,x){var p=ptOf(b.id);x.age=b.age;x.sx=b.sx;PTV.forEach(function(k){if(x[k]==null)x[k]=""});
+ if(p&&!x.saved&&(p.v||0)>(x.pv||0)){PTV.forEach(function(k){x[k]=p[k]||""});x.pv=p.v}}
+function ptGrab(b,x){var n={bp:enD($("#rxBp").value).trim(),wt:num($("#rxWt").value),ht:num($("#rxHt").value),pu:num($("#rxPu").value),ad:$("#rxAd").value.trim()},q=ptOf(b.id)||{},ch=false;
+ PTV.forEach(function(k){if(x[k]!==n[k]){x[k]=n[k];q[k]=n[k];ch=true}});
+ $$(".rxpv [data-pt]").forEach(function(i){var k=i.dataset.pt,v=i.value.trim();if((q[k]||"")!==v){q[k]=v;ch=true}});
+ if(ch)S.pt[b.id]=q}
+function ptRx(b,x){var p=ptOf(b.id);
+ return(p&&p.by==="pa"?'<div class="mt"><span class="saved">✓ '+L("Filled in by the assistant","সহকারী তথ্য দিয়েছেন")+'</span></div>':"")+
+ '<div class="ptg mt">'+htF("rx",x.ht)+wtF("rx",x.wt)+'<label class="f"><span>'+L("Blood pressure","রক্তচাপ")+'</span><input class="inp" id="rxBp" value="'+esc(N(x.bp))+'" placeholder="'+N("120/80")+'"></label><label class="f"><span>'+L("Pulse (per minute)","নাড়ি (মিনিটে)")+'</span><input class="inp" id="rxPu" inputmode="numeric" value="'+esc(N(x.pu))+'" placeholder="'+N(72)+'"></label>'+
+ '<label class="f wide"><span>'+L("Address","ঠিকানা")+'</span><input class="inp" id="rxAd" value="'+esc(x.ad)+'"></label></div><div id="rxBmS" class="bms"></div>'}
+function ptPriv(b){var p=ptOf(b.id);
+ return'<div class="lkb rxpv">'+lockT(L("Private: not on the patient’s prescription","গোপনীয়: রোগীর প্রেসক্রিপশনে থাকে না"))+'<p class="hint">'+L("For your own record and research. The patient does not see these on screen, in print or in the PDF.","আপনার নিজের রেকর্ড ও গবেষণার জন্য। রোগী এগুলো স্ক্রিনে, প্রিন্টে বা পিডিএফে দেখেন না।")+'</p>'+
+ '<div class="fl">'+L("Background","পরিচিতিমূলক তথ্য")+'</div><div class="ptg">'+PTB.map(function(k){return ptF(k,p)}).join("")+'</div>'+
+ '<div class="fl">'+L("Only the doctor sees these","শুধু ডাক্তার দেখেন")+'</div><div class="ptg">'+PTD.map(function(k){return ptF(k,p)}).join("")+'</div></div>'}
+function bindRxPt(b){bindBmi("rx",0,function(h,w){$("#rxBmi").innerHTML=bmiBox(h,w,b.age);$("#rxBmS").innerHTML=bmiShort(h,w,b.age)})}
+/* research export: coded choices only, never the typed notes, address, allergies or self-harm risk */
+function ptRs(x){var p=ptOf(x.bid)||{},v=x.age>=19?bmiV(x.ht,x.wt):null;return[v==null?"":v.toFixed(1)].concat(PTR.map(function(k){return p[k]||""}))}
+var PTH=["bmi","occupation","education","marital_status","area","illness_duration","family_history","substance_use","earlier_treatment","medicine_adherence"];
+
+/* sample details for half of today's fictional patients, so the BMI can be seen at once */
+function seedPt(){var o={};bkOn(TODAY).forEach(function(b){if(b.id%2||b.age<19||!activeB(b))return;var r=rng(b.id*13+5),h=Math.round((b.sx==="M"?158:147)+r()*16),m=18+r()*11;o[b.id]={ht:String(h),wt:String(Math.round(m*h*h/1e4)),bp:(110+2*Math.floor(r()*11))+"/"+(70+2*Math.floor(r()*8)),pu:String(66+Math.floor(r()*20)),ad:"",by:"pa",v:1}});return o}
+function ptInit(){if(!S.pt)S.pt=seedPt()}
+
+/* ----- BMI calculator page ----- */
+function pgBmi(){var c=UI.bm||(UI.bm={a:"",h:"",w:""}),rg=["< 18.5","18.5–22.9","23.0–27.4","≥ 27.5"],wr=["< 18.5","18.5–24.9","25.0–29.9","≥ 30.0"];
+ return'<p class="lead">'+L("A quick BMI check for any patient. Nothing here is saved. To save it for a patient, use “Patient details” in the booking list.","যেকোনো রোগীর BMI দ্রুত দেখুন। এখানে কিছু সেভ হয় না। রোগীর জন্য সেভ করতে বুকিং তালিকায় “রোগীর তথ্য” ব্যবহার করুন।")+'</p>'+
+ '<div class="grid g2 bmp"><div class="card"><h3>'+L("Calculate BMI","BMI হিসাব করুন")+'</h3><div class="ptg mt"><label class="f wide"><span>'+L("Age","বয়স")+'</span><input class="inp" id="bmAge" inputmode="numeric" value="'+esc(N(c.a))+'" placeholder="'+N(30)+'"></label>'+htF("bm",c.h)+wtF("bm",c.w)+'</div><div id="bmOut"></div><div class="row mt"><button class="btn sm g" id="bmClr">'+L("Clear","মুছুন")+'</button></div></div>'+
+ '<div class="card"><h3>'+L("Ranges for adults","বড়দের জন্য মাপ")+'</h3><p class="sub">'+L("The result uses the Asian ranges. The doctor must approve them before real use.","ফলাফলে এশীয় মাপ ব্যবহার হয়। আসল ব্যবহারের আগে ডাক্তার অনুমোদন করবেন।")+'</p><div class="tw"><table class="t"><thead><tr><th></th><th>'+L("Asian adults","এশীয় মাপ")+'</th><th>'+L("WHO international","WHO আন্তর্জাতিক")+'</th></tr></thead><tbody>'+
+ [bi("Underweight","ওজন কম"),bi("Healthy","স্বাভাবিক"),bi("Overweight","ওজন বেশি"),bi("Obese","স্থূলতা")].map(function(n,i){return'<tr><td><span class="chip bm-'+BMA[i][2]+'">'+T2(n)+'</span></td><td>'+N(rg[i])+'</td><td>'+N(wr[i])+'</td></tr>'}).join("")+'</tbody></table></div>'+
+ '<p class="hint">'+L("BMI is a screening number, not a diagnosis. It does not suit pregnancy, and patients under 19 need the WHO BMI-for-age chart.","BMI একটি প্রাথমিক মাপ, রোগ নির্ণয় নয়। গর্ভাবস্থায় এটি প্রযোজ্য নয়, আর ১৯ বছরের কম হলে WHO-এর বয়সভিত্তিক BMI চার্ট লাগবে।")+'</p></div></div>'}
+function bindBmiPg(){var c=UI.bm,a=$("#bmAge"),show=function(h,w){c.a=num(a.value);c.h=h;c.w=w;$("#bmOut").innerHTML=bmiBox(h,w,+c.a)};
+ bindBmi("bm",0,show);a.oninput=function(){show(num($("#bmHt").value),num($("#bmWt").value))};$("#bmClr").onclick=function(){UI.bm=null;render()}}
 function rxEditor(b){
- var x=rxFor(b.id)||newRx(b);
+ var x=rxFor(b.id)||newRx(b);ptFill(b,x);
  var meds=x.meds.map(function(m,i){return'<div class="med"><span class="mn">'+N(i+1)+'.</span><select class="inp" data-mc="'+i+'" aria-label="'+L("Medicine group","ওষুধের ধরন")+'">'+Object.keys(MC).map(function(k){return'<option value="'+k+'"'+(k===m.c?" selected":"")+'>'+mcN(k)+'</option>'}).join("")+'</select>'+
   '<input class="inp" data-mn="'+i+'" value="'+esc(m.n)+'" placeholder="'+L("Medicine name & strength (doctor types)","ওষুধের নাম ও মাত্রা (ডাক্তার লিখবেন)")+'">'+
   '<select class="inp" data-md="'+i+'" aria-label="'+L("Dose","মাত্রা")+'">'+DOSE.map(function(d){return'<option'+(d===m.dose?" selected":"")+'>'+N(d)+'</option>'}).join("")+'</select>'+
@@ -535,7 +670,7 @@ function rxEditor(b){
  return'<div class="row mb"><button class="btn sm g" id="rxBack">‹ '+(b.on?L("Online visits","অনলাইন সাক্ষাৎ"):L("Today’s patients","আজকের রোগী"))+'</button><span class="sp"></span>'+(x.saved?'<span class="saved">'+L("Saved","সেভ হয়েছে")+'</span>':'<span class="dirty">'+L("Draft","খসড়া")+'</span>')+'</div>'+
  '<div class="grid g21"><div class="card">'+
   '<div class="rxh"><div><b style="font-size:17px">'+esc(NM[b.nm][bn?1:0])+'</b> '+sampleTag()+'<div class="hint">'+N(b.age)+' '+L("yrs","বছর")+' · '+(b.sx==="M"?L("Male","পুরুষ"):L("Female","মহিলা"))+' · '+L("Serial","সিরিয়াল")+' #'+N(b.ser)+' · '+chName(b.c,1)+' · '+fD(b.d)+'</div></div></div>'+
-  '<div class="pair mt"><label class="f"><span>'+L("Blood pressure","রক্তচাপ")+'</span><input class="inp" id="rxBp" value="'+esc(x.bp)+'" placeholder="120/80"></label><label class="f"><span>'+L("Weight (kg)","ওজন (কেজি)")+'</span><input class="inp" id="rxWt" value="'+esc(x.wt)+'" inputmode="decimal"></label></div>'+
+  ptRx(b,x)+
   '<div class="fl">'+L("Chief complaints","প্রধান সমস্যা")+'</div>'+chips("cc",CCX,x.cc)+'<input class="inp mt" id="rxCt" value="'+esc(x.cct)+'" placeholder="'+L("Other complaints, duration…","অন্যান্য সমস্যা, কতদিন ধরে…")+'">'+
   '<div class="fl">'+L("Diagnosis","রোগ নির্ণয়")+'</div><div class="row" style="gap:6px">'+x.dx.map(function(c,i){return'<span class="tag" style="padding:4px 10px">'+dxN(dxI(c),1)+' <button class="lnk" data-dxx="'+i+'" aria-label="'+L("Remove","বাদ দিন")+'">✕</button></span>'}).join("")+
   '<select class="inp s" id="rxDx"><option value="">＋ '+L("Add diagnosis","রোগ যোগ করুন")+'</option>'+DX.map(function(d,i){return'<option value="'+d[0]+'">'+dxN(i,1)+'</option>'}).join("")+'</select></div>'+
@@ -545,9 +680,9 @@ function rxEditor(b){
   '<div class="fl">'+L("Advice","পরামর্শ")+'</div>'+chips("ad",ADV,x.adv)+
   '<label class="f mt"><span>'+L("Note to patient","রোগীর জন্য নোট")+'</span><textarea class="inp" id="rxNt">'+esc(x.note)+'</textarea></label>'+
   '<div class="pair"><label class="f"><span>'+L("Follow-up after","পরবর্তী সাক্ষাৎ")+'</span><select class="inp" id="rxFu">'+[1,2,4,6,8,12].map(function(w){return'<option value="'+w+'"'+(w===x.fu?" selected":"")+'>'+N(w)+' '+L("weeks","সপ্তাহ পর")+'</option>'}).join("")+'</select></label><div></div></div>'+
-  '<label class="chk"><input type="checkbox" id="rxCs"'+(x.cs?" checked":"")+'><span><b>'+L("Patient agrees to anonymous research use","রোগী নাম-পরিচয় ছাড়া গবেষণায় ব্যবহারে সম্মত")+'</b><br><small class="hint">'+L("Name and phone are never used in research. Wording to be approved by the doctor.","গবেষণায় নাম ও ফোন নম্বর কখনো ব্যবহার হয় না। লেখাটি ডাক্তার অনুমোদন করবেন।")+'</small></span></label>'+
+  ptPriv(b)+'<label class="chk"><input type="checkbox" id="rxCs"'+(x.cs?" checked":"")+'><span><b>'+L("Patient agrees to anonymous research use","রোগী নাম-পরিচয় ছাড়া গবেষণায় ব্যবহারে সম্মত")+'</b><br><small class="hint">'+L("Name and phone are never used in research. Wording to be approved by the doctor.","গবেষণায় নাম ও ফোন নম্বর কখনো ব্যবহার হয় না। লেখাটি ডাক্তার অনুমোদন করবেন।")+'</small></span></label>'+
   '<div class="row mt"><button class="btn g" id="rxPrint">🖨 '+L("Print / PDF","প্রিন্ট / পিডিএফ")+'</button><span class="sp"></span><button class="btn" id="rxSave">'+(b.on?L("Sign and send to patient","স্বাক্ষর করে রোগীকে পাঠান"):L("Save prescription","প্রেসক্রিপশন সেভ"))+'</button></div>'+
- '</div><div><div class="card"><div class="row"><h3 style="margin:0">'+L("Patient history","রোগীর ইতিহাস")+'</h3><span class="sp"></span>'+(histFor(b).length?'<button class="btn xs o" id="rxRep">'+L("Repeat last","আগেরটি আবার")+'</button>':'')+'</div><p class="sub">'+L("Earlier visits (sample)","আগের ভিজিট (নমুনা)")+'</p>'+histHTML(b)+'</div></div></div>';
+ '</div><div><div class="card"><div class="row"><h3 style="margin:0">'+L("Patient history","রোগীর ইতিহাস")+'</h3><span class="sp"></span>'+(histFor(b).length?'<button class="btn xs o" id="rxRep">'+L("Repeat last","আগেরটি আবার")+'</button>':'')+'</div><p class="sub">'+L("Earlier visits (sample)","আগের ভিজিট (নমুনা)")+'</p>'+histHTML(b)+'</div><div class="card mt"><h3>'+L("BMI result","BMI ফলাফল")+'</h3><p class="sub">'+L("For the doctor. Not printed.","ডাক্তারের জন্য। ছাপা হয় না।")+'</p><div id="rxBmi"></div></div></div></div>';
 }
 function bindRx(){
  $$("[data-rxp]").forEach(function(btn){btn.onclick=function(){var b=findB(+btn.dataset.rxp);if(b)printRx(b,rxFor(b.id))}});
@@ -557,7 +692,8 @@ function bindRx(){
   $$("[data-hx]").forEach(function(btn){btn.onclick=function(){var b=findB(+btn.dataset.hx);modal('<h3>'+L("History","ইতিহাস")+' — '+esc(NM[b.nm][bn?1:0])+xBtn()+'</h3>'+histHTML(b))}});
   return}
  var b=findB(UI.rxB),x=rxFor(b.id);
- function grab(){x.bp=$("#rxBp").value;x.wt=$("#rxWt").value;x.cct=$("#rxCt").value;x.note=$("#rxNt").value;x.fu=+$("#rxFu").value;x.cs=$("#rxCs").checked;var sc=$("#rxSc");if(sc)x.sc=sc.value.replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)});
+ bindRxPt(b);
+ function grab(){ptGrab(b,x);x.cct=$("#rxCt").value;x.note=$("#rxNt").value;x.fu=+$("#rxFu").value;x.cs=$("#rxCs").checked;var sc=$("#rxSc");if(sc)x.sc=sc.value.replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)});
   x.cc=$$("[data-cc]").filter(function(e){return e.checked}).map(function(e){return+e.dataset.cc});x.inv=$$("[data-iv]").filter(function(e){return e.checked}).map(function(e){return+e.dataset.iv});x.adv=$$("[data-ad]").filter(function(e){return e.checked}).map(function(e){return+e.dataset.ad});
   x.meds.forEach(function(m,i){m.c=$('[data-mc="'+i+'"]').value;m.n=$('[data-mn="'+i+'"]').value;m.dose=DOSE[$('[data-md="'+i+'"]').selectedIndex];m.dur=$('[data-mu="'+i+'"]').value.replace(/[০-৯]/g,function(d){return"০১২৩৪৫৬৭৮৯".indexOf(d)});m.meal=$('[data-mm="'+i+'"]').value})}
  UI.rxGrab=grab;
@@ -567,15 +703,15 @@ function bindRx(){
  $("#rxAddM").onclick=function(){grab();x.meds.push({c:"ssri",n:"",dose:"0+0+1",dur:"30",meal:"a"});render()};
  $$("[data-mx]").forEach(function(e){e.onclick=function(){grab();x.meds.splice(+e.dataset.mx,1);render()}});
  var rp=$("#rxRep");if(rp)rp.onclick=function(){grab();var h=histFor(b),l=h[h.length-1];x.dx=l.dx.slice();x.meds=l.mc.map(function(c){return{c:c,n:"",dose:"0+0+1",dur:"30",meal:"a"}});render();toast(L("Last prescription copied","আগের প্রেসক্রিপশন কপি হয়েছে"))};
- $("#rxSave").onclick=function(){grab();if(!x.dx.length){toast(L("Add a diagnosis first","আগে রোগ নির্ণয় যোগ করুন"));return}x.saved=true;if(b.on){onSent(b,x);save();logA("Online prescription sent, #"+b.ser,"অনলাইন প্রেসক্রিপশন পাঠানো হয়েছে, #"+toBn(b.ser));UI.of="end";UI.rxB=null;location.hash="#/online";toast(L("Prescription sent to the patient","প্রেসক্রিপশন রোগীকে পাঠানো হয়েছে"));return}if(b.st!=="visited")b.st="visited";save();logA("Prescription saved for "+NM[b.nm][0],"প্রেসক্রিপশন সেভ: "+NM[b.nm][1]);render();toast(L("Prescription saved to patient history","প্রেসক্রিপশন রোগীর ইতিহাসে সেভ হয়েছে"))};
+ $("#rxSave").onclick=function(){grab();var pe=ptBad(x.ht,x.wt);if(pe){toast(pe);return}if(!x.dx.length){toast(L("Add a diagnosis first","আগে রোগ নির্ণয় যোগ করুন"));return}x.saved=true;if(b.on){onSent(b,x);save();logA("Online prescription sent, #"+b.ser,"অনলাইন প্রেসক্রিপশন পাঠানো হয়েছে, #"+toBn(b.ser));UI.of="end";UI.rxB=null;location.hash="#/online";toast(L("Prescription sent to the patient","প্রেসক্রিপশন রোগীকে পাঠানো হয়েছে"));return}if(b.st!=="visited")b.st="visited";save();logA("Prescription saved for "+NM[b.nm][0],"প্রেসক্রিপশন সেভ: "+NM[b.nm][1]);render();toast(L("Prescription saved to patient history","প্রেসক্রিপশন রোগীর ইতিহাসে সেভ হয়েছে"))};
  $("#rxPrint").onclick=function(){grab();save();printRx(b,x)};
 }
 function rxDoc(b,x){
  var c=CH[b.c]||OCH,i=bn?1:0;
  var h='<div class="rxp"><div class="rxp-h"><div><h1>'+L("Dr. Md. Showkat Ali Khan","ডাঃ মোঃ শওকত আলী খাঁন")+'</h1><div>'+L("MBBS, MPH (NIPSOM), MCPS (Psychiatry)","এমবিবিএস, এমপিএইচ (নিপসম), এমসিপিএস (সাইকিয়াট্রি)")+'</div><div>'+L("Psychiatry, Brain, Addiction & Child-Adolescent Psychiatry Specialist","মনোরোগ, ব্রেইন, মাদকাসক্ত ও শিশু কিশোর মনোরোগ বিশেষজ্ঞ")+'</div><div>'+L("BMDC Reg. No. A46127","বিএমডিসি রেজি. নং A46127")+'</div></div><div style="text-align:right"><b>'+c.n[i]+'</b><div>'+c.a[i]+'</div><div>'+L("Serial","সিরিয়াল")+': '+N(c.p)+'</div></div></div>'+
  '<div class="wm">'+L("DEMO — sample prescription, fictional patient. Not for medical use.","ডেমো — নমুনা প্রেসক্রিপশন, কাল্পনিক রোগী। চিকিৎসায় ব্যবহারযোগ্য নয়।")+'</div>'+
- '<div class="rxp-p"><span>'+L("Name","নাম")+': <b>'+esc(NM[b.nm][i])+'</b></span><span>'+L("Age","বয়স")+': '+N(b.age)+'</span><span>'+L("Sex","লিঙ্গ")+': '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</span><span>'+L("Date","তারিখ")+': '+fD(x.d,true)+'</span></div>'+
- '<div class="rxp-b"><div class="rxp-l">'+(x.bp||x.wt?'<h4>'+L("O/E","পরীক্ষা")+'</h4><div>'+(x.bp?'BP: '+esc(x.bp)+'<br>':'')+(x.wt?L("Wt","ওজন")+': '+esc(x.wt)+' kg':'')+'</div>':'')+
+ '<div class="rxp-p"><span>'+L("Name","নাম")+': <b>'+esc(NM[b.nm][i])+'</b></span><span>'+L("Age","বয়স")+': '+N(b.age)+'</span><span>'+L("Sex","লিঙ্গ")+': '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</span><span>'+L("Date","তারিখ")+': '+fD(x.d,true)+'</span>'+(x.ad?'<span style="flex-basis:100%;margin-top:-16px">'+L("Address","ঠিকানা")+': '+esc(x.ad)+'</span>':'')+'</div>'+
+ '<div class="rxp-b"><div class="rxp-l">'+(x.bp||x.wt||x.ht||x.pu?'<h4>'+L("O/E","পরীক্ষা")+'</h4><div>'+[x.bp?'BP: '+esc(N(x.bp)):'',x.pu?L("Pulse","নাড়ি")+': '+esc(N(x.pu))+L("/min","/মিনিট"):'',x.wt?L("Wt","ওজন")+': '+esc(N(x.wt))+' '+L("kg","কেজি"):'',x.ht?L("Ht","উচ্চতা")+': '+esc(N(x.ht))+' '+L("cm","সেমি"):''].filter(Boolean).join("<br>")+'</div>':'')+
  '<h4>'+L("C/C","প্রধান সমস্যা")+'</h4><div>'+x.cc.map(function(k){return"• "+CCX[k][i]}).join("<br>")+(x.cct?"<br>• "+esc(x.cct):"")+'</div>'+
  '<h4>'+L("Diagnosis","রোগ নির্ণয়")+'</h4><div>'+x.dx.map(function(c){return dxN(dxI(c),1)}).join("<br>")+'</div>'+
  (x.inv.length?'<h4>'+L("Investigations","পরীক্ষা")+'</h4><div>'+x.inv.map(function(k){return"• "+INV[k][i]}).join("<br>")+'</div>':'')+'</div>'+
@@ -661,6 +797,7 @@ function onRow(b,o){
  if(b.st==="live")a=doc?'<div class="note">'+L("Admit the patient in Google Meet. Say your name, then check the patient’s name and age.","Google Meet-এ রোগীকে ঢুকতে দিন। নিজের নাম বলুন, তারপর রোগীর নাম ও বয়স মিলিয়ে নিন।")+'</div><div class="row">'+bt("rx","℞ "+L("Write prescription","প্রেসক্রিপশন লিখুন"))+bt("start",L("Open Meet again","Meet আবার খুলুন"),"o")+bt("person",L("Must visit in person","সরাসরি আসতে হবে"),"g")+'</div>':'<div class="hint">'+L("The patient is with the doctor now.","রোগী এখন ডাক্তারের সঙ্গে আছেন।")+'</div>';
  if(b.st==="done"&&b.rx&&doc)a='<div class="row">'+bt("rx",L("Open prescription","প্রেসক্রিপশন খুলুন"),"o")+'</div>';
  if(b.st==="person")a='<div class="hint">'+L("Phone the patient and book a chamber visit.","রোগীকে ফোন করে চেম্বারে সময় দিন।")+'</div>';
+ if(/^(paid|confirmed|live)$/.test(b.st))a+='<div>'+ptBtn(b)+'</div>';
  var act=b.st==="confirmed"||b.st==="paid"||b.st==="check";
  return'<div class="onr'+(b.u&&act?" new":"")+'"><div class="tm">'+ONL.tm(b.t+(act?late:0),bn)+(act&&late?'<s>'+ONL.tm(b.t,bn)+'</s>':"")+'</div><div class="nm"><b>'+nm+'</b> <span class="hint">#'+N(b.ref)+'</span>'+(b.u?' <span class="tag">'+L("Booked in this demo","এই ডেমোতে বুক করা")+'</span>':"")+'<small>'+meta.join(" · ")+'</small></div><div>'+onSt(b.st)+'</div>'+(a?'<div class="bx">'+a+'</div>':"")+'</div>'}
 function pgOnline(){
@@ -689,7 +826,7 @@ var ONA={
  noshow:function(b){ONL.upd(b.id,function(x){x.st="noshow"});render();toast(L("Status updated","স্ট্যাটাস আপডেট হয়েছে"))},
  person:function(b){ONL.upd(b.id,function(x){x.st="person"});UI.of="end";render();toast(L("The assistant will book a chamber visit","সহকারী চেম্বারে সময় দেবেন"))},
  rx:function(b){UI.rxB=b.id;location.hash="#/rx"}};
-function bindOnline(){
+function bindOnline(){bindPt();
  $$("[data-of]").forEach(function(b){b.onclick=function(){UI.of=b.dataset.of;render()}});
  $$("[data-ona]").forEach(function(b){b.onclick=function(){var r=ONL.find(ONL.get(),+b.dataset.id);if(r)ONA[b.dataset.ona](r)}});
  $$("[data-ml]").forEach(function(i){i.oninput=function(){UI.ml=UI.ml||{};UI.ml[i.dataset.ml]=i.value}});
@@ -814,7 +951,7 @@ function genHist(){
   var extra=Math.round((17-m)*1.6*(m===0?now.getUTCDate()/30:1));
   for(var k=0;k<extra;k++)out.push({mo:mk,day:1+Math.floor(r()*dim),c:r()<.7?0:1,dx:8,age:12+Math.floor(r()*12),sx:r()<.6?"M":"F",v:r()<.5?1:2,mc:["cbt"],sc:null,cs:r()<.79,ds:pickW(r,DIST,2)});
  }
- S.rx.forEach(function(x){if(!x.saved||x.c>2)return;x.dx.forEach(function(c){out.push({mo:x.d.slice(0,7),day:+x.d.slice(8),c:x.c,dx:dxI(c),age:x.age,sx:x.sx,v:2,mc:x.meds.map(function(m){return m.c}),sc:x.sc===""?null:+x.sc,cs:x.cs,ds:0,live:true})})});
+ S.rx.forEach(function(x){if(!x.saved||x.c>2)return;x.dx.forEach(function(c){out.push({mo:x.d.slice(0,7),day:+x.d.slice(8),c:x.c,dx:dxI(c),age:x.age,sx:x.sx,v:2,mc:x.meds.map(function(m){return m.c}),sc:x.sc===""?null:+x.sc,cs:x.cs,ds:0,live:true,rs:ptRs(x)})})});
  HIST=out;return out;
 }
 function monthsBack(n){var o=[],now=dShift(0);for(var m=n-1;m>=0;m--)o.push(dKey(new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-m,1))).slice(0,7));return o}
@@ -869,9 +1006,9 @@ function bindResearch(){
  $("#rC").onchange=function(){R.c=+this.value;render()};$("#rD").onchange=function(){R.dx=+this.value;render()};$("#rS").onchange=function(){R.sx=this.value;render()};
  $("#rCs").onchange=function(){R.cs=this.checked;render()};
  $("#rCsv").onclick=function(){var mos=monthsBack(R.p),set={};mos.forEach(function(m){set[m]=1});
-  var rows=[["record","month","chamber","district","age_band","sex","icd10","diagnosis","visit_no","medicine_groups","phq9","research_consent"]];
+  var rows=[["record","month","chamber","district","age_band","sex","icd10","diagnosis","visit_no","medicine_groups","phq9","research_consent"].concat(PTH)];
   genHist().filter(function(x){return set[x.mo]&&x.cs&&(R.c<0||x.c===R.c)&&(R.dx<0||x.dx===R.dx)&&(R.sx==="all"||x.sx===R.sx)}).forEach(function(x,i){var ab="";for(var j=0;j<AGEB.length;j++)if(x.age>=AGEB[j][0]&&x.age<=AGEB[j][1])ab=AGEB[j][2];
-   rows.push([i+1,x.mo,CH[x.c].sh[0],DIST[x.ds][0],ab,x.sx,DX[x.dx][0],DX[x.dx][1],x.v,x.mc.map(function(k){return MC[k][0]}).join("; "),x.sc==null?"":x.sc,"yes"])});
+   rows.push([i+1,x.mo,CH[x.c].sh[0],DIST[x.ds][0],ab,x.sx,DX[x.dx][0],DX[x.dx][1],x.v,x.mc.map(function(k){return MC[k][0]}).join("; "),x.sc==null?"":x.sc,"yes"].concat(x.rs||PTH.map(function(){return""})))});
   dlCsv(rows,"research-export-sample-anonymised.csv")};
 }
 
@@ -947,8 +1084,8 @@ if(!S||S.v!==1)S=seed();
 if(S.pgv===3&&S.pg){S.pg.some(function(p){if(p.id!=="home")return false;var i=p.secs.indexOf("book");if(p.secs.indexOf("online")<0)p.secs.splice(i+1,0,"online");return true});if(!S.pg.some(function(p){return p.id==="online"})){var ci=0;S.pg.forEach(function(p,i){if(p.id==="chambers")ci=i});S.pg.splice(ci+1,0,{id:"online",t:bi("Online visit","অনলাইন পরামর্শ"),menu:true,secs:["online"]})}
  S.ct.forEach(function(c){if(c.id==="faq")(c.items||[]).forEach(function(it){if(it.f.a&&/coming soon/.test(it.f.a.en))it.f.a=bi("Yes. Choose a time on the “Online visit” page, pay by bKash or Nagad and write the transaction ID. Once we confirm, you get a Google Meet link. The doctor may ask you to visit a chamber if he needs to see you in person.","হ্যাঁ। “অনলাইন পরামর্শ” পাতায় সময় বেছে নিন, বিকাশ বা নগদে ফি দিয়ে ট্রানজেকশন আইডি লিখুন। নিশ্চিত হলে Google Meet লিংক পাবেন। প্রয়োজন হলে ডাক্তার আপনাকে চেম্বারে আসতে বলতে পারেন।")})});S.pgv=4}
 if(!S.rx)S.rx=[];if(!(S.pov>=2)){S.po=seedPosts();S.pov=2}if(!S.pg||!(S.pgv>=4)){S.pg=seedPages();S.pgv=4}S.ct.forEach(function(c){if(c.id==="hero"){if(c.val&&c.val.h&&/Showkat/.test(c.val.h.en))c.val.h=bi("A calmer mind begins with the right care","মন ভালো থাকলে, শরীর ভালো থাকে");(c.items||[]).forEach(function(it){if(it.f.v==="7+")it.f.v="15+"})}});if(!S.ev){var cp0=seedCamps();S.ev=cp0.ev;S.rg=cp0.rg}
-if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
-(S.xn||[]).forEach(function(x){NM.push(x)});
+if(S.day!==TODAY){S.bk=genBookings();S.day=TODAY;S.so=seedSocial();S.rx=[];if(S.pt){var kp={};Object.keys(S.pt).forEach(function(k){var r=ONL.find(ONL.get(),+k);if(r&&r.u&&r.d>=TODAY)kp[k]=S.pt[k]});S.pt=Object.assign(seedPt(),kp)}var cp1=seedCamps();S.ev=cp1.ev;S.rg=cp1.rg}
+(S.xn||[]).forEach(function(x){NM.push(x)});ptInit();
 save();
 function logA(en,b){S.log.unshift({t:Date.now(),m:bi(en,b)});S.log=S.log.slice(0,12);save()}
 
@@ -970,6 +1107,7 @@ var IC={
  social:ic('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>'),
  analytics:ic('<path d="M3 20h18"/><path d="M6 16v-4M11 16V8M16 16v-6M21 16V5"/>'),
  online:ic('<rect x="2.5" y="6" width="12.5" height="12" rx="2.5"/><path d="M15 10.5l6.5-3.5v10L15 13.5"/>'),
+ bmi:ic('<path d="M4 17a8 8 0 0116 0"/><path d="M12 17l3.5-5M4 20h16"/>'),
  rx:ic('<path d="M6 3h7a4 4 0 010 8H6zM6 11v10M10 11l9 10M19 13l-7 8"/>'),
  camps:ic('<path d="M3 20h18M5 20l7-15 7 15M12 5v15"/><path d="M9 20l3-5 3 5"/>'),
  research:ic('<path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 006 21h12a1.6 1.6 0 001.5-2.5L14 9V3"/><path d="M7 15h10"/>'),
@@ -980,6 +1118,7 @@ var NAV=[
  {id:"bookings",l:bi("Bookings","বুকিং"),g:"cl",pa:true},
  {id:"online",l:bi("Online consultation","অনলাইন পরামর্শ"),g:"cl",pa:true},
  {id:"rx",l:bi("Prescriptions","প্রেসক্রিপশন"),g:"cl"},
+ {id:"bmi",l:bi("BMI calculator","BMI ক্যালকুলেটর"),g:"cl",pa:true},
  {id:"camps",l:bi("Session Registration Management","সেশন নিবন্ধন ব্যবস্থাপনা"),g:"cl",pa:true},
  {id:"research",l:bi("Research insights","গবেষণা বিশ্লেষণ"),g:"cl"},
  {id:"pages",l:bi("Pages & menu","পেজ ও মেনু"),g:"web"},
@@ -1100,7 +1239,7 @@ function pgBookings(){
  var opts=[["all",L("All","সব")],["pending",L("Pending","অপেক্ষমাণ")],["confirmed",L("Confirmed","নিশ্চিত")],["visited",L("Visited","দেখানো হয়েছে")],["noshow",L("No-show","আসেননি")],["cancelled",L("Cancelled","বাতিল")]];
  var rows=list.map(function(b){return'<tr><td class="c-ser"><span class="num">#'+N(b.ser)+'</span></td><td class="c-name">'+esc(NM[b.nm][bn?1:0])+'<br><small>'+f12(b.t)+(UI.ch<0?' · '+chName(b.c,1):'')+'</small></td>'+
   '<td class="c-hide">'+N(b.age)+' · '+(b.sx==="M"?L("M","পু"):L("F","ম"))+'</td><td>'+(b.rp?'<span class="tag rp">'+L("Repeat","পুরাতন")+'</span>':'<span class="tag">'+L("New","নতুন")+'</span>')+'</td><td class="c-hide">'+srcL(b.src)+'</td><td class="c-hide">'+N(b.ph)+'</td>'+
-  '<td class="c-st">'+stChip(b.st)+'</td><td class="c-x"><select class="inp s" data-bst="'+b.id+'" aria-label="'+L("Change status","স্ট্যাটাস পরিবর্তন")+'">'+opts.slice(1).map(function(o){return'<option value="'+o[0]+'"'+(o[0]===b.st?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'+(b.st!=="visited"&&b.st!=="cancelled"?' <button class="btn xs" data-vis="'+b.id+'">✓ '+L("Visited","এসেছেন")+'</button>':'')+'</td></tr>'}).join("");
+  '<td class="c-st">'+stChip(b.st)+'</td><td class="c-x"><select class="inp s" data-bst="'+b.id+'" aria-label="'+L("Change status","স্ট্যাটাস পরিবর্তন")+'">'+opts.slice(1).map(function(o){return'<option value="'+o[0]+'"'+(o[0]===b.st?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'+(b.st!=="visited"&&b.st!=="cancelled"?' <button class="btn xs" data-vis="'+b.id+'">✓ '+L("Visited","এসেছেন")+'</button>':'')+(b.st!=="cancelled"&&b.st!=="noshow"?' '+ptBtn(b):'')+'</td></tr>'}).join("");
  return'<p class="lead">'+L("The assistant opens this list each chamber day, confirms serials and downloads the PDF for the desk.","চেম্বারের দিনে সহকারী এই তালিকা খুলে সিরিয়াল নিশ্চিত করবেন ও ডেস্কের জন্য পিডিএফ নামাবেন।")+'</p>'+
  '<div class="card"><div class="row">'+
   '<input type="date" class="inp s" id="bkDay" value="'+UI.day+'" aria-label="'+L("Date","তারিখ")+'">'+
@@ -1123,7 +1262,7 @@ function bindBookings(){
  $$("[data-bst]").forEach(function(s){s.onchange=function(){var b=findB(+s.dataset.bst);b.st=s.value;save();render();toast(L("Status updated","স্ট্যাটাস আপডেট হয়েছে"))}});
  $$("[data-vis]").forEach(function(s){s.onclick=function(){var b=findB(+s.dataset.vis);b.st="visited";save();render();toast(L("Marked as visited","এসেছেন হিসেবে চিহ্নিত"))}});
  $("#bkPdf").onclick=printList;
- $("#bkAdd").onclick=addBooking;
+ $("#bkAdd").onclick=addBooking;bindPt();
 }
 function findB(id){for(var i=0;i<S.bk.length;i++)if(S.bk[i].id===id)return S.bk[i];return onFind(id)}
 function printList(){
@@ -1314,8 +1453,8 @@ function bindSeo(){
 
 /* ----- users ----- */
 function pgUsers(){
- var P=[[bi("View dashboard","ড্যাশবোর্ড দেখা"),1,1],[bi("Bookings: view, add, change status, PDF","বুকিং: দেখা, যোগ, স্ট্যাটাস, পিডিএফ"),1,1],[bi("Online visits: check payment, add Meet link, confirm","অনলাইন সাক্ষাৎ: পেমেন্ট যাচাই, Meet লিংক, নিশ্চিত করা"),1,1],[bi("Online visits: start the call, change fee and hours","অনলাইন সাক্ষাৎ: কল শুরু, ফি ও সময় পরিবর্তন"),1,0],[bi("Write prescriptions, see patient history","প্রেসক্রিপশন লেখা, রোগীর ইতিহাস দেখা"),1,0],[bi("Session registrations and check-in","সেশন নিবন্ধন ও চেক-ইন"),1,1],[bi("Create or edit sessions","সেশন তৈরি বা এডিট"),1,0],[bi("Research insights and data export","গবেষণা বিশ্লেষণ ও ডেটা এক্সপোর্ট"),1,0],[bi("Approve reviews","রিভিউ অনুমোদন"),1,1],[bi("Edit website content","ওয়েবসাইট কনটেন্ট এডিট"),1,0],[bi("Write and publish blog posts","ব্লগ লেখা ও প্রকাশ"),1,0],[bi("SEO settings","এসইও সেটিং"),1,0],[bi("Add or remove users","ইউজার যোগ বা বাদ"),1,0]];
- return'<p class="lead">'+L("The doctor has full access. Chamber assistants only see the dashboard, bookings, online visits, sessions and reviews. Prescriptions and research are doctor-only.","ডাক্তারের পূর্ণ অ্যাক্সেস। চেম্বার সহকারীরা শুধু ড্যাশবোর্ড, বুকিং, অনলাইন সাক্ষাৎ, সেশন ও রিভিউ দেখেন। প্রেসক্রিপশন ও গবেষণা শুধু ডাক্তারের জন্য।")+'</p>'+
+ var P=[[bi("View dashboard","ড্যাশবোর্ড দেখা"),1,1],[bi("Bookings: view, add, change status, PDF","বুকিং: দেখা, যোগ, স্ট্যাটাস, পিডিএফ"),1,1],[bi("Online visits: check payment, add Meet link, confirm","অনলাইন সাক্ষাৎ: পেমেন্ট যাচাই, Meet লিংক, নিশ্চিত করা"),1,1],[bi("Online visits: start the call, change fee and hours","অনলাইন সাক্ষাৎ: কল শুরু, ফি ও সময় পরিবর্তন"),1,0],[bi("Patient details (age, height, weight, BP) and BMI","রোগীর তথ্য (বয়স, উচ্চতা, ওজন, রক্তচাপ) ও BMI"),1,1],[bi("Private notes and research fields","গোপনীয় নোট ও গবেষণার তথ্য"),1,0],[bi("Write prescriptions, see patient history","প্রেসক্রিপশন লেখা, রোগীর ইতিহাস দেখা"),1,0],[bi("Session registrations and check-in","সেশন নিবন্ধন ও চেক-ইন"),1,1],[bi("Create or edit sessions","সেশন তৈরি বা এডিট"),1,0],[bi("Research insights and data export","গবেষণা বিশ্লেষণ ও ডেটা এক্সপোর্ট"),1,0],[bi("Approve reviews","রিভিউ অনুমোদন"),1,1],[bi("Edit website content","ওয়েবসাইট কনটেন্ট এডিট"),1,0],[bi("Write and publish blog posts","ব্লগ লেখা ও প্রকাশ"),1,0],[bi("SEO settings","এসইও সেটিং"),1,0],[bi("Add or remove users","ইউজার যোগ বা বাদ"),1,0]];
+ return'<p class="lead">'+L("The doctor has full access. Chamber assistants only see the dashboard, bookings, online visits, the BMI calculator, sessions and reviews. Prescriptions and research are doctor-only.","ডাক্তারের পূর্ণ অ্যাক্সেস। চেম্বার সহকারীরা শুধু ড্যাশবোর্ড, বুকিং, অনলাইন সাক্ষাৎ, BMI ক্যালকুলেটর, সেশন ও রিভিউ দেখেন। প্রেসক্রিপশন ও গবেষণা শুধু ডাক্তারের জন্য।")+'</p>'+
  '<div class="grid g2"><div class="card"><div class="row mb"><h3 style="margin:0">'+L("Users","ইউজার")+'</h3><span class="sp"></span><button class="btn sm" id="uAdd">＋ '+L("Add assistant","সহকারী যোগ")+'</button></div>'+
  S.us.map(function(u,i){return'<div class="li"><span class="av" style="background:'+(u.role==="doc"?"var(--pri2)":"var(--pri)")+'">'+(u.role==="doc"?"Dr":"PA")+'</span><div class="tx"><b>'+esc(T2(u.nm))+'</b><small>'+(u.role==="doc"?L("Doctor · full access","ডাক্তার · পূর্ণ অ্যাক্সেস"):L("Assistant","সহকারী")+' · '+chName(u.ch,1))+' · '+N(u.ph)+'</small></div>'+(u.role==="doc"?"":tog("u"+i,u.on,"",' data-uon="'+i+'" aria-label="'+L("Active","সক্রিয়")+'"'))+'</div>'}).join("")+'</div>'+
  '<div class="card"><h3>'+L("What each role can do","কোন ভূমিকায় কী করা যায়")+'</h3><div class="tw mt"><table class="t perm"><thead><tr><th></th><th>'+L("Doctor","ডাক্তার")+'</th><th>'+L("Assistant","সহকারী")+'</th></tr></thead><tbody>'+P.map(function(p){return'<tr><td>'+T2(p[0])+'</td><td>'+(p[1]?'<span class="ok-i">✓</span>':'—')+'</td><td>'+(p[2]?'<span class="ok-i">✓</span>':'<span class="hint">—</span>')+'</td></tr>'}).join("")+'</tbody></table></div></div></div>';
@@ -1404,7 +1543,7 @@ function pgAnalytics(){
 function bindAnalytics(){$$("[data-an]").forEach(function(b){b.onclick=function(){UI.an=+b.dataset.an;render()}})}
 
 /* ================= SHELL ================= */
-var PAGES={dashboard:[pgDashboard],rx:[pgRx,bindRx],camps:[pgCamps,bindCamps],research:[pgResearch,bindResearch],bookings:[pgBookings,bindBookings],online:[pgOnline,bindOnline],pages:[pgPages,bindPages],content:[pgContent,bindContent],blog:[pgBlog,bindBlog],reviews:[pgReviews,bindReviews],seo:[pgSeo,bindSeo],users:[pgUsers,bindUsers],post:[pgPost,bindPost],social:[pgSocial,bindSocial],analytics:[pgAnalytics,bindAnalytics]};
+var PAGES={dashboard:[pgDashboard],rx:[pgRx,bindRx],camps:[pgCamps,bindCamps],research:[pgResearch,bindResearch],bookings:[pgBookings,bindBookings],online:[pgOnline,bindOnline],bmi:[pgBmi,bindBmiPg],pages:[pgPages,bindPages],content:[pgContent,bindContent],blog:[pgBlog,bindBlog],reviews:[pgReviews,bindReviews],seo:[pgSeo,bindSeo],users:[pgUsers,bindUsers],post:[pgPost,bindPost],social:[pgSocial,bindSocial],analytics:[pgAnalytics,bindAnalytics]};
 function demoBar(){$("#demoBar").innerHTML='<b>'+L("Demo CMS","ডেমো সিএমএস")+'</b> · '+L("Sample data only. Patients are fictional and nothing is sent to a server.","শুধু নমুনা ডেটা। রোগীরা কাল্পনিক, কোনো তথ্য সার্ভারে যায় না।")}
 function login(){
  var role=UI.lr||"doc";
@@ -1427,7 +1566,7 @@ function shell(inner,cur){
  '<button class="lang" id="lb">'+(bn?"English":"বাংলা")+'</button><div class="who"><span class="av">'+(ROLE==="doc"?"Dr":"PA")+'</span><span>'+nm+'<small>'+(ROLE==="doc"?L("Doctor","ডাক্তার"):L("Assistant","সহকারী"))+'</small></span></div></div>'+
  '<div class="pg">'+inner+'</div></main></div>';
 }
-function locked(){return'<div class="card empty" style="padding:50px 20px"><div style="font-size:34px">🔒</div><h3>'+L("Doctor only","শুধু ডাক্তারের জন্য")+'</h3><p>'+L("Chamber assistants can use Dashboard, Bookings, Online consultation, Sessions and Reviews.","চেম্বার সহকারীরা ড্যাশবোর্ড, বুকিং, অনলাইন পরামর্শ, সেশন ও রিভিউ ব্যবহার করতে পারেন।")+'</p><a class="btn" href="#/bookings">'+L("Go to bookings","বুকিং-এ যান")+'</a></div>'}
+function locked(){return'<div class="card empty" style="padding:50px 20px"><div style="font-size:34px">🔒</div><h3>'+L("Doctor only","শুধু ডাক্তারের জন্য")+'</h3><p>'+L("Chamber assistants can use Dashboard, Bookings, Online consultation, BMI calculator, Sessions and Reviews.","চেম্বার সহকারীরা ড্যাশবোর্ড, বুকিং, অনলাইন পরামর্শ, BMI ক্যালকুলেটর, সেশন ও রিভিউ ব্যবহার করতে পারেন।")+'</p><a class="btn" href="#/bookings">'+L("Go to bookings","বুকিং-এ যান")+'</a></div>'}
 function render(){
  document.body.classList.toggle("bn",bn);document.documentElement.lang=bn?"bn":"en";demoBar();
  document.title=L("Demo CMS | Dr. Md. Showkat Ali Khan","ডেমো সিএমএস | ডাঃ মোঃ শওকত আলী খাঁন");
@@ -1449,7 +1588,7 @@ function bindShell(){
  $("#burger").onclick=function(){document.body.classList.add("nav-open")};
  $("#scrim").onclick=function(){document.body.classList.remove("nav-open")};
  $("#logout").onclick=function(){ROLE=null;try{sessionStorage.removeItem("drs_role")}catch(x){}location.hash="";render()};
- $("#reset").onclick=function(){modal('<h3>'+L("Reset demo data?","ডেমো ডেটা রিসেট করবেন?")+xBtn()+'</h3><p>'+L("All demo edits in this browser go back to the starting sample data.","এই ব্রাউজারের সব ডেমো পরিবর্তন শুরুর নমুনা ডেটায় ফিরে যাবে।")+'</p><div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn d" id="rsOk">'+L("Reset","রিসেট")+'</button></div>');$("#rsOk").onclick=function(){S=seed();save();try{localStorage.removeItem(ONL.KEY)}catch(x){}onSeen=ONL.get().n;UI.ml={};UI.of="todo";snap=null;UI.dirty=false;UI.post=null;closeModal();render();toast(L("Demo data reset","ডেমো ডেটা রিসেট হয়েছে"))}};
+ $("#reset").onclick=function(){modal('<h3>'+L("Reset demo data?","ডেমো ডেটা রিসেট করবেন?")+xBtn()+'</h3><p>'+L("All demo edits in this browser go back to the starting sample data.","এই ব্রাউজারের সব ডেমো পরিবর্তন শুরুর নমুনা ডেটায় ফিরে যাবে।")+'</p><div class="mof"><button class="btn g" data-close>'+L("Cancel","বাতিল")+'</button><button class="btn d" id="rsOk">'+L("Reset","রিসেট")+'</button></div>');$("#rsOk").onclick=function(){S=seed();ptInit();UI.bm=null;save();try{localStorage.removeItem(ONL.KEY)}catch(x){}onSeen=ONL.get().n;UI.ml={};UI.of="todo";snap=null;UI.dirty=false;UI.post=null;closeModal();render();toast(L("Demo data reset","ডেমো ডেটা রিসেট হয়েছে"))}};
 }
 window.addEventListener("hashchange",function(){
  var nr=(location.hash.replace(/^#\/?/,"")||"dashboard").split("?")[0];
